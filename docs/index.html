@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EV Oil Displacement — HDV Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #080614;
+      --card:    #0e0b22;
+      --card2:   #110e25;
+      --border:  #1e1a3a;
+      --text:    #dbcfbf;
+      --text2:   #9d8a80;
+      --teal:    #0E9A84;
+      --orange:  #DE8212;
+      --gold:    #B8860B;
+      --gap:     1.1rem;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      padding: 2rem 1.5rem;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .tagline { font-size: 0.88rem; color: var(--text2); margin-bottom: 2rem; }
+    .notice {
+      background: var(--card2); border: 1px solid var(--border); border-left: 3px solid var(--orange);
+      border-radius: 4px; padding: 0.65rem 1rem; font-size: 0.8rem; color: var(--text2);
+      margin-bottom: 2rem;
+    }
+
+    .kpi-row { display: flex; gap: var(--gap); flex-wrap: wrap; margin-bottom: 2rem; }
+    .kpi-box {
+      background: var(--card); border: 1px solid var(--border); border-top: 2px solid var(--teal);
+      border-radius: 6px; padding: 0.9rem 1.1rem; min-width: 170px; flex: 1;
+    }
+    .kpi-box.orange { border-top-color: var(--orange); }
+    .kpi-box.gold   { border-top-color: var(--gold); }
+    .kpi-label { font-size: 0.72rem; color: var(--text2); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; line-height: 1.1; }
+    .kpi-sub   { font-size: 0.72rem; color: var(--text2); margin-top: 0.3rem; }
+
+    .chart-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+      padding: 1.1rem 1.2rem; margin-bottom: var(--gap);
+    }
+    .chart-title    { font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+    .chart-subtitle { font-size: 0.72rem; color: var(--text2); margin-bottom: 0.9rem; }
+    .chart-source   { font-size: 0.65rem; color: var(--text2); margin-top: 0.6rem; text-align: right; }
+  </style>
+</head>
+<body>
+
+<h1>EV Oil Displacement — HDV Test</h1>
+<p class="tagline">Test build · V1 model · PKW + Lkw ≥ 3.5 t · Buses excluded · Last data: Q2 2026</p>
+
+<div class="notice">
+  Test repository — not yet merged into China Energy Monitor. All parameters from
+  <em>261224_HDV-Entscheidungen.md</em>. Pipeline check: 05_checks.py passed ✓
+</div>
+
+<!-- KPIs -->
+<div class="kpi-row">
+  <div class="kpi-box">
+    <div class="kpi-label">Total displacement Q2 2026</div>
+    <div class="kpi-value">562,533</div>
+    <div class="kpi-sub">barrels/day · fuel equivalent</div>
+  </div>
+  <div class="kpi-box orange">
+    <div class="kpi-label">Heavy trucks Q2 2026</div>
+    <div class="kpi-value">165,838</div>
+    <div class="kpi-sub">b/d · δ = 0.78 · 36.6 L/100 km</div>
+  </div>
+  <div class="kpi-box gold">
+    <div class="kpi-label">Medium trucks Q2 2026</div>
+    <div class="kpi-value">38,949</div>
+    <div class="kpi-sub">b/d · δ = 1.0 · 11.0 L/100 km</div>
+  </div>
+  <div class="kpi-box" style="border-top-color: #4a6fa5;">
+    <div class="kpi-label">Kpler reference (annual 2026)</div>
+    <div class="kpi-value">230,000</div>
+    <div class="kpi-sub">b/d · perimeter unclear · model at δ=1: 212,613</div>
+  </div>
+</div>
+
+<!-- Chart 1: Combined stacked area -->
+<div class="chart-box">
+  <div class="chart-title">EV Oil Displacement — Passenger Cars + Trucks (≥ 3.5 t)</div>
+  <div class="chart-subtitle">Fuel barrels per day · quarterly · PKW in gasoline equivalent · trucks in diesel equivalent · buses excluded</div>
+  <canvas id="chart-combined" height="110"></canvas>
+  <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · PKW model unchanged</div>
+</div>
+
+<!-- Chart 2: HDV only -->
+<div class="chart-box">
+  <div class="chart-title">HDV Oil Displacement — Trucks ≥ 3.5 t Only</div>
+  <div class="chart-subtitle">Diesel barrels per day · quarterly · heavy trucks (δ = 0.78) + medium trucks (δ = 1.0)</div>
+  <canvas id="chart-hdv" height="110"></canvas>
+  <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor Q2 2026</div>
+</div>
+
+<script>
+  Chart.defaults.color         = '#9d8a80';
+  Chart.defaults.borderColor   = '#1e1a3a';
+  Chart.defaults.font.family   = "'Segoe UI', system-ui, -apple-system, sans-serif";
+
+  const TEAL   = '#0E9A84';
+  const ORANGE = '#DE8212';
+  const GOLD   = '#B8860B';
+  const BLUE   = '#4a6fa5';
+
+  const QUARTERS = ["2020-Q1","2020-Q2","2020-Q3","2020-Q4","2021-Q1","2021-Q2","2021-Q3","2021-Q4","2022-Q1","2022-Q2","2022-Q3","2022-Q4","2023-Q1","2023-Q2","2023-Q3","2023-Q4","2024-Q1","2024-Q2","2024-Q3","2024-Q4","2025-Q1","2025-Q2","2025-Q3","2025-Q4","2026-Q1","2026-Q2"];
+  const PKW    = [23464,25184,26789,29971,34715,38499,43831,52202,62665,70577,81786,95259,108575,119655,133300,150772,167614,182793,200538,225879,251951,269524,289992,317756,343541,357746];
+  const HEAVY  = [164,315,599,896,1100,1451,2285,4255,5337,7056,8709,11824,13250,15467,18113,22673,26133,31427,37998,48588,58114,73559,92111,121849,135565,165838];
+  const MEDIUM = [88,283,545,926,1054,1386,1861,2800,3071,3565,4274,6075,6365,7041,8259,9671,10710,12526,14740,17761,19766,23301,27108,31394,34166,38949];
+
+  const commonAxes = {
+    x: { grid: { color: '#1e1a3a' }, ticks: { maxTicksLimit: 8 } },
+    y: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: v => (v/1000).toFixed(0) + 'k' } }
+  };
+
+  // Chart 1: Combined PKW + Trucks
+  new Chart(document.getElementById('chart-combined'), {
+    type: 'line',
+    data: {
+      labels: QUARTERS,
+      datasets: [
+        {
+          label: 'Passenger Cars (gasoline)',
+          data: PKW,
+          fill: 'origin',
+          backgroundColor: 'rgba(14,154,132,0.75)',
+          borderColor: 'rgba(14,154,132,0)',
+          borderWidth: 0, pointRadius: 0, tension: 0.3
+        },
+        {
+          label: 'Medium Trucks ≥ 3.5 t (diesel)',
+          data: MEDIUM,
+          fill: '-1',
+          backgroundColor: 'rgba(184,134,11,0.80)',
+          borderColor: 'rgba(184,134,11,0)',
+          borderWidth: 0, pointRadius: 0, tension: 0.3
+        },
+        {
+          label: 'Heavy Trucks > 12 t (diesel)',
+          data: HEAVY,
+          fill: '-1',
+          backgroundColor: 'rgba(222,130,18,0.85)',
+          borderColor: 'rgba(222,130,18,0)',
+          borderWidth: 0, pointRadius: 0, tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 16 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('en-US')} b/d` } }
+      },
+      scales: commonAxes
+    }
+  });
+
+  // Chart 2: HDV only
+  new Chart(document.getElementById('chart-hdv'), {
+    type: 'line',
+    data: {
+      labels: QUARTERS,
+      datasets: [
+        {
+          label: 'Medium Trucks 3.5–12 t',
+          data: MEDIUM,
+          fill: 'origin',
+          backgroundColor: 'rgba(184,134,11,0.80)',
+          borderColor: 'rgba(184,134,11,0)',
+          borderWidth: 0, pointRadius: 0, tension: 0.3
+        },
+        {
+          label: 'Heavy Trucks > 12 t',
+          data: HEAVY,
+          fill: '-1',
+          backgroundColor: 'rgba(222,130,18,0.85)',
+          borderColor: 'rgba(222,130,18,0)',
+          borderWidth: 0, pointRadius: 0, tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 16 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('en-US')} b/d` } }
+      },
+      scales: commonAxes
+    }
+  });
+</script>
+</body>
+</html>
