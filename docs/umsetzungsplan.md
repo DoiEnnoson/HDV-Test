@@ -1,6 +1,6 @@
 # HDV-Ölverdrängung: Umsetzungsplan für das Test-Repository
 
-Stand 24.12.2026 (Prüfwerte aktualisiert auf Modelloutput). Grundlage: Konzept v6 und „261224_HDV-Entscheidungen.md”. Repository: github.com/DoiEnnoson/HDV-Test
+Stand 24.12.2026 (Prüfwerte aktualisiert auf Modelloutput). Grundlage: Konzept v7 und „261224_HDV-Entscheidungen.md”. Repository: github.com/DoiEnnoson/HDV-Test
 
 ## 1. Ziel
 
@@ -44,7 +44,7 @@ HDV-Test/
 │   ├── 04_combine.py
 │   └── 05_checks.py
 ├── docs/
-│   ├── konzept_v6.md
+│   ├── konzept_v7.md
 │   ├── entscheidungen.md
 │   └── methodik.md
 └── web/

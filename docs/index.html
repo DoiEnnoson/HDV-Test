@@ -62,7 +62,7 @@
 <body>
 
 <h1>EV Oil Displacement — HDV Test</h1>
-<p class="tagline" id="tagline">Test build · V1 model · PKW + Lkw ≥ 3.5 t · Buses excluded · Last data: loading…</p>
+<p class="tagline" id="tagline">Test build · V1 model · Passenger cars + trucks ≥ 3.5 t · Buses excluded · Last data: loading…</p>
 
 <div class="notice">
   Test repository — not yet merged into China Energy Monitor. All parameters from
@@ -74,7 +74,7 @@
   <div class="kpi-box">
     <div class="kpi-label" id="kpi-total-label">Total displacement</div>
     <div class="kpi-value" id="kpi-total-value">—</div>
-    <div class="kpi-sub">barrels/day · fuel equivalent</div>
+    <div class="kpi-sub">barrels/day · gasoline + diesel</div>
   </div>
   <div class="kpi-box orange">
     <div class="kpi-label" id="kpi-heavy-label">Heavy trucks</div>
@@ -93,7 +93,7 @@
   <div class="kpi-box">
     <div class="kpi-label" id="kpi-pe-saved-label">PE saved</div>
     <div class="kpi-value" id="kpi-pe-saved-value">—</div>
-    <div class="kpi-sub">gross · PKW + trucks ≥ 3.5 t · WTT 1.24/1.26</div>
+    <div class="kpi-sub">gross · passenger cars + trucks ≥ 3.5 t · WTT 1.24/1.26</div>
   </div>
   <div class="kpi-box" style="border-top-color: #4a6fa5;">
     <div class="kpi-label" id="kpi-pe-net-label">PE net</div>
@@ -105,7 +105,7 @@
 <!-- Chart 1: Combined stacked area -->
 <div class="chart-box">
   <div class="chart-title">EV Oil Displacement — Passenger Cars + Trucks (≥ 3.5 t)</div>
-  <div class="chart-subtitle">Fuel barrels per day · quarterly · passenger cars in gasoline equivalent · trucks in diesel equivalent · buses excluded</div>
+  <div class="chart-subtitle">Fuel barrels per day · quarterly · passenger cars (gasoline) + trucks ≥ 3.5 t (diesel) · buses excluded</div>
   <canvas id="chart-combined" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · PKW model unchanged</div>
 </div>
@@ -121,7 +121,7 @@
 <!-- Chart 3: Energy balance -->
 <div class="chart-box">
   <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost</div>
-  <div class="chart-subtitle">TWh/quarter &middot; PKW + trucks ≥ 3.5 t &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net (line)</div>
+  <div class="chart-subtitle">TWh/quarter &middot; passenger cars + trucks ≥ 3.5 t &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net (line)</div>
   <canvas id="chart-energy" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · ICCT ID-637 · JEC WTW v5</div>
 </div>
@@ -182,17 +182,21 @@
     const last  = rows[rows.length - 1];
     const lastQ = fmtQ(last.quarter);
 
+    function roundKb(v) {
+      return '~' + (Math.round(v / 1000) * 1000).toLocaleString('en-US');
+    }
+
     // Update tagline
     document.getElementById('tagline').textContent =
-      `Test build · V1 model · PKW + Lkw ≥ 3.5 t · Buses excluded · Last data: ${lastQ}`;
+      `Test build · V1 model · Passenger cars + trucks ≥ 3.5 t · Buses excluded · Last data: ${lastQ}`;
 
     // Update KPI labels and values
     document.getElementById('kpi-total-label').textContent  = `Total displacement ${lastQ}`;
-    document.getElementById('kpi-total-value').textContent  = Math.round(parseFloat(last.total_fuel_b_d)).toLocaleString('en-US');
+    document.getElementById('kpi-total-value').textContent  = roundKb(parseFloat(last.total_fuel_b_d));
     document.getElementById('kpi-heavy-label').textContent  = `Heavy trucks ${lastQ}`;
-    document.getElementById('kpi-heavy-value').textContent  = Math.round(parseFloat(last.heavy_diesel_b_d)).toLocaleString('en-US');
+    document.getElementById('kpi-heavy-value').textContent  = roundKb(parseFloat(last.heavy_diesel_b_d));
     document.getElementById('kpi-medium-label').textContent = `Medium trucks ${lastQ}`;
-    document.getElementById('kpi-medium-value').textContent = Math.round(parseFloat(last.medium_diesel_b_d)).toLocaleString('en-US');
+    document.getElementById('kpi-medium-value').textContent = roundKb(parseFloat(last.medium_diesel_b_d));
     document.getElementById('kpi-pe-saved-label').textContent = `PE saved ${lastQ}`;
     document.getElementById('kpi-pe-saved-value').textContent = parseFloat(last.total_pe_saved_twh).toFixed(1) + ' TWh';
     document.getElementById('kpi-pe-net-label').textContent   = `PE net ${lastQ}`;

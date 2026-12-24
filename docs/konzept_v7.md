@@ -4,7 +4,7 @@ datum: 2026-12-24
 quellen: 7 READY
 typ: konzept-recherche
 lang: de
-status: v6
+status: v7
 ---
 
 ## Versionslog

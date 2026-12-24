@@ -1,8 +1,10 @@
 # HDV-Ölverdrängungsmodell — Methodik
 
-Stand: 24.12.2026 · V1 · Konzept v6
+Stand: 24.12.2026 · V1 · Konzept v7
 
-Dieses Dokument ist die konsolidierte Referenz für Modellarchitektur, Entscheidungen, Parameter und Formeln. Es ersetzt das gleichzeitige Nachschlagen in `docs/konzept_v6.md`, `docs/entscheidungen.md` und `config/parameters.yaml`.
+> **Hinweis:** Dieses Dokument ist eine technische Referenz für das Modell, kein Methodentext für die Website.
+
+Konsolidierte Referenz für Modellarchitektur, Entscheidungen, Parameter und Formeln. Ersetzt das gleichzeitige Nachschlagen in `docs/konzept_v7.md`, `docs/entscheidungen.md` und `config/parameters.yaml`.
 
 ---
 
@@ -24,15 +26,13 @@ HDV-Test/
 │   ├── index.html               ← Testseite (GitHub Pages)
 │   ├── methodik.md              ← dieses Dokument
 │   ├── entscheidungen.md        ← ausführliche Entscheidungsprotokolle A–H
-│   └── konzept_v6.md            ← vollständiger Recherchebericht
-├── scripts/
-│   ├── 01_load_icct.py          ← Laden + Validierung ICCT-CSV
-│   ├── 02_hdv_fleet.py          ← Weibull-Flottenmodell
-│   ├── 03_hdv_displacement.py   ← Verdrängung + Energiebilanz
-│   ├── 04_combine.py            ← PKW + HDV quartalsweise zusammenführen
-│   └── 05_checks.py             ← Pipeline orchestrieren + Prüfläufer
-└── web/
-    └── test.html                ← Entwicklungsstand (kann von docs/index.html abweichen)
+│   └── konzept_v7.md            ← vollständiger Recherchebericht
+└── scripts/
+    ├── 01_load_icct.py          ← Laden + Validierung ICCT-CSV
+    ├── 02_hdv_fleet.py          ← Weibull-Flottenmodell
+    ├── 03_hdv_displacement.py   ← Verdrängung + Energiebilanz
+    ├── 04_combine.py            ← PKW + HDV quartalsweise zusammenführen
+    └── 05_checks.py             ← Pipeline orchestrieren + Prüfläufer
 ```
 
 Pipeline ausführen: `python3 scripts/05_checks.py`
