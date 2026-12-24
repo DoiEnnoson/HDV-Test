@@ -125,7 +125,7 @@
   const MEDIUM = [88,283,545,926,1054,1386,1861,2800,3071,3565,4274,6075,6365,7041,8259,9671,10710,12526,14740,17761,19766,23301,27108,31394,34166,38949];
 
   const commonAxes = {
-    x: { grid: { color: '#1e1a3a' }, ticks: { maxTicksLimit: 8 } },
+    x: { grid: { color: '#1e1a3a' }, ticks: { callback: (val, idx) => { const q = QUARTERS[idx]; if (!q) return null; return (q.endsWith('Q1') || idx === QUARTERS.length - 1) ? q : null; } } },
     y: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: v => (v/1000).toFixed(0) + 'k' } }
   };
 
