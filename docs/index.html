@@ -62,7 +62,7 @@
 <body>
 
 <h1>EV Oil Displacement — HDV Test</h1>
-<p class="tagline">Test build · V1 model · PKW + Lkw ≥ 3.5 t · Buses excluded · Last data: Q2 2026</p>
+<p class="tagline" id="tagline">Test build · V1 model · PKW + Lkw ≥ 3.5 t · Buses excluded · Last data: loading…</p>
 
 <div class="notice">
   Test repository — not yet merged into China Energy Monitor. All parameters from
@@ -72,18 +72,18 @@
 <!-- KPIs: Barrel -->
 <div class="kpi-row">
   <div class="kpi-box">
-    <div class="kpi-label">Total displacement Q2 2026</div>
-    <div class="kpi-value">562,533</div>
+    <div class="kpi-label" id="kpi-total-label">Total displacement</div>
+    <div class="kpi-value" id="kpi-total-value">—</div>
     <div class="kpi-sub">barrels/day · fuel equivalent</div>
   </div>
   <div class="kpi-box orange">
-    <div class="kpi-label">Heavy trucks Q2 2026</div>
-    <div class="kpi-value">165,838</div>
+    <div class="kpi-label" id="kpi-heavy-label">Heavy trucks</div>
+    <div class="kpi-value" id="kpi-heavy-value">—</div>
     <div class="kpi-sub">b/d · δ = 0.78 · 36.6 L/100 km</div>
   </div>
   <div class="kpi-box gold">
-    <div class="kpi-label">Medium trucks Q2 2026</div>
-    <div class="kpi-value">38,949</div>
+    <div class="kpi-label" id="kpi-medium-label">Medium trucks</div>
+    <div class="kpi-value" id="kpi-medium-value">—</div>
     <div class="kpi-sub">b/d · δ = 1.0 · 11.0 L/100 km</div>
   </div>
 </div>
@@ -91,13 +91,13 @@
 <!-- KPIs: Energy -->
 <div class="kpi-row">
   <div class="kpi-box">
-    <div class="kpi-label">PE saved Q2 2026</div>
-    <div class="kpi-value">93.9 TWh</div>
-    <div class="kpi-sub">gross · PKW + trucks ≥ 3.5 t · WTT 1.26</div>
+    <div class="kpi-label" id="kpi-pe-saved-label">PE saved</div>
+    <div class="kpi-value" id="kpi-pe-saved-value">—</div>
+    <div class="kpi-sub">gross · PKW + trucks ≥ 3.5 t · WTT 1.24/1.26</div>
   </div>
   <div class="kpi-box" style="border-top-color: #4a6fa5;">
-    <div class="kpi-label">PE net Q2 2026</div>
-    <div class="kpi-value">34.0 TWh</div>
+    <div class="kpi-label" id="kpi-pe-net-label">PE net</div>
+    <div class="kpi-value" id="kpi-pe-net-value">—</div>
     <div class="kpi-sub">net savings · grid factor 1.74 (2026)</div>
   </div>
 </div>
@@ -105,7 +105,7 @@
 <!-- Chart 1: Combined stacked area -->
 <div class="chart-box">
   <div class="chart-title">EV Oil Displacement — Passenger Cars + Trucks (≥ 3.5 t)</div>
-  <div class="chart-subtitle">Fuel barrels per day · quarterly · PKW in gasoline equivalent · trucks in diesel equivalent · buses excluded</div>
+  <div class="chart-subtitle">Fuel barrels per day · quarterly · passenger cars in gasoline equivalent · trucks in diesel equivalent · buses excluded</div>
   <canvas id="chart-combined" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · PKW model unchanged</div>
 </div>
@@ -115,7 +115,7 @@
   <div class="chart-title">HDV Oil Displacement — Trucks ≥ 3.5 t Only</div>
   <div class="chart-subtitle">Diesel barrels per day · quarterly · heavy trucks (δ = 0.78) + medium trucks (δ = 1.0)</div>
   <canvas id="chart-hdv" height="110"></canvas>
-  <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor Q2 2026</div>
+  <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor</div>
 </div>
 
 <!-- Chart 3: Energy balance -->
@@ -136,149 +136,205 @@
   const GOLD   = '#B8860B';
   const BLUE   = '#4a6fa5';
 
-  const QUARTERS = ["2020-Q1","2020-Q2","2020-Q3","2020-Q4","2021-Q1","2021-Q2","2021-Q3","2021-Q4","2022-Q1","2022-Q2","2022-Q3","2022-Q4","2023-Q1","2023-Q2","2023-Q3","2023-Q4","2024-Q1","2024-Q2","2024-Q3","2024-Q4","2025-Q1","2025-Q2","2025-Q3","2025-Q4","2026-Q1","2026-Q2"];
-  const PKW    = [23464,25184,26789,29971,34715,38499,43831,52202,62665,70577,81786,95259,108575,119655,133300,150772,167614,182793,200538,225879,251951,269524,289992,317756,343541,357746];
-  const HEAVY  = [164,315,599,896,1100,1451,2285,4255,5337,7056,8709,11824,13250,15467,18113,22673,26133,31427,37998,48588,58114,73559,92111,121849,135565,165838];
-  const MEDIUM = [88,283,545,926,1054,1386,1861,2800,3071,3565,4274,6075,6365,7041,8259,9671,10710,12526,14740,17761,19766,23301,27108,31394,34166,38949];
-  // Energy balance: PKW + HDV combined, quarterly TWh (transport_combined_quarterly.csv)
-  const PE_SAVED = [3.805,4.137,4.535,5.176,5.866,6.668,7.833,9.714,11.406,13.203,15.536,18.607,20.654,23.182,26.274,30.184,33.4,37.114,41.868,48.426,53.742,60.472,68.237,78.852,84.656,93.926];
-  const PE_ADDED = [2.892,3.141,3.446,3.912,4.297,4.895,5.737,7.106,8.119,9.407,11.091,13.26,14.287,16.04,18.173,20.901,22.426,24.929,28.136,32.58,35.045,39.504,44.694,51.881,53.902,59.968];
-  const PE_NET   = [0.913,0.996,1.089,1.264,1.569,1.773,2.096,2.608,3.287,3.796,4.445,5.347,6.367,7.142,8.101,9.283,10.974,12.185,13.732,15.846,18.697,20.968,23.543,26.971,30.754,33.958];
+  const BASE = 'https://raw.githubusercontent.com/DoiEnnoson/HDV-Test/main/';
 
-  const commonAxes = {
-    x: { grid: { color: '#1e1a3a' }, ticks: { callback: (val, idx) => { const q = QUARTERS[idx]; if (!q) return null; return (q.endsWith('Q1') || idx === QUARTERS.length - 1) ? q : null; } } },
-    y: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: v => (v/1000).toFixed(0) + 'k' } }
-  };
+  async function fetchCSV(path) {
+    const r = await fetch(BASE + path);
+    const text = await r.text();
+    const lines = text.trim().split('\n');
+    const headers = lines[0].split(',').map(h => h.trim());
+    return lines.slice(1).map(line => {
+      const vals = line.split(',');
+      const obj = {};
+      headers.forEach((h, i) => { obj[h] = vals[i] ? vals[i].trim() : ''; });
+      return obj;
+    });
+  }
 
-  // Chart 1: Combined PKW + Trucks
-  new Chart(document.getElementById('chart-combined'), {
-    type: 'line',
-    data: {
-      labels: QUARTERS,
-      datasets: [
-        {
-          label: 'Passenger Cars (gasoline)',
-          data: PKW,
-          fill: 'origin',
-          backgroundColor: 'rgba(14,154,132,0.75)',
-          borderColor: 'rgba(14,154,132,0)',
-          borderWidth: 0, pointRadius: 0, tension: 0.3
-        },
-        {
-          label: 'Medium Trucks ≥ 3.5 t (diesel)',
-          data: MEDIUM,
-          fill: '-1',
-          backgroundColor: 'rgba(184,134,11,0.80)',
-          borderColor: 'rgba(184,134,11,0)',
-          borderWidth: 0, pointRadius: 0, tension: 0.3
-        },
-        {
-          label: 'Heavy Trucks > 12 t (diesel)',
-          data: HEAVY,
-          fill: '-1',
-          backgroundColor: 'rgba(222,130,18,0.85)',
-          borderColor: 'rgba(222,130,18,0)',
-          borderWidth: 0, pointRadius: 0, tension: 0.3
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 16 } },
-        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('en-US')} b/d` } }
+  function fmtQ(raw) {
+    // "2026-Q2" → "Q2 2026"
+    const [year, qn] = raw.split('-');
+    return `${qn} ${year}`;
+  }
+
+  function tickCallback(QUARTERS) {
+    return (val, idx) => {
+      const q = QUARTERS[idx];
+      if (!q) return null;
+      return (q.endsWith('Q1') || idx === QUARTERS.length - 1) ? q : null;
+    };
+  }
+
+  async function init() {
+    const rows = await fetchCSV('data/output/transport_combined_quarterly.csv');
+
+    const QUARTERS = rows.map(r => r.quarter);
+    const PKW      = rows.map(r => parseFloat(r.pkw_benzin_b_d));
+    const HEAVY    = rows.map(r => parseFloat(r.heavy_diesel_b_d));
+    const MEDIUM   = rows.map(r => parseFloat(r.medium_diesel_b_d));
+    const PE_SAVED = rows.map(r => parseFloat(r.total_pe_saved_twh));
+    const PE_ADDED = rows.map(r => parseFloat(r.total_pe_added_twh));
+    const PE_NET   = rows.map(r => parseFloat(r.total_pe_net_twh));
+
+    const last  = rows[rows.length - 1];
+    const lastQ = fmtQ(last.quarter);
+
+    // Update tagline
+    document.getElementById('tagline').textContent =
+      `Test build · V1 model · PKW + Lkw ≥ 3.5 t · Buses excluded · Last data: ${lastQ}`;
+
+    // Update KPI labels and values
+    document.getElementById('kpi-total-label').textContent  = `Total displacement ${lastQ}`;
+    document.getElementById('kpi-total-value').textContent  = Math.round(parseFloat(last.total_fuel_b_d)).toLocaleString('en-US');
+    document.getElementById('kpi-heavy-label').textContent  = `Heavy trucks ${lastQ}`;
+    document.getElementById('kpi-heavy-value').textContent  = Math.round(parseFloat(last.heavy_diesel_b_d)).toLocaleString('en-US');
+    document.getElementById('kpi-medium-label').textContent = `Medium trucks ${lastQ}`;
+    document.getElementById('kpi-medium-value').textContent = Math.round(parseFloat(last.medium_diesel_b_d)).toLocaleString('en-US');
+    document.getElementById('kpi-pe-saved-label').textContent = `PE saved ${lastQ}`;
+    document.getElementById('kpi-pe-saved-value').textContent = parseFloat(last.total_pe_saved_twh).toFixed(1) + ' TWh';
+    document.getElementById('kpi-pe-net-label').textContent   = `PE net ${lastQ}`;
+    document.getElementById('kpi-pe-net-value').textContent   = parseFloat(last.total_pe_net_twh).toFixed(1) + ' TWh';
+
+    const commonAxes = {
+      x: { grid: { color: '#1e1a3a' }, ticks: { callback: tickCallback(QUARTERS) } },
+      y: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: v => (v/1000).toFixed(0) + 'k' } }
+    };
+
+    // Chart 1: Combined PKW + Trucks
+    new Chart(document.getElementById('chart-combined'), {
+      type: 'line',
+      data: {
+        labels: QUARTERS,
+        datasets: [
+          {
+            label: 'Passenger Cars (gasoline)',
+            data: PKW,
+            fill: 'origin',
+            backgroundColor: 'rgba(14,154,132,0.75)',
+            borderColor: 'rgba(14,154,132,0)',
+            borderWidth: 0, pointRadius: 0, tension: 0
+          },
+          {
+            label: 'Medium Trucks ≥ 3.5 t (diesel)',
+            data: MEDIUM,
+            fill: '-1',
+            backgroundColor: 'rgba(184,134,11,0.80)',
+            borderColor: 'rgba(184,134,11,0)',
+            borderWidth: 0, pointRadius: 0, tension: 0
+          },
+          {
+            label: 'Heavy Trucks > 12 t (diesel)',
+            data: HEAVY,
+            fill: '-1',
+            backgroundColor: 'rgba(222,130,18,0.85)',
+            borderColor: 'rgba(222,130,18,0)',
+            borderWidth: 0, pointRadius: 0, tension: 0
+          }
+        ]
       },
-      scales: commonAxes
-    }
-  });
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 16 } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('en-US')} b/d` } }
+        },
+        scales: commonAxes
+      }
+    });
 
-  // Chart 3: Primary Energy Balance — bar/line mixed, same structure as CEM pe-balance chart
-  const PE_ADDED_NEG = PE_ADDED.map(v => -v);
-  new Chart(document.getElementById('chart-energy'), {
-    type: 'bar',
-    data: {
-      labels: QUARTERS,
-      datasets: [
-        {
-          type: 'bar',
-          label: 'PE fuel savings',
-          data: PE_SAVED,
-          backgroundColor: TEAL,
-          borderWidth: 0, barPercentage: 0.8, stack: 's',
+    // Chart 2: HDV only
+    new Chart(document.getElementById('chart-hdv'), {
+      type: 'line',
+      data: {
+        labels: QUARTERS,
+        datasets: [
+          {
+            label: 'Medium Trucks 3.5–12 t',
+            data: MEDIUM,
+            fill: 'origin',
+            backgroundColor: 'rgba(184,134,11,0.80)',
+            borderColor: 'rgba(184,134,11,0)',
+            borderWidth: 0, pointRadius: 0, tension: 0
+          },
+          {
+            label: 'Heavy Trucks > 12 t',
+            data: HEAVY,
+            fill: '-1',
+            backgroundColor: 'rgba(222,130,18,0.85)',
+            borderColor: 'rgba(222,130,18,0)',
+            borderWidth: 0, pointRadius: 0, tension: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 16 } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('en-US')} b/d` } }
         },
-        {
-          type: 'bar',
-          label: 'PE grid cost',
-          data: PE_ADDED_NEG,
-          backgroundColor: ORANGE,
-          borderWidth: 0, barPercentage: 0.8, stack: 's',
-        },
-        {
-          type: 'line',
-          label: 'Net PE savings',
-          data: PE_NET,
-          borderColor: '#f5e642',
-          backgroundColor: 'transparent',
-          borderWidth: 2, pointRadius: 0, tension: 0.3,
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
-        tooltip: {
-          mode: 'index', intersect: false,
-          callbacks: {
-            label: ctx => {
-              if (ctx.raw === null) return '';
-              const v = ctx.dataset.label === 'PE grid cost' ? (-ctx.raw).toFixed(1) : ctx.raw.toFixed(1);
-              return `${ctx.dataset.label}: ${v} TWh`;
+        scales: commonAxes
+      }
+    });
+
+    // Chart 3: Primary Energy Balance — bar/line mixed, same structure as CEM pe-balance chart
+    const PE_ADDED_NEG = PE_ADDED.map(v => -v);
+    new Chart(document.getElementById('chart-energy'), {
+      type: 'bar',
+      data: {
+        labels: QUARTERS,
+        datasets: [
+          {
+            type: 'bar',
+            label: 'PE fuel savings',
+            data: PE_SAVED,
+            backgroundColor: TEAL,
+            borderWidth: 0, barPercentage: 0.8, stack: 's',
+          },
+          {
+            type: 'bar',
+            label: 'PE grid cost',
+            data: PE_ADDED_NEG,
+            backgroundColor: ORANGE,
+            borderWidth: 0, barPercentage: 0.8, stack: 's',
+          },
+          {
+            type: 'line',
+            label: 'Net PE savings',
+            data: PE_NET,
+            borderColor: '#f5e642',
+            backgroundColor: 'transparent',
+            borderWidth: 2, pointRadius: 0, tension: 0,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
+          tooltip: {
+            mode: 'index', intersect: false,
+            callbacks: {
+              label: ctx => {
+                if (ctx.raw === null) return '';
+                const v = ctx.dataset.label === 'PE grid cost' ? (-ctx.raw).toFixed(1) : ctx.raw.toFixed(1);
+                return `${ctx.dataset.label}: ${v} TWh`;
+              }
             }
           }
-        }
-      },
-      scales: {
-        x: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: (val, idx) => { const q = QUARTERS[idx]; if (!q) return null; return (q.endsWith('Q1') || idx === QUARTERS.length - 1) ? q : null; } } },
-        y: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: v => v.toFixed(0) + ' TWh' } }
-      }
-    }
-  });
-
-  // Chart 2: HDV only
-  new Chart(document.getElementById('chart-hdv'), {
-    type: 'line',
-    data: {
-      labels: QUARTERS,
-      datasets: [
-        {
-          label: 'Medium Trucks 3.5–12 t',
-          data: MEDIUM,
-          fill: 'origin',
-          backgroundColor: 'rgba(184,134,11,0.80)',
-          borderColor: 'rgba(184,134,11,0)',
-          borderWidth: 0, pointRadius: 0, tension: 0.3
         },
-        {
-          label: 'Heavy Trucks > 12 t',
-          data: HEAVY,
-          fill: '-1',
-          backgroundColor: 'rgba(222,130,18,0.85)',
-          borderColor: 'rgba(222,130,18,0)',
-          borderWidth: 0, pointRadius: 0, tension: 0.3
+        scales: {
+          x: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: tickCallback(QUARTERS) } },
+          y: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: v => v.toFixed(0) + ' TWh' } }
         }
-      ]
-    },
-    options: {
-      responsive: true,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 16 } },
-        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('en-US')} b/d` } }
-      },
-      scales: commonAxes
-    }
+      }
+    });
+  }
+
+  init().catch(err => {
+    console.error('Failed to load data:', err);
+    document.getElementById('tagline').textContent = 'Error loading data — check browser console';
   });
 </script>
 </body>
