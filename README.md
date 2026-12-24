@@ -46,4 +46,4 @@ All parameters in `config/parameters.yaml`.
 
 **[docs/methodik.md](docs/methodik.md)** — consolidated reference: model architecture, all decisions (A–H), parameter table, formulas, check values.
 
-For full decision protocols and source assessments: [docs/entscheidungen.md](docs/entscheidungen.md) and [docs/konzept_v5.md](docs/konzept_v5.md).
+For full decision protocols and source assessments: [docs/entscheidungen.md](docs/entscheidungen.md) and [docs/konzept_v6.md](docs/konzept_v6.md).

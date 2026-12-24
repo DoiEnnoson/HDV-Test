@@ -4,7 +4,7 @@ datum: 2026-12-24
 quellen: 7 READY
 typ: konzept-recherche
 lang: de
-status: v5
+status: v6
 ---
 
 ## Versionslog
@@ -16,6 +16,7 @@ status: v5
 | v3 | 24.12.2026 | Alle Entscheidungen A bis H festgeschrieben (aus 261224_HDV-Entscheidungen.md); Einzelbarrel-Tabelle aktualisiert |
 | v4 | 24.12.2026 | Alle verbleibenden Abschnitte auf Entscheidungen nachgezogen; Falschzuschreibung E+F korrigiert; Rechenfehler Flottenmix behoben (36,7 → 36,6 L, keine Division durch 0,99); Parametertabellen aktualisiert; Modellprobe und Zielkorridor neu; Claudes Analyse neu geschrieben |
 | v5 | 24.12.2026 | Claudes Analyse entfernt; Bewertungsblöcke in E+F entfernt; Strom-Gewichtung H korrigiert (146 → 145 kWh); Einzelbarrel-Tabelle 36,7 → 36,6 L; Executive Summary, Busse-Abschnitt, Plausibilitätsvergleich, ID-413-Eintrag nachgezogen |
+| v6 | 24.12.2026 | Visualisierungskonzept: Energiebilanz-Grafik ergänzt (Entscheidung H); Zielkorridor auf Modelloutput aktualisiert (PKW ~358.000, Summe ~563.000); Methodik-Dokumentation im Repro angelegt (docs/methodik.md) |
 
 ## Inhaltsverzeichnis
 
@@ -490,20 +491,35 @@ Kraftstoffbarrel/Tag
 
 Barrel-Berechnung: km × (L/100km) / 100 / 158,99 × δ ergibt Barrel/Jahr. Stadtbus-Zeile bleibt als Referenz für spätere Erweiterung.
 
-Die PKW-Schicht in der Gesamtgrafik zeigt Benzinbarrel (rund 370.000 b/d, Juniwert 2026). Die bestehende PKW-Einzelgrafik zeigt weiterhin Rohöläquivalent (860.000 b/d, Juniwert 2026). Beide Grafiken benötigen eindeutige Einheitenbeschriftungen.
+Die PKW-Schicht in der Gesamtgrafik zeigt Benzinbarrel (rund 358.000 b/d, Q2-Durchschnitt 2026). Die bestehende PKW-Einzelgrafik zeigt weiterhin Rohöläquivalent. Beide Grafiken benötigen eindeutige Einheitenbeschriftungen.
 
-### Zielkorridor V1 (Orientierung Q2 2026, Kraftstoffbarrel, ohne Busse)
+### Zielkorridor V1 (Modelloutput Q2 2026, Kraftstoffbarrel, ohne Busse)
 
 | Komponente | b/d | Einheit |
 |---|---|---|
-| PKW (Benzin, in Gesamtgrafik) | ~370.000 | Benzinbarrel (Juniwert 2026) |
+| PKW (Benzin, in Gesamtgrafik) | ~358.000 | Benzinbarrel (Q2-Durchschnitt 2026) |
 | Schwerlkw (Diesel) | ~166.000 | Dieselbarrel (δ = 0,78; Modellprobe mit δ = 1: ~212.000; vgl. Kpler 230.000) |
 | Mittellkw (Diesel) | ~39.000 | Dieselbarrel (kein externer Vergleichswert) |
-| **Summe V1 Kraftstoffbarrel** | **~575.000** | Kraftstoffbarrel gesamt |
+| **Summe V1 Kraftstoffbarrel** | **~563.000** | Kraftstoffbarrel gesamt |
 | Busschicht (V1 ausgeschlossen, D) | ~161.000 | Dieselbarrel (Schätzwerte; ggf. V2) |
 | IEA Q2 2026 (alle EVs) | 1.500.000 | Rohöl (Einheit strittig, siehe A) |
 
 Hinweis: PKW-Rohöl-Einzelgrafik bleibt bei ~860.000 b/d. Schwerlkw-Modellprobe mit δ = 1 (Kpler-Vergleich): rund 212.000 b/d, Differenz zu Kpler (230.000 b/d) liegt im Rahmen des ungeklärten Perimeters.
+
+### Energiebilanz-Grafik (Entscheidung H)
+
+Ein zweites gestapeltes Flächendiagramm, Quartalsbasis, Y-Achse in TWh. Es zeigt ausschließlich HDV (Lkw ab 3,5 t), analog zur PKW-Energiebilanz im CEM. Zwei Schichten:
+
+```
+TWh / Quartal
+     ▲
+     │  ████ Strom (zugeführt, Netzfaktor)
+     │  ████ Nettoeinsparung (PE eingespart minus Strom)
+     └────────────────────► Quartal
+      2020-Q1        2026-Q2
+```
+
+Die Gesamthöhe entspricht der eingesparten Primärenergie (PE_saved). Die untere Schicht zeigt die Nettoeinsparung, die obere den Stromaufwand (Upstream-Faktor). Prüfwerte Q2 2026: PE_saved = 36,7 TWh, PE_added = 23,8 TWh, PE_net = 12,9 TWh.
 
 ---
 

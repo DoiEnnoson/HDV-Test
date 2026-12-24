@@ -2,7 +2,7 @@
 
 Stand: 24.12.2026 · V1 · Konzept v6
 
-Dieses Dokument ist die konsolidierte Referenz für Modellarchitektur, Entscheidungen, Parameter und Formeln. Es ersetzt das gleichzeitige Nachschlagen in `docs/konzept_v5.md`, `docs/entscheidungen.md` und `config/parameters.yaml`.
+Dieses Dokument ist die konsolidierte Referenz für Modellarchitektur, Entscheidungen, Parameter und Formeln. Es ersetzt das gleichzeitige Nachschlagen in `docs/konzept_v6.md`, `docs/entscheidungen.md` und `config/parameters.yaml`.
 
 ---
 
@@ -24,7 +24,7 @@ HDV-Test/
 │   ├── index.html               ← Testseite (GitHub Pages)
 │   ├── methodik.md              ← dieses Dokument
 │   ├── entscheidungen.md        ← ausführliche Entscheidungsprotokolle A–H
-│   └── konzept_v5.md            ← vollständiger Recherchebericht
+│   └── konzept_v6.md            ← vollständiger Recherchebericht
 ├── scripts/
 │   ├── 01_load_icct.py          ← Laden + Validierung ICCT-CSV
 │   ├── 02_hdv_fleet.py          ← Weibull-Flottenmodell
