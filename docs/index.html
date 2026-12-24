@@ -69,7 +69,7 @@
   <em>261224_HDV-Entscheidungen.md</em>. Pipeline check: 05_checks.py passed ✓
 </div>
 
-<!-- KPIs -->
+<!-- KPIs: Barrel -->
 <div class="kpi-row">
   <div class="kpi-box">
     <div class="kpi-label">Total displacement Q2 2026</div>
@@ -85,6 +85,20 @@
     <div class="kpi-label">Medium trucks Q2 2026</div>
     <div class="kpi-value">38,949</div>
     <div class="kpi-sub">b/d · δ = 1.0 · 11.0 L/100 km</div>
+  </div>
+</div>
+
+<!-- KPIs: Energy -->
+<div class="kpi-row">
+  <div class="kpi-box">
+    <div class="kpi-label">PE saved Q2 2026</div>
+    <div class="kpi-value">36.7 TWh</div>
+    <div class="kpi-sub">gross · diesel WTT 1.26 · trucks ≥ 3.5 t</div>
+  </div>
+  <div class="kpi-box" style="border-top-color: #4a6fa5;">
+    <div class="kpi-label">PE net Q2 2026</div>
+    <div class="kpi-value">12.9 TWh</div>
+    <div class="kpi-sub">net savings · grid factor 1.74 (2026)</div>
   </div>
 </div>
 
@@ -104,6 +118,14 @@
   <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor Q2 2026</div>
 </div>
 
+<!-- Chart 3: Energy balance -->
+<div class="chart-box">
+  <div class="chart-title">HDV Primary Energy Balance — Trucks ≥ 3.5 t</div>
+  <div class="chart-subtitle">Quarterly TWh · gross savings = net savings + electricity overhead · WTT diesel 1.26 · grid factor interpolated</div>
+  <canvas id="chart-energy" height="110"></canvas>
+  <div class="chart-source">Source: China Energy Monitor · ICCT ID-637 · JEC WTW v5</div>
+</div>
+
 <script>
   Chart.defaults.color         = '#9d8a80';
   Chart.defaults.borderColor   = '#1e1a3a';
@@ -118,6 +140,10 @@
   const PKW    = [23464,25184,26789,29971,34715,38499,43831,52202,62665,70577,81786,95259,108575,119655,133300,150772,167614,182793,200538,225879,251951,269524,289992,317756,343541,357746];
   const HEAVY  = [164,315,599,896,1100,1451,2285,4255,5337,7056,8709,11824,13250,15467,18113,22673,26133,31427,37998,48588,58114,73559,92111,121849,135565,165838];
   const MEDIUM = [88,283,545,926,1054,1386,1861,2800,3071,3565,4274,6075,6365,7041,8259,9671,10710,12526,14740,17761,19766,23301,27108,31394,34166,38949];
+  // Energy balance: HDV only (trucks ≥ 3.5 t), quarterly TWh
+  const PE_SAVED = [0.045,0.107,0.205,0.326,0.386,0.508,0.743,1.264,1.506,1.903,2.326,3.207,3.514,4.032,4.724,5.794,6.6,7.874,9.448,11.886,13.952,17.352,21.357,27.452,30.406,36.686];
+  const PE_ADDED = [0.032,0.071,0.136,0.212,0.247,0.325,0.487,0.856,1.009,1.297,1.591,2.18,2.337,2.7,3.163,3.911,4.336,5.189,6.246,7.91,9.055,11.344,14.064,18.301,19.632,23.828];
+  const PE_NET   = [0.013,0.036,0.069,0.114,0.139,0.183,0.256,0.408,0.497,0.606,0.735,1.026,1.177,1.332,1.562,1.884,2.264,2.685,3.202,3.976,4.897,6.007,7.293,9.152,10.774,12.858];
 
   const commonAxes = {
     x: { grid: { color: '#1e1a3a' }, ticks: { callback: (val, idx) => { const q = QUARTERS[idx]; if (!q) return null; return (q.endsWith('Q1') || idx === QUARTERS.length - 1) ? q : null; } } },
@@ -164,6 +190,44 @@
         tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('en-US')} b/d` } }
       },
       scales: commonAxes
+    }
+  });
+
+  // Chart 3: Energy balance (HDV only)
+  new Chart(document.getElementById('chart-energy'), {
+    type: 'line',
+    data: {
+      labels: QUARTERS,
+      datasets: [
+        {
+          label: 'Net savings (PE saved − electricity overhead)',
+          data: PE_NET,
+          fill: 'origin',
+          backgroundColor: 'rgba(14,154,132,0.75)',
+          borderColor: 'rgba(14,154,132,0)',
+          borderWidth: 0, pointRadius: 0, tension: 0.3
+        },
+        {
+          label: 'Electricity added (upstream, grid factor)',
+          data: PE_ADDED,
+          fill: '-1',
+          backgroundColor: 'rgba(222,130,18,0.75)',
+          borderColor: 'rgba(222,130,18,0)',
+          borderWidth: 0, pointRadius: 0, tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12, padding: 16 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)} TWh` } }
+      },
+      scales: {
+        x: { grid: { color: '#1e1a3a' }, ticks: { callback: (val, idx) => { const q = QUARTERS[idx]; if (!q) return null; return (q.endsWith('Q1') || idx === QUARTERS.length - 1) ? q : null; } } },
+        y: { stacked: true, grid: { color: '#1e1a3a' }, ticks: { callback: v => v + ' TWh' } }
+      }
     }
   });
 
