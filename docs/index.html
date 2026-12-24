@@ -158,10 +158,13 @@
   }
 
   function tickCallback(QUARTERS) {
+    const lastQ1 = QUARTERS.reduce((acc, q, i) => q.endsWith('Q1') ? i : acc, -1);
     return (val, idx) => {
       const q = QUARTERS[idx];
       if (!q) return null;
-      return (q.endsWith('Q1') || idx === QUARTERS.length - 1) ? q : null;
+      if (q.endsWith('Q1')) return q;
+      if (idx === QUARTERS.length - 1 && idx - lastQ1 >= 3) return q;
+      return null;
     };
   }
 

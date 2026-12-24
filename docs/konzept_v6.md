@@ -17,6 +17,7 @@ status: v6
 | v4 | 24.12.2026 | Alle verbleibenden Abschnitte auf Entscheidungen nachgezogen; Falschzuschreibung E+F korrigiert; Rechenfehler Flottenmix behoben (36,7 → 36,6 L, keine Division durch 0,99); Parametertabellen aktualisiert; Modellprobe und Zielkorridor neu; Claudes Analyse neu geschrieben |
 | v5 | 24.12.2026 | Claudes Analyse entfernt; Bewertungsblöcke in E+F entfernt; Strom-Gewichtung H korrigiert (146 → 145 kWh); Einzelbarrel-Tabelle 36,7 → 36,6 L; Executive Summary, Busse-Abschnitt, Plausibilitätsvergleich, ID-413-Eintrag nachgezogen |
 | v6 | 24.12.2026 | Visualisierungskonzept: Energiebilanz-Grafik ergänzt (Entscheidung H); Zielkorridor auf Modelloutput aktualisiert (PKW ~358.000, Summe ~563.000); Methodik-Dokumentation im Repro angelegt (docs/methodik.md) |
+| v7 | 24.12.2026 | Visualisierungskonzept korrigiert: Energiebilanz-Grafik zeigt PKW+HDV kombiniert (nicht HDV-only); Chart-Typ bar+line mixed (nicht gestapelte Fläche); Prüfwerte auf kombinierte Werte aktualisiert; HDV-Einzelgrafik ergänzt |
 
 ## Inhaltsverzeichnis
 
@@ -506,20 +507,25 @@ Die PKW-Schicht in der Gesamtgrafik zeigt Benzinbarrel (rund 358.000 b/d, Q2-Dur
 
 Hinweis: PKW-Rohöl-Einzelgrafik bleibt bei ~860.000 b/d. Schwerlkw-Modellprobe mit δ = 1 (Kpler-Vergleich): rund 212.000 b/d, Differenz zu Kpler (230.000 b/d) liegt im Rahmen des ungeklärten Perimeters.
 
+### HDV-Einzelgrafik
+
+Ein zweites gestapeltes Flächendiagramm, Quartalsbasis, Y-Achse in Diesel-b/d. Zeigt ausschließlich Mittellkw und Schwerlkw, ohne PKW-Schicht. Dient als Isolierungsansicht für das HDV-Modell.
+
 ### Energiebilanz-Grafik (Entscheidung H)
 
-Ein zweites gestapeltes Flächendiagramm, Quartalsbasis, Y-Achse in TWh. Es zeigt ausschließlich HDV (Lkw ab 3,5 t), analog zur PKW-Energiebilanz im CEM. Zwei Schichten:
+Ein gemischtes Balken-Linien-Diagramm (Chart.js mixed bar+line), Quartalsbasis, Y-Achse in TWh. Es zeigt **PKW + HDV kombiniert** (Datenquelle: `transport_combined_quarterly.csv`, Spalten `total_pe_saved_twh`, `total_pe_added_twh`, `total_pe_net_twh`). Drei Datenreihen:
 
 ```
 TWh / Quartal
      ▲
-     │  ████ Strom (zugeführt, Netzfaktor)
-     │  ████ Nettoeinsparung (PE eingespart minus Strom)
+     │  ▓▓▓ PE fuel savings (teal, positive Balken)
+     │  ▒▒▒ PE grid cost (orange, negative Balken)
+     │  ─── Net PE savings (gelbe Linie)
      └────────────────────► Quartal
       2020-Q1        2026-Q2
 ```
 
-Die Gesamthöhe entspricht der eingesparten Primärenergie (PE_saved). Die untere Schicht zeigt die Nettoeinsparung, die obere den Stromaufwand (Upstream-Faktor). Prüfwerte Q2 2026: PE_saved = 36,7 TWh, PE_added = 23,8 TWh, PE_net = 12,9 TWh.
+Die Nettolinie entspricht PE_saved − PE_added. Die Gridkosten-Balken sind als negative Werte dargestellt (spiegeln nach unten). Prüfwerte Q2 2026 (kombiniert PKW+HDV): PE_saved = 93,9 TWh, PE_added = 60,0 TWh, PE_net = 34,0 TWh.
 
 ---
 
