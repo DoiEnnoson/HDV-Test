@@ -1,0 +1,42 @@
+# HDV Oil Displacement Model — Parameter Configuration
+# Stand: 2026-12-24
+# Grundlage: Konzept v5 + HDV-Entscheidungen 24.12.2026
+
+heavy:
+  f_ice_l_100km: 36.6          # L/100km; ID-637 Tab. A1, CHTC; gewichtet 73% Sattelzug + 27% Kipper 16-20t (E)
+  f_ice_sensitivity: 40.6      # L/100km; obere Sensitivität: Kipper 25-31t (E)
+  km_year: 65000               # km/Jahr; CATARC via ICCT ID-455 (Zhao & Ren 2022)
+  delta: 0.78                  # Verdrängungsfaktor; Kilometeranteil Gas-Lkw 2024: ~22% (C)
+  kwh_100km: 145.0             # kWh/100km; gewichtet: (0.73×169.0)+(0.27×81.3); ID-637 Tab. B2 (H)
+  weibull_k: 2.5               # Formparameter; Analogie PKW-Modell
+  weibull_lambda: 9.8          # Skalenparameter (Jahre); Median 8.5J (Peng et al. 2024)
+
+medium:
+  f_ice_l_100km: 11.0          # L/100km; ID-637 Tab. A1, Solo-Lkw 3.5-4.5t (F)
+  km_year: 42000               # km/Jahr; ID-637 Tab. C1, Solo-Lkw 3.5-4.5t (F)
+  delta: 1.0                   # kein nennenswerter Gas-Anteil (F)
+  kwh_100km: 28.7              # kWh/100km; ID-637 Tab. B2, Solo-Lkw 3.5-4.5t (H)
+  weibull_k: 2.5               # Formparameter; Analogie PKW-Modell
+  weibull_lambda: 11.0         # Skalenparameter (Jahre); Median 9.5J Cargo-Truck (Peng et al. 2024)
+
+constants:
+  litres_per_barrel: 158.99    # identisch PKW-Modell
+  lhv_diesel_kwh_l: 9.80      # Heizwert Diesel (physikalische Konstante)
+  wtt_diesel: 1.26             # Well-to-Tank-Faktor Diesel; JEC WTW v5, DOF1-Pfad (H)
+  benzin_yield: 0.43           # Rohöl → Benzin; nur für PKW-Rückrechnung (Kombinationsskript)
+
+# Netzfaktor GF je Jahr (aus PKW-Skript übernommen, F3)
+grid_factor:
+  2020: 2.10
+  2021: 2.03
+  2022: 1.96
+  2023: 1.89
+  2024: 1.83
+  2025: 1.80
+  2026: 1.80
+
+# Rechenregeln (Umsetzungsplan F1-F3)
+rules:
+  full_quarter_counting: true  # F1: Quartalsverkäufe zählen voll im Kaufquartal
+  eta_availability: false      # F2: kein Verfügbarkeitsfaktor (PKW: 0.95, Lkw: nicht anwenden)
+  separate_charging_losses: false  # F3: Ladeverluste nicht gesondert (wie PKW-Skript)
