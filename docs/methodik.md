@@ -13,7 +13,7 @@ HDV-Test/
 ├── config/
 │   └── parameters.yaml          ← alle Parameter, Netzfaktor, Dateinamen
 ├── data/
-│   ├── raw/                     ← ICCT-CSV, PKW-CSV (nicht versioniert)
+│   ├── raw/                     ← ICCT-CSV, PKW-CSV (mit Abrufdatum im Dateinamen)
 │   ├── clean/
 │   │   └── icct_sales_quarterly.csv
 │   └── output/
@@ -69,7 +69,7 @@ PKW-CSV → 04_combine → transport_combined_quarterly
 | Regel | Beschreibung |
 |---|---|
 | **F1** Vollquartal-Zählung | Fahrzeuge, die in Quartal Q verkauft werden, zählen vollständig in Q (age = 0, Survival = 1,0). Keine anteilige Zählung nach Monat. |
-| **F2** Kein Verfügbarkeitsfaktor | PKW-Modell verwendet η = 0,95 (Standzeiten). Für Lkw nicht angewendet: Lkw laufen im Flottenbetrieb kontinuierlicher. |
+| **F2** Kein Verfügbarkeitsfaktor | PKW-Modell verwendet η = 0,95 (Standzeiten). Für Lkw nicht angewendet: Die Lkw-Fahrleistungen (CATARC 65.000 km, ID-637 42.000 km) sind bereits tatsächlich gefahrene Jahresdurchschnitte — ein weiterer Abschlag würde doppelt kürzen. |
 | **F3** Energiebilanz analog PKW | Gleiche Logik wie PKW-Skript: Diesel-WTT 1,26 für PE_saved; Netzfaktor für PE_added; keine gesonderten Ladeverluste. |
 
 ---
@@ -183,13 +183,13 @@ Vollständige Protokolle: `docs/entscheidungen.md`.
 
 | Ent. | Sachverhalt | Entscheidung |
 |---|---|---|
-| **A** | Einheit der Gesamtgrafik | Kraftstoffbarrel (Benzin + Diesel addierbar); nicht Rohöläquivalent |
-| **B** | FCEV-Behandlung | Als BEV; FCEV-Anteil < 2% bei Lkw, innerhalb Modellungenauigkeit |
-| **C** | Delta Schwerlkw | δ = 0,78; Gas-Lkw-Anteil ~22% (Daten 2024) |
-| **D** | Busse | V1 ausgeschlossen; Methodik für V2 liegt bereit (~161.000 b/d aus MoT-Bestand) |
+| **A** | PKW-Modell | Bleibt vorerst unverändert; Lücke zu IEA und Goldman Sachs wird offen ausgewiesen; eigener Rechercheauftrag läuft |
+| **B** | Kachel auf der Startseite | Vertagt bis nach dem Test-Repository |
+| **C** | Delta Schwerlkw | δ = 0,78; Gas-Lkw-Anteil ~22% im Bestand 2024 |
+| **D** | Busse | V1 ausgeschlossen; MoT-Bestand als Erweiterungsoption (~161.000 b/d, Schätzspanne 83.000–280.000) |
 | **E** | Diesel-Verbrauch Schwerlkw | 36,6 L/100km; ICCT ID-637, Flottenmix gewichtet; Sensitivität 40,6 L |
 | **F** | Diesel-Verbrauch Mittellkw | 11,0 L/100km, 42.000 km/Jahr; ICCT ID-637 Solo-Lkw 3,5–4,5t |
-| **G** | Zeitreihenende | Letztes vollständiges ICCT-Quartal; PKW monatlich auf Quartal aggregiert |
+| **G** | Zeitreihenende | Letztes vollständiges ICCT-Quartal; PKW-Monatswerte werden bis dorthin nachgezogen; keine Projektion |
 | **H** | Energiebilanz | V1 enthält Energiebilanz; WTT_D = 1,26 (JEC WTW v5); kWh aus ID-637 je Segment |
 
 ---
