@@ -4,8 +4,8 @@ Combines the PKW fuel savings (monthly) with HDV displacement (quarterly)
 into a single quarterly transport output.
 
 PKW: crude_disp_mb_d × benzin_yield → benzin_mb_d (Kraftstoffbarrel/Tag)
-     Only rows with type == "historical". Months are averaged to quarters
-     weighted by days (approximated as equal weight per month → mean).
+     Only rows with type == "historical". Months within a quarter are averaged
+     (simple mean — day-count differences between months are negligible).
      Energy columns are summed per quarter.
 
 HDV: already quarterly Diesel barrel/day.
@@ -29,14 +29,18 @@ import sys
 from pathlib import Path
 
 ROOT    = Path(__file__).resolve().parent.parent
-PKW_F   = ROOT / "data" / "raw"    / "fuel_savings_pkw_abruf261224.csv"
 HDV_F   = ROOT / "data" / "output" / "hdv_fuel_savings.csv"
 PARAMS  = ROOT / "config"          / "parameters.yaml"
 OUT     = ROOT / "data" / "output" / "transport_combined_quarterly.csv"
 
+with open(PARAMS) as _f:
+    _p = yaml.safe_load(_f)
+PKW_F = ROOT / "data" / "raw" / _p["input_files"]["pkw_fuel_savings"]
+
 CHECK_Q  = "2026-Q2"
-# pkw_benzin_b_d: Konzept nennt ~370000 als Juniwert 2026; Q2-Durchschnitt (Apr-Jun) liegt bei ~358000
-TARGETS  = {"pkw_benzin_b_d": 358_000, "total_fuel_b_d": 575_000}
+# pkw_benzin_b_d: Konzept nennt ~370000 als Juniwert 2026; Q2-Durchschnitt (Apr-Jun) ~358000
+# total_fuel_b_d: 358000 + 165838 + 38949 = 562787 → Sollwert 563000
+TARGETS  = {"pkw_benzin_b_d": 358_000, "total_fuel_b_d": 563_000}
 TOLERANCE = 0.03
 
 
@@ -93,6 +97,7 @@ def main() -> None:
                                             "total_fuel_b_d": 0, "heavy_delta1_b_d": 0,
                                             "heavy_sens_b_d": 0, "total_pe_saved_twh": 3,
                                             "total_pe_added_twh": 3, "total_pe_net_twh": 3})
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     combined[cols].to_csv(OUT, index=False)
 
     # --- spot checks ---

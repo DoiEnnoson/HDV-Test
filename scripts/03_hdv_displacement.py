@@ -83,14 +83,17 @@ def main() -> None:
         d_h_d1   = displacement_b_d(fh, h["km_year"], h["f_ice_l_100km"],    1.0,        c["litres_per_barrel"])
         d_h_sens = displacement_b_d(fh, h["km_year"], h["f_ice_sensitivity"], h["delta"], c["litres_per_barrel"])
 
-        # energy: diesel saved (before WTT)
-        diesel_litres_heavy  = fh * h["km_year"] * h["f_ice_l_100km"]  / 100 * h["delta"]
-        diesel_litres_medium = fm * m["km_year"] * m["f_ice_l_100km"]  / 100 * m["delta"]
-        pe_saved_twh = (diesel_litres_heavy + diesel_litres_medium) * c["lhv_diesel_kwh_l"] * c["wtt_diesel"] / 1e12
+        # energy: quarterly km (annual / 4), TWh = kWh / 1e9
+        qkm_h = h["km_year"] / 4
+        qkm_m = m["km_year"] / 4
 
-        # energy: electricity added (no delta — every e-truck uses power)
-        elec_heavy_twh  = fh * h["km_year"] * h["kwh_100km"] / 100 * gf_yr / 1e12
-        elec_medium_twh = fm * m["km_year"] * m["kwh_100km"] / 100 * gf_yr / 1e12
+        diesel_litres_heavy  = fh * qkm_h * h["f_ice_l_100km"] / 100 * h["delta"]
+        diesel_litres_medium = fm * qkm_m * m["f_ice_l_100km"] / 100 * m["delta"]
+        pe_saved_twh = (diesel_litres_heavy + diesel_litres_medium) * c["lhv_diesel_kwh_l"] * c["wtt_diesel"] / 1e9
+
+        # electricity added (no delta — every e-truck uses power regardless of what it replaced)
+        elec_heavy_twh  = fh * qkm_h * h["kwh_100km"] / 100 * gf_yr / 1e9
+        elec_medium_twh = fm * qkm_m * m["kwh_100km"] / 100 * gf_yr / 1e9
         pe_added_twh = elec_heavy_twh + elec_medium_twh
 
         records.append({
@@ -106,6 +109,7 @@ def main() -> None:
         })
 
     out = pd.DataFrame(records)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(OUT, index=False)
 
     # --- spot checks ---

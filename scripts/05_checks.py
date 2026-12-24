@@ -36,6 +36,32 @@ def run_script(script: str) -> bool:
     return True
 
 
+CHECK_Q        = "2026-Q2"
+ENERGY_TARGETS = {"pe_saved_twh": 36.7, "pe_net_twh": 12.9}
+ENERGY_TOL     = 0.05   # 5% — energy balance is less tightly constrained than barrel output
+
+
+def check_energy(ok_ref: list) -> bool:
+    path = ROOT / "data/output/hdv_fuel_savings.csv"
+    if not path.exists():
+        return True   # structural check handles missing file
+    df = pd.read_csv(path)
+    row = df[df["quarter"] == CHECK_Q]
+    if row.empty:
+        print(f"  ✗ Energieprüfung: {CHECK_Q} nicht gefunden")
+        ok_ref[0] = False
+        return False
+    all_ok = True
+    for col, target in ENERGY_TARGETS.items():
+        val = float(row[col].iloc[0])
+        ok  = abs(val - target) / target <= ENERGY_TOL
+        print(f"  {CHECK_Q} {col}={val:.3f} TWh  (Ziel ~{target} TWh) {'✓' if ok else '⚠ ABWEICHUNG'}")
+        if not ok:
+            ok_ref[0] = False
+            all_ok = False
+    return all_ok
+
+
 def check_outputs() -> bool:
     ok = True
     files = {
@@ -86,6 +112,12 @@ def main() -> None:
 
     print(f"\n[Output-Dateien]")
     if not check_outputs():
+        all_ok = False
+
+    print(f"\n[Energiebilanz {CHECK_Q}]")
+    ok_ref = [True]
+    check_energy(ok_ref)
+    if not ok_ref[0]:
         all_ok = False
 
     print("\n" + "=" * 60)

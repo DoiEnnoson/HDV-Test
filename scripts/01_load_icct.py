@@ -15,12 +15,17 @@ Checks:
 """
 
 import pandas as pd
+import yaml
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW  = ROOT / "data" / "raw" / "ICCT-regional-sales_China_2020-2026_abruf261224.csv"
-OUT  = ROOT / "data" / "clean" / "icct_sales_quarterly.csv"
+ROOT   = Path(__file__).resolve().parent.parent
+PARAMS = ROOT / "config" / "parameters.yaml"
+OUT    = ROOT / "data" / "clean" / "icct_sales_quarterly.csv"
+
+with open(PARAMS) as f:
+    _p = yaml.safe_load(f)
+RAW = ROOT / "data" / "raw" / _p["input_files"]["icct_sales"]
 
 EXPECTED_COLS = {"Year", "Quarter", "Total ZE sales", "Buses", "Medium trucks", "Heavy trucks"}
 CHECK_Q       = "2026-Q2"
@@ -89,6 +94,7 @@ def main() -> None:
         print(f"FEHLER Prüfwert {CHECK_Q}: heavy={h} (erwartet {CHECK_HEAVY}), medium={m} (erwartet {CHECK_MEDIUM})")
         sys.exit(1)
 
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT, index=False)
     print(f"OK — {len(df)} Quartale gespeichert: {first_q} bis {last_q}")
     print(f"     Prüfwert {CHECK_Q}: heavy={h}, medium={m} ✓")

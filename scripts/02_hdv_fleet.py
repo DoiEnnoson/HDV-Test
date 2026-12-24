@@ -61,6 +61,7 @@ def main() -> None:
         records.append({"quarter": q_t, "fleet_heavy": round(fleet_h), "fleet_medium": round(fleet_m)})
 
     out = pd.DataFrame(records)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(OUT, index=False)
 
     # --- spot check ---

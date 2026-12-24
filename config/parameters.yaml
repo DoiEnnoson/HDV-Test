@@ -25,15 +25,20 @@ constants:
   wtt_diesel: 1.26             # Well-to-Tank-Faktor Diesel; JEC WTW v5, DOF1-Pfad (H)
   benzin_yield: 0.43           # Rohöl → Benzin; nur für PKW-Rückrechnung (Kombinationsskript)
 
-# Netzfaktor GF je Jahr (aus PKW-Skript übernommen, F3)
+# Netzfaktor GF — Stützwerte identisch compute_fuel_savings.py (F3)
+# Zwischenjahre werden linear interpoliert (wie im PKW-Skript)
 grid_factor:
   2020: 2.10
-  2021: 2.03
-  2022: 1.96
-  2023: 1.89
-  2024: 1.83
   2025: 1.80
-  2026: 1.80
+  2030: 1.50
+  2035: 1.30
+  2040: 1.15
+  2060: 1.03
+
+# Eingabedateien (data/raw/)
+input_files:
+  icct_sales: "ICCT-regional-sales_China_2020-2026_abruf261224.csv"
+  pkw_fuel_savings: "fuel_savings_pkw_abruf261224.csv"
 
 # Rechenregeln (Umsetzungsplan F1-F3)
 rules:
