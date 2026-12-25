@@ -1,6 +1,6 @@
-# HDV Oil Displacement Model — Parameter Configuration
-# Stand: 2026-12-24
-# Grundlage: Konzept v5 + HDV-Entscheidungen 24.12.2026
+# HDV + PKW Oil Displacement Model — Parameter Configuration
+# Stand: 2026-12-25
+# Grundlage: Konzept v8 (PKW P1–P4, 25.12.2026) + HDV-Entscheidungen 24.12.2026
 
 heavy:
   f_ice_l_100km: 36.6          # L/100km; ID-637 Tab. A1, CHTC; gewichtet 73% Sattelzug + 27% Kipper 16-20t (E)
@@ -19,11 +19,21 @@ medium:
   weibull_k: 2.5               # Formparameter; Analogie PKW-Modell
   weibull_lambda: 11.0         # Skalenparameter (Jahre); Median 9.5J Cargo-Truck (Peng et al. 2024)
 
+pkw:
+  km_year: 12300               # km/Jahr; Ou et al. 2019 (169.296 Pkw, 82 Städte) / Ember (P1)
+  uf: 0.55                     # elektrischer Fahranteil PHEV + EREV; Ember / NEV Big Data 2024 (P3)
+  delta: 0.90                  # Verdrängungsfaktor (P1)
+  f_ice_l_100km: 6.2           # L/100km Benzin
+  e_bev_kwh_100km: 16.0        # kWh/100km Elektro
+  lhv_petrol_kwh_l: 8.92       # Heizwert Benzin
+  wtt_petrol: 1.24             # Well-to-Tank-Faktor Benzin; JEC WTW v5, COG1-Pfad
+  weibull_k: 2.5
+  weibull_lambda: 14.9         # Jahre; Median Verschrottung ~12,9 Jahre
+
 constants:
   litres_per_barrel: 158.99    # identisch PKW-Modell
   lhv_diesel_kwh_l: 9.80      # Heizwert Diesel (physikalische Konstante)
   wtt_diesel: 1.26             # Well-to-Tank-Faktor Diesel; JEC WTW v5, DOF1-Pfad (H)
-  benzin_yield: 0.43           # Rohöl → Benzin; nur für PKW-Rückrechnung (Kombinationsskript)
 
 # Netzfaktor GF — Stützwerte identisch compute_fuel_savings.py (F3)
 # Zwischenjahre werden linear interpoliert (wie im PKW-Skript)
@@ -38,7 +48,7 @@ grid_factor:
 # Eingabedateien (data/raw/)
 input_files:
   icct_sales: "ICCT-regional-sales_China_2020-2026_abruf261224.csv"
-  pkw_fuel_savings: "fuel_savings_pkw_abruf261224.csv"
+  pkw_fuel_savings: "fuel_savings_pkw_v8_abruf261225.csv"
 
 # Rechenregeln (Umsetzungsplan F1-F3)
 rules:

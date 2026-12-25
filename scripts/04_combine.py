@@ -3,7 +3,7 @@
 Combines the PKW fuel savings (monthly) with HDV displacement (quarterly)
 into a single quarterly transport output.
 
-PKW: crude_disp_mb_d × benzin_yield → benzin_mb_d (Kraftstoffbarrel/Tag)
+PKW: fuel_bpd column read directly (Konzept v8, P4 — no crude back-calculation).
      Only rows with type == "historical". Months within a quarter are averaged
      (simple mean — day-count differences between months are negligible).
      Energy columns are summed per quarter.
@@ -13,14 +13,14 @@ HDV: already quarterly Diesel barrel/day.
 Output is cut at the last ICCT quarter (Entscheidung G):
 only quarters where both PKW and HDV data are complete.
 
-Input:  data/raw/fuel_savings_pkw_abruf261224.csv
+Input:  data/raw/fuel_savings_pkw_v8_abruf261225.csv  (run 00_pkw_fuel_savings.py first)
         data/output/hdv_fuel_savings.csv
         config/parameters.yaml
 Output: data/output/transport_combined_quarterly.csv
 
 Check (Q2 2026, ±3%):
-  pkw_benzin_b_d  ≈ 370000
-  total_fuel_b_d  ≈ 575000
+  pkw_benzin_b_d  ≈ 468000
+  total_fuel_b_d  ≈ 673000
 """
 
 import pandas as pd
@@ -38,9 +38,9 @@ with open(PARAMS) as _f:
 PKW_F = ROOT / "data" / "raw" / _p["input_files"]["pkw_fuel_savings"]
 
 CHECK_Q  = "2026-Q2"
-# pkw_benzin_b_d: Konzept nennt ~370000 als Juniwert 2026; Q2-Durchschnitt (Apr-Jun) ~358000
-# total_fuel_b_d: 358000 + 165838 + 38949 = 562787 → Sollwert 563000
-TARGETS  = {"pkw_benzin_b_d": 358_000, "total_fuel_b_d": 563_000}
+# PKW v8: Q2-Durchschnitt (Apr-Jun) ~468,000 b/d (Konzept v8, P1–P4)
+# total:  468,000 + ~205,000 HDV = ~673,000
+TARGETS  = {"pkw_benzin_b_d": 468_000, "total_fuel_b_d": 673_000}
 TOLERANCE = 0.03
 
 
@@ -51,15 +51,11 @@ def month_to_quarter(period: str) -> str:
 
 
 def main() -> None:
-    with open(PARAMS) as f:
-        p = yaml.safe_load(f)
-    benzin_yield = p["constants"]["benzin_yield"]
-
-    # --- PKW: historical only, convert to benzin barrel/day ---
+    # --- PKW: historical only, fuel_bpd direct (Konzept v8, P4 — no crude conversion) ---
     pkw = pd.read_csv(PKW_F)
     pkw = pkw[pkw["type"] == "historical"].copy()
     pkw["quarter"] = pkw["period"].apply(month_to_quarter)
-    pkw["benzin_b_d"] = pkw["crude_disp_mb_d"] * benzin_yield * 1_000_000
+    pkw["benzin_b_d"] = pkw["fuel_bpd"]
 
     pkw_q = pkw.groupby("quarter").agg(
         pkw_benzin_b_d  = ("benzin_b_d",   "mean"),

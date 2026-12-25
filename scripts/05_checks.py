@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = [
+    "scripts/00_pkw_fuel_savings.py",
     "scripts/01_load_icct.py",
     "scripts/02_hdv_fleet.py",
     "scripts/03_hdv_displacement.py",

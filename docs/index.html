@@ -65,8 +65,23 @@
 <p class="tagline" id="tagline">Test build · V1 model · Passenger cars + trucks ≥ 3.5 t · Buses excluded · Last data: loading…</p>
 
 <div class="notice">
-  Test repository — not yet merged into China Energy Monitor. All parameters from
-  <em>261224_HDV-Entscheidungen.md</em>. Pipeline check: 05_checks.py passed ✓
+  Test repository — not yet merged into China Energy Monitor. PKW parameters updated to Konzept v8 (P1–P4, 25.12.2026):
+  KM = 12,300 km/yr · UF = 0.55 (PHEV + EREV) · η removed · output in fuel barrels (no crude back-calculation).
+  Pipeline check: 05_checks.py passed ✓
+</div>
+
+<!-- KPIs: Full Year 2026 estimate (matches CEM layout) -->
+<div class="kpi-row">
+  <div class="kpi-box orange">
+    <div class="kpi-label">Est. Fuel Displaced &middot; Full Year 2026</div>
+    <div class="kpi-value" id="kpi-fuel-2026">—</div>
+    <div class="kpi-delta" id="kpi-fuel-2026-note" style="color:var(--text2)"></div>
+  </div>
+  <div class="kpi-box">
+    <div class="kpi-label">Est. Net Primary Energy Saved &middot; Full Year 2026</div>
+    <div class="kpi-value" id="kpi-pe-2026">—</div>
+    <div class="kpi-delta" id="kpi-pe-2026-note" style="color:var(--text2)"></div>
+  </div>
 </div>
 
 <!-- KPIs: Barrel -->
@@ -107,7 +122,7 @@
   <div class="chart-title">EV Oil Displacement — Passenger Cars + Trucks (≥ 3.5 t)</div>
   <div class="chart-subtitle">Fuel barrels per day · quarterly · passenger cars (gasoline) + trucks ≥ 3.5 t (diesel) · buses excluded</div>
   <canvas id="chart-combined" height="110"></canvas>
-  <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · PKW model unchanged</div>
+  <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · PKW model v8 (P1–P4, 25.12.2026)</div>
 </div>
 
 <!-- Chart 2: HDV only -->
@@ -201,6 +216,26 @@
     document.getElementById('kpi-pe-saved-value').textContent = parseFloat(last.total_pe_saved_twh).toFixed(1) + ' TWh';
     document.getElementById('kpi-pe-net-label').textContent   = `PE net ${lastQ}`;
     document.getElementById('kpi-pe-net-value').textContent   = parseFloat(last.total_pe_net_twh).toFixed(1) + ' TWh';
+
+    // Full Year 2026 estimate
+    const daysPerQ = { 'Q1': 90, 'Q2': 91, 'Q3': 92, 'Q4': 92 };
+    const fy2026   = rows.filter(r => r.quarter.startsWith('2026'));
+    if (fy2026.length > 0) {
+      const h1Bbl = fy2026.reduce((s, r) => {
+        const qn = r.quarter.split('-')[1];
+        return s + parseFloat(r.total_fuel_b_d) * (daysPerQ[qn] || 91);
+      }, 0);
+      const h1Mb    = h1Bbl / 1e6;
+      const h1PeNet = fy2026.reduce((s, r) => s + parseFloat(r.total_pe_net_twh), 0);
+      const nQ      = fy2026.length;
+      // Annualize: scale to 4 quarters
+      const fyMb    = Math.round(h1Mb    * (4 / nQ));
+      const fyPeNet = Math.round(h1PeNet * (4 / nQ));
+      document.getElementById('kpi-fuel-2026').textContent      = fyMb.toLocaleString('en-US') + ' mb';
+      document.getElementById('kpi-fuel-2026-note').textContent = nQ + ' quarters actual · H2 annualized';
+      document.getElementById('kpi-pe-2026').textContent        = fyPeNet + ' TWh';
+      document.getElementById('kpi-pe-2026-note').textContent   = 'net: fuel savings minus grid cost';
+    }
 
     const commonAxes = {
       x: { grid: { color: '#1e1a3a' }, ticks: { callback: tickCallback(QUARTERS) } },
