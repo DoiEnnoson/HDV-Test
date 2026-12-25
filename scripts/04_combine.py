@@ -38,9 +38,9 @@ with open(PARAMS) as _f:
 PKW_F = ROOT / "data" / "output" / _p["output_files"]["pkw_fuel_savings"]
 
 CHECK_Q  = "2026-Q2"
-# PKW v8: Q2-Durchschnitt (Apr-Jun) ~468,000 b/d (Konzept v8, P1–P4)
-# total:  468,000 + ~205,000 HDV = ~673,000
-TARGETS  = {"pkw_benzin_b_d": 468_000, "total_fuel_b_d": 673_000}
+# PKW v8: Q2-Durchschnitt (Apr-Jun) ~466,000 b/d (Konzept v8, P1–P4, KM/365-Formel)
+# total:  466,000 + ~205,000 HDV = ~671,000
+TARGETS  = {"pkw_benzin_b_d": 466_000, "total_fuel_b_d": 671_000}
 TOLERANCE = 0.03
 
 

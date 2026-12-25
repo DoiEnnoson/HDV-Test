@@ -136,14 +136,14 @@ def main():
             fleet_phev += sales_phev.get(x, 0.0) * s
             fleet_erev += sales_erev.get(x, 0.0) * s
 
-        f_elec   = fleet_bev + (fleet_phev + fleet_erev) * UF   # P3
+        f_elec   = fleet_bev + (fleet_phev + fleet_erev) * UF          # P3
         f_disp   = f_elec * DELTA
-        fuel_l   = f_disp * (KM / 12) * (F_ICE / 100)           # P1, P2 (no η)
-        fuel_bpd = (fuel_l / L_PER_BBL) / d                      # P4
-        fuel_bm  = (fuel_l / L_PER_BBL) / 1e6
+        fuel_bpd = f_disp * (KM / 365) * (F_ICE / 100) / L_PER_BBL  # P4 — daily rate
+        fuel_l_m = fuel_bpd * L_PER_BBL * d                           # monthly litres
+        fuel_bm  = fuel_bpd * d / 1e6                                 # Mio. bbl this month
 
-        pe_saved = fuel_l * LHV_B * WTT_B
-        elec_kwh = f_elec * (KM / 12) * (E_BEV / 100)
+        pe_saved = fuel_l_m * LHV_B * WTT_B
+        elec_kwh = f_elec * (KM / 365) * d * (E_BEV / 100)
         pe_added = elec_kwh * grid_factor(yr, GF)
         pe_net   = pe_saved - pe_added
 
@@ -168,9 +168,9 @@ def main():
     q2_26 = result[result["period"].isin(["2026-04", "2026-05", "2026-06"])]
     print(f"PKW v8 — {n_hist} historische + {n_proj} projizierte Monate, letzter: {result['period'].iloc[-1]}")
     if not aug26.empty:
-        print(f"  Aug 2026: {int(aug26['fuel_bpd'].iloc[0]):,} b/d  (Ziel ~486,000)")
+        print(f"  Aug 2026: {int(aug26['fuel_bpd'].iloc[0]):,} b/d  (Ziel ~495,000)")
     if not q2_26.empty:
-        print(f"  Q2 2026 Ø: {int(q2_26['fuel_bpd'].mean()):,} b/d  (Ziel ~468,000)")
+        print(f"  Q2 2026 Ø: {int(q2_26['fuel_bpd'].mean()):,} b/d  (Ziel ~466,000)")
     print(f"  Gespeichert: {out}")
 
 
