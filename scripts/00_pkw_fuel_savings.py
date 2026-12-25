@@ -1,64 +1,83 @@
 #!/usr/bin/env python3
 """
 PKW fuel displacement model — Konzept v8, Parameter P1–P4.
+Alle Parameter aus config/parameters.yaml.
 
-P1: KM = 12,300 km/year for both sides (Ou et al. 2019 / Ember)
-P2: η removed — empirical VKT already includes idle time (Kalenderzeit-Divisor)
-P3: UF = 0.55 for PHEV + EREV (Ember / NEV Big Data Report 2024)
-P4: fuel_bpd — Kraftstoffbarrel/Tag, keine Rohöl-Rückrechnung (Y_B entfällt)
+P1: km_year  — Ou et al. 2019 / Ember
+P2: η entfällt (kein eta_availability)
+P3: uf       — Ember / NEV Big Data 2024
+P4: fuel_bpd — Kraftstoffbarrel/Tag, keine Rohöl-Rückrechnung
 
-Input:  data/raw/china_car_sales_retail.csv
-Output: data/raw/fuel_savings_pkw_v8_abruf261225.csv
+Input:  data/raw/china_car_sales_retail.csv  (config: input_files.pkw_sales)
+Output: data/output/fuel_savings_pkw.csv     (config: output_files.pkw_fuel_savings)
 """
 
 import math
 import calendar
 from pathlib import Path
+import yaml
 import pandas as pd
 
-# ── Parameters (P1–P3) ──────────────────────────────────────────────────────
-KM         = 12_300   # km/year — P1: Ou et al. 2019 (169,296 cars, 82 cities); Ember reference
-UF         = 0.55     # PHEV + EREV electric utility factor — P3: Ember / NEV Big Data 2024
-F_ICE      = 6.2      # L/100 km, petrol consumption
-E_BEV      = 16.0     # kWh/100 km, EV electricity consumption
-DELTA      = 0.90     # displacement coefficient (share of electric km replacing an ICE)
-LHV_B      = 8.92     # kWh/L, lower heating value petrol
-WTT_B      = 1.24     # well-to-tank factor petrol (JEC WTW v5 COG1)
-L_PER_BBL  = 158.99
-WEIBULL_K  = 2.5
-WEIBULL_L  = 14.9     # years (median scrappage ~12.9 yr)
-START      = "2016-11"
-
-# China grid primary energy factor — declining as coal share falls
-GF = {2020: 2.10, 2025: 1.80, 2030: 1.50, 2035: 1.30, 2040: 1.15, 2060: 1.03}
+ROOT   = Path(__file__).resolve().parent.parent
+PARAMS = ROOT / "config" / "parameters.yaml"
+START  = "2016-11"
 
 
-def weibull_survival(age_yr: float) -> float:
-    return math.exp(-((age_yr / WEIBULL_L) ** WEIBULL_K))
+def load_params():
+    with open(PARAMS) as f:
+        p = yaml.safe_load(f)
+    pkw = p["pkw"]
+    gf  = {int(k): float(v) for k, v in p["grid_factor"].items()}
+    return dict(
+        KM        = float(pkw["km_year"]),
+        UF        = float(pkw["uf"]),
+        DELTA     = float(pkw["delta"]),
+        F_ICE     = float(pkw["f_ice_l_100km"]),
+        E_BEV     = float(pkw["e_bev_kwh_100km"]),
+        LHV_B     = float(pkw["lhv_petrol_kwh_l"]),
+        WTT_B     = float(pkw["wtt_petrol"]),
+        WK        = float(pkw["weibull_k"]),
+        WL        = float(pkw["weibull_lambda"]),
+        L_PER_BBL = float(p["constants"]["litres_per_barrel"]),
+        GF        = gf,
+        PKW_SALES = p["input_files"]["pkw_sales"],
+        PKW_OUT   = p["output_files"]["pkw_fuel_savings"],
+    )
 
 
-def grid_factor(year: int) -> float:
-    keys = sorted(GF)
-    if year <= keys[0]:  return GF[keys[0]]
-    if year >= keys[-1]: return GF[keys[-1]]
+def weibull_survival(age_yr, k, lam):
+    return math.exp(-((age_yr / lam) ** k))
+
+
+def grid_factor(year, gf):
+    keys = sorted(gf)
+    if year <= keys[0]:  return gf[keys[0]]
+    if year >= keys[-1]: return gf[keys[-1]]
     for i in range(len(keys) - 1):
         y0, y1 = keys[i], keys[i + 1]
         if y0 <= year <= y1:
             t = (year - y0) / (y1 - y0)
-            return GF[y0] + t * (GF[y1] - GF[y0])
-    return GF[keys[-1]]
+            return gf[y0] + t * (gf[y1] - gf[y0])
+    return gf[keys[-1]]
 
 
-def pidx(period: str) -> int:
+def pidx(period):
     return int(period[:4]) * 12 + int(period[5:7])
 
 
 def main():
-    root = Path(__file__).resolve().parent.parent
-    df   = pd.read_csv(root / "data" / "raw" / "china_car_sales_retail.csv", dtype=str)
-    df   = (df[(df["time_interval"] == "monthly") & (df["period"] >= START)]
-              .sort_values("period")
-              .reset_index(drop=True))
+    cfg = load_params()
+    KM, UF, DELTA     = cfg["KM"], cfg["UF"], cfg["DELTA"]
+    F_ICE, E_BEV      = cfg["F_ICE"], cfg["E_BEV"]
+    LHV_B, WTT_B      = cfg["LHV_B"], cfg["WTT_B"]
+    WK, WL            = cfg["WK"], cfg["WL"]
+    L_PER_BBL         = cfg["L_PER_BBL"]
+    GF                = cfg["GF"]
+
+    sales_path = ROOT / "data" / "raw" / cfg["PKW_SALES"]
+    df = pd.read_csv(sales_path, dtype=str)
+    df = (df[(df["time_interval"] == "monthly") & (df["period"] >= START)]
+            .sort_values("period").reset_index(drop=True))
 
     def to_num(col):
         return pd.to_numeric(df[col], errors="coerce").fillna(0.0).tolist()
@@ -83,23 +102,20 @@ def main():
         fleet_bev = fleet_phev = fleet_erev = 0.0
         for x in range(s_idx, t + 1):
             age = (t - x) / 12.0
-            s   = weibull_survival(age)
+            s   = weibull_survival(age, WK, WL)
             fleet_bev  += sales_bev.get(x, 0.0)  * s
             fleet_phev += sales_phev.get(x, 0.0) * s
             fleet_erev += sales_erev.get(x, 0.0) * s
 
-        # P3: same UF for PHEV and EREV
-        f_elec   = fleet_bev + (fleet_phev + fleet_erev) * UF
+        f_elec   = fleet_bev + (fleet_phev + fleet_erev) * UF   # P3
         f_disp   = f_elec * DELTA
-
-        # P1: single KM for both sides; P2: no η
-        fuel_l   = f_disp * (KM / 12) * (F_ICE / 100)
-        fuel_bpd = (fuel_l / L_PER_BBL) / d          # P4: fuel barrels/day, no crude conversion
-        fuel_bm  = (fuel_l / L_PER_BBL) / 1e6        # million barrels/month
+        fuel_l   = f_disp * (KM / 12) * (F_ICE / 100)           # P1, P2 (no η)
+        fuel_bpd = (fuel_l / L_PER_BBL) / d                      # P4
+        fuel_bm  = (fuel_l / L_PER_BBL) / 1e6
 
         pe_saved = fuel_l * LHV_B * WTT_B
-        elec_kwh = f_elec * (KM / 12) * (E_BEV / 100)   # P1 + P2 (no η)
-        pe_added = elec_kwh * grid_factor(yr)
+        elec_kwh = f_elec * (KM / 12) * (E_BEV / 100)
+        pe_added = elec_kwh * grid_factor(yr, GF)
         pe_net   = pe_saved - pe_added
 
         rows.append({
@@ -113,7 +129,8 @@ def main():
         })
 
     result = pd.DataFrame(rows)
-    out    = root / "data" / "raw" / "fuel_savings_pkw_v8_abruf261225.csv"
+    out = ROOT / "data" / "output" / cfg["PKW_OUT"]
+    out.parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(out, index=False)
 
     aug26 = result[result["period"] == "2026-08"]
@@ -122,8 +139,7 @@ def main():
     if not aug26.empty:
         print(f"  Aug 2026: {int(aug26['fuel_bpd'].iloc[0]):,} b/d  (Ziel ~486,000)")
     if not q2_26.empty:
-        q2_avg = int(q2_26["fuel_bpd"].mean())
-        print(f"  Q2 2026 Ø: {q2_avg:,} b/d  (Ziel ~468,000)")
+        print(f"  Q2 2026 Ø: {int(q2_26['fuel_bpd'].mean()):,} b/d  (Ziel ~468,000)")
     print(f"  Gespeichert: {out}")
 
 

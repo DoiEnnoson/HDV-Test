@@ -35,7 +35,7 @@ OUT     = ROOT / "data" / "output" / "transport_combined_quarterly.csv"
 
 with open(PARAMS) as _f:
     _p = yaml.safe_load(_f)
-PKW_F = ROOT / "data" / "raw" / _p["input_files"]["pkw_fuel_savings"]
+PKW_F = ROOT / "data" / "output" / _p["output_files"]["pkw_fuel_savings"]
 
 CHECK_Q  = "2026-Q2"
 # PKW v8: Q2-Durchschnitt (Apr-Jun) ~468,000 b/d (Konzept v8, P1–P4)

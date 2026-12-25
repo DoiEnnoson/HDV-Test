@@ -70,20 +70,6 @@
   Pipeline check: 05_checks.py passed ✓
 </div>
 
-<!-- KPIs: Full Year 2026 estimate (matches CEM layout) -->
-<div class="kpi-row">
-  <div class="kpi-box orange">
-    <div class="kpi-label">Est. Fuel Displaced &middot; Full Year 2026</div>
-    <div class="kpi-value" id="kpi-fuel-2026">—</div>
-    <div class="kpi-delta" id="kpi-fuel-2026-note" style="color:var(--text2)"></div>
-  </div>
-  <div class="kpi-box">
-    <div class="kpi-label">Est. Net Primary Energy Saved &middot; Full Year 2026</div>
-    <div class="kpi-value" id="kpi-pe-2026">—</div>
-    <div class="kpi-delta" id="kpi-pe-2026-note" style="color:var(--text2)"></div>
-  </div>
-</div>
-
 <!-- KPIs: Barrel -->
 <div class="kpi-row">
   <div class="kpi-box">
@@ -113,7 +99,7 @@
   <div class="kpi-box" style="border-top-color: #4a6fa5;">
     <div class="kpi-label" id="kpi-pe-net-label">PE net</div>
     <div class="kpi-value" id="kpi-pe-net-value">—</div>
-    <div class="kpi-sub">net savings · grid factor 1.74 (2026)</div>
+    <div class="kpi-sub">net savings · fuel savings minus grid primary cost</div>
   </div>
 </div>
 
@@ -130,7 +116,7 @@
   <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost — Passenger Cars</div>
   <div class="chart-subtitle">TWh/month &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net PE savings (line)</div>
   <canvas id="chart-pkw-energy" height="110"></canvas>
-  <div class="chart-source">Source: China Energy Monitor · JEC WTW v5 COG1 · grid factor 2026 = 1.74</div>
+  <div class="chart-source">Source: China Energy Monitor · JEC WTW v5 COG1</div>
 </div>
 
 <!-- Chart 1: Combined stacked area -->
@@ -232,26 +218,6 @@
     document.getElementById('kpi-pe-saved-value').textContent = parseFloat(last.total_pe_saved_twh).toFixed(1) + ' TWh';
     document.getElementById('kpi-pe-net-label').textContent   = `PE net ${lastQ}`;
     document.getElementById('kpi-pe-net-value').textContent   = parseFloat(last.total_pe_net_twh).toFixed(1) + ' TWh';
-
-    // Full Year 2026 estimate
-    const daysPerQ = { 'Q1': 90, 'Q2': 91, 'Q3': 92, 'Q4': 92 };
-    const fy2026   = rows.filter(r => r.quarter.startsWith('2026'));
-    if (fy2026.length > 0) {
-      const h1Bbl = fy2026.reduce((s, r) => {
-        const qn = r.quarter.split('-')[1];
-        return s + parseFloat(r.total_fuel_b_d) * (daysPerQ[qn] || 91);
-      }, 0);
-      const h1Mb    = h1Bbl / 1e6;
-      const h1PeNet = fy2026.reduce((s, r) => s + parseFloat(r.total_pe_net_twh), 0);
-      const nQ      = fy2026.length;
-      // Annualize: scale to 4 quarters
-      const fyMb    = Math.round(h1Mb    * (4 / nQ));
-      const fyPeNet = Math.round(h1PeNet * (4 / nQ));
-      document.getElementById('kpi-fuel-2026').textContent      = fyMb.toLocaleString('en-US') + ' mb';
-      document.getElementById('kpi-fuel-2026-note').textContent = nQ + ' quarters actual · H2 annualized';
-      document.getElementById('kpi-pe-2026').textContent        = fyPeNet + ' TWh';
-      document.getElementById('kpi-pe-2026-note').textContent   = 'net: fuel savings minus grid cost';
-    }
 
     const commonAxes = {
       x: { grid: { color: '#1e1a3a' }, ticks: { callback: tickCallback(QUARTERS) } },
@@ -397,7 +363,7 @@
 
   // PKW monthly charts — fetched from fuel_savings_pkw_v8_abruf261225.csv
   async function initPkw() {
-    const pkw = await fetchCSV('data/raw/fuel_savings_pkw_v8_abruf261225.csv');
+    const pkw = await fetchCSV('data/output/fuel_savings_pkw.csv');
     const hist = pkw.filter(r => r.type === 'historical' && r.period >= '2020-01');
 
     const MONTHS   = hist.map(r => r.period);

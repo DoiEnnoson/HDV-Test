@@ -20,6 +20,7 @@ FMW color scheme (profil_visualisierung.md):
 
 import calendar
 from pathlib import Path
+import yaml
 import pandas as pd
 import matplotlib
 import matplotlib.pyplot as plt
@@ -36,7 +37,8 @@ LIGHT_BLUE  = '#5496B8'
 TEXT        = '#0E2841'
 
 ROOT    = Path(__file__).resolve().parent.parent
-PKW_CSV = ROOT / 'data' / 'raw' / 'fuel_savings_pkw_v8_abruf261225.csv'
+_params = yaml.safe_load((ROOT / 'config' / 'parameters.yaml').read_text())
+PKW_CSV = ROOT / 'data' / 'output' / _params['output_files']['pkw_fuel_savings']
 OUT_DIR = ROOT / 'docs'
 
 START = '2020-01'
@@ -154,16 +156,29 @@ def chart_energy_balance(df: pd.DataFrame):
     ax.set_xlim(-0.6, len(df) - 0.4)
     ax.axhline(0, color='#aaaaaa', linewidth=0.7, zorder=2)
 
-    # Direct labels for series (top-right area)
     ymax = pe_saved.max() * 1.2
-    ax.set_ylim(-pe_added.max() * 1.3, ymax)
+    ymin = -pe_added.max() * 1.3
+    ax.set_ylim(ymin, ymax)
 
-    ax.annotate('Fuel savings', xy=(0.98, 0.92), xycoords='axes fraction',
-                ha='right', fontsize=8, color=DARK_BLUE, fontweight='bold')
-    ax.annotate('Grid cost', xy=(0.98, 0.10), xycoords='axes fraction',
-                ha='right', fontsize=8, color=LIGHT_GREEN, fontweight='bold')
-    ax.annotate('Net', xy=(0.98, 0.65), xycoords='axes fraction',
-                ha='right', fontsize=8, color=LIGHT_BLUE, fontweight='bold')
+    bbox_lbl = dict(boxstyle='round,pad=0.2', facecolor=BG, edgecolor='none', alpha=0.9)
+
+    # "Fuel savings" — top right, above last bar
+    ax.annotate('Fuel savings',
+                xy=(len(df) - 1, pe_saved[-1]), xytext=(-4, 20),
+                textcoords='offset points', ha='right', va='bottom',
+                fontsize=8, color=DARK_BLUE, fontweight='bold', bbox=bbox_lbl)
+
+    # "Grid cost" — below zero line, next to last negative bar
+    ax.annotate('Grid cost',
+                xy=(len(df) - 1, -pe_added[-1]), xytext=(-4, -6),
+                textcoords='offset points', ha='right', va='top',
+                fontsize=8, color='#7F9D1E', fontweight='bold', bbox=bbox_lbl)
+
+    # "Net" — left of endpoint annotation to avoid overlap
+    ax.annotate('Net',
+                xy=(len(df) - 8, pe_net[-8]), xytext=(0, 8),
+                textcoords='offset points', ha='center', va='bottom',
+                fontsize=8, color=LIGHT_BLUE, fontweight='bold', bbox=bbox_lbl)
 
     # Title block
     fig.text(0.03, 0.97, 'Primary Energy Balance: Fuel Savings vs. Grid Cost — Passenger Cars',
@@ -172,7 +187,7 @@ def chart_energy_balance(df: pd.DataFrame):
              'TWh/month · fuel savings (dark blue) · grid cost (green, inverted) · net PE savings (blue line)',
              ha='left', va='top', fontsize=8, color=TEXT)
 
-    source_line(ax, 'Source: China Energy Monitor · JEC WTW v5 COG1 · grid factor 2026 = 1.74')
+    source_line(ax, 'Source: China Energy Monitor · JEC WTW v5 COG1')
 
     plt.tight_layout(rect=[0, 0.03, 1, 0.88])
     out = OUT_DIR / 'pkw_energy_balance.png'
