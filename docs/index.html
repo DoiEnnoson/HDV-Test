@@ -117,6 +117,22 @@
   </div>
 </div>
 
+<!-- Chart PKW-1: Fuel Displaced — monthly, PKW only -->
+<div class="chart-box">
+  <div class="chart-title">Fuel Displaced by China's EV Fleet — Passenger Cars</div>
+  <div class="chart-subtitle">Thousand barrels/day · gasoline · monthly · Konzept v8 (P1–P4)</div>
+  <canvas id="chart-pkw-displaced" height="110"></canvas>
+  <div class="chart-source">Source: China Energy Monitor · CPCA · Ou et al. 2019 · Ember / NEV Big Data 2024</div>
+</div>
+
+<!-- Chart PKW-2: Primary Energy Balance — monthly, PKW only -->
+<div class="chart-box">
+  <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost — Passenger Cars</div>
+  <div class="chart-subtitle">TWh/month &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net PE savings (line)</div>
+  <canvas id="chart-pkw-energy" height="110"></canvas>
+  <div class="chart-source">Source: China Energy Monitor · JEC WTW v5 COG1 · grid factor 2026 = 1.74</div>
+</div>
+
 <!-- Chart 1: Combined stacked area -->
 <div class="chart-box">
   <div class="chart-title">EV Oil Displacement — Passenger Cars + Trucks (≥ 3.5 t)</div>
@@ -378,6 +394,109 @@
     console.error('Failed to load data:', err);
     document.getElementById('tagline').textContent = 'Error loading data — check browser console';
   });
+
+  // PKW monthly charts — fetched from fuel_savings_pkw_v8_abruf261225.csv
+  async function initPkw() {
+    const pkw = await fetchCSV('data/raw/fuel_savings_pkw_v8_abruf261225.csv');
+    const hist = pkw.filter(r => r.type === 'historical' && r.period >= '2020-01');
+
+    const MONTHS   = hist.map(r => r.period);
+    const FUEL_BPD = hist.map(r => parseFloat(r.fuel_bpd) / 1_000);  // → kbd
+    const PE_SAVED = hist.map(r => parseFloat(r.pe_saved_twh));
+    const PE_ADDED = hist.map(r => parseFloat(r.pe_added_twh));
+    const PE_NET   = hist.map(r => parseFloat(r.pe_net_twh));
+
+    function monthTick(MONTHS) {
+      return (val, idx) => {
+        const p = MONTHS[idx];
+        if (!p) return null;
+        return p.endsWith('-01') ? p.slice(0, 4) : null;
+      };
+    }
+
+    // Chart PKW-1: monthly fuel displaced — bar
+    new Chart(document.getElementById('chart-pkw-displaced'), {
+      type: 'bar',
+      data: {
+        labels: MONTHS,
+        datasets: [{
+          label: 'Fuel displaced (gasoline)',
+          data: FUEL_BPD,
+          backgroundColor: TEAL,
+          borderWidth: 0,
+          barPercentage: 0.85,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y.toFixed(0)} kbd` } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { callback: monthTick(MONTHS), maxRotation: 0 } },
+          y: { beginAtZero: true, grid: { color: '#1e1a3a' },
+               ticks: { callback: v => v.toFixed(0) + ' kbd' } }
+        }
+      }
+    });
+
+    // Chart PKW-2: monthly primary energy balance — bar + line
+    const PE_ADDED_NEG = PE_ADDED.map(v => -v);
+    new Chart(document.getElementById('chart-pkw-energy'), {
+      type: 'bar',
+      data: {
+        labels: MONTHS,
+        datasets: [
+          {
+            type: 'bar',
+            label: 'PE fuel savings',
+            data: PE_SAVED,
+            backgroundColor: TEAL,
+            borderWidth: 0, barPercentage: 0.85, stack: 's',
+          },
+          {
+            type: 'bar',
+            label: 'PE grid cost',
+            data: PE_ADDED_NEG,
+            backgroundColor: ORANGE,
+            borderWidth: 0, barPercentage: 0.85, stack: 's',
+          },
+          {
+            type: 'line',
+            label: 'Net PE savings',
+            data: PE_NET,
+            borderColor: '#f5e642',
+            backgroundColor: 'transparent',
+            borderWidth: 2, pointRadius: 0, tension: 0,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
+          tooltip: {
+            mode: 'index', intersect: false,
+            callbacks: {
+              label: ctx => {
+                if (ctx.raw === null) return '';
+                const v = ctx.dataset.label === 'PE grid cost' ? (-ctx.raw).toFixed(2) : ctx.raw.toFixed(2);
+                return ` ${ctx.dataset.label}: ${v} TWh`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { callback: monthTick(MONTHS), maxRotation: 0 } },
+          y: { stacked: true, grid: { color: '#1e1a3a' },
+               ticks: { callback: v => v.toFixed(0) + ' TWh' } }
+        }
+      }
+    });
+  }
+
+  initPkw().catch(err => console.error('PKW charts failed:', err));
 </script>
 </body>
 </html>
