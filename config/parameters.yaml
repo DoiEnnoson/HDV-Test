@@ -22,7 +22,7 @@ medium:
 pkw:
   km_year: 12300               # km/Jahr; Ou et al. 2019 (169.296 Pkw, 82 Städte) / Ember (P1)
   uf: 0.55                     # elektrischer Fahranteil PHEV + EREV; Ember / NEV Big Data 2024 (P3)
-  delta: 0.90                  # Verdrängungsfaktor (P4-Entscheidung)
+  delta: 0.90                  # Verdrängungsfaktor (Schätzung, unverändert)
   f_ice_l_100km: 6.2           # L/100km Benzin
   e_bev_kwh_100km: 16.0        # kWh/100km Elektro
   lhv_petrol_kwh_l: 8.92       # Heizwert Benzin
