@@ -120,3 +120,4 @@ period,type,fuel_bpd,fuel_b_month,pe_saved_twh,pe_added_twh,pe_net_twh
 2026-09,historical,512138.8,15.364,27.02,12.19,14.83
 2026-10,historical,506126.4,15.69,27.59,12.45,15.15
 2026-11,historical,535387.6,16.062,28.25,12.74,15.5
+2026-12,projected,530086.3,16.433,28.9,13.04,15.86

@@ -65,6 +65,7 @@ def main() -> None:
 
     # --- HDV ---
     hdv = pd.read_csv(HDV_F)
+    hdv = hdv[hdv["type"] == "historical"].copy()
     hdv = hdv.rename(columns={
         "diesel_heavy_b_d":  "heavy_diesel_b_d",
         "diesel_medium_b_d": "medium_diesel_b_d",

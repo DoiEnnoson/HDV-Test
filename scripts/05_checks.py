@@ -18,6 +18,7 @@ SCRIPTS = [
     "scripts/02_hdv_fleet.py",
     "scripts/03_hdv_displacement.py",
     "scripts/04_combine.py",
+    "scripts/06_annual_estimate.py",
 ]
 
 
@@ -66,10 +67,11 @@ def check_energy(ok_ref: list) -> bool:
 def check_outputs() -> bool:
     ok = True
     files = {
-        "data/clean/icct_sales_quarterly.csv":      ["quarter", "heavy", "medium"],
-        "data/output/hdv_fleet_quarterly.csv":       ["quarter", "fleet_heavy", "fleet_medium"],
-        "data/output/hdv_fuel_savings.csv":          ["quarter", "diesel_heavy_b_d", "diesel_medium_b_d"],
-        "data/output/transport_combined_quarterly.csv": ["quarter", "pkw_benzin_b_d", "total_fuel_b_d"],
+        "data/clean/icct_sales_quarterly.csv":           ["quarter", "heavy", "medium"],
+        "data/output/hdv_fleet_quarterly.csv":            ["quarter", "fleet_heavy", "fleet_medium"],
+        "data/output/hdv_fuel_savings.csv":               ["quarter", "diesel_heavy_b_d", "diesel_medium_b_d"],
+        "data/output/transport_combined_quarterly.csv":   ["quarter", "pkw_benzin_b_d", "total_fuel_b_d"],
+        "data/output/transport_annual_estimate.csv":      ["year", "fuel_mb", "crude_mb"],
     }
     for rel_path, required_cols in files.items():
         path = ROOT / rel_path

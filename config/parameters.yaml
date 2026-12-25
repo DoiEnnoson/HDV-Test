@@ -34,6 +34,12 @@ constants:
   litres_per_barrel: 158.99    # identisch PKW-Modell
   lhv_diesel_kwh_l: 9.80      # Heizwert Diesel (physikalische Konstante)
   wtt_diesel: 1.26             # Well-to-Tank-Faktor Diesel; JEC WTW v5, DOF1-Pfad (H)
+  crude_per_fuel_bbl: 0.961    # Verarbeitungsgewinn 4,1 %; IEA Refinery Margin Methodology Juni 2026, asiatische Crackraffinerie; Spanne 0,941–0,980
+  crude_per_fuel_bbl_low: 0.941   # 6,3 % Verarbeitungsgewinn, EIA USA
+  crude_per_fuel_bbl_high: 0.980  # 2 % Verarbeitungsgewinn, vorsichtig
+
+annual_estimate:
+  year: 2026                   # Kachel-Jahr; wird von Hand umgestellt
 
 # Netzfaktor GF — Stützwerte identisch compute_fuel_savings.py (F3)
 # Zwischenjahre werden linear interpoliert (wie im PKW-Skript)

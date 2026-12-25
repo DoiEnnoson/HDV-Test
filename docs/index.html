@@ -57,6 +57,19 @@
     .chart-title    { font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
     .chart-subtitle { font-size: 0.72rem; color: var(--text2); margin-bottom: 0.9rem; }
     .chart-source   { font-size: 0.65rem; color: var(--text2); margin-top: 0.6rem; text-align: right; }
+
+    .annual-kachel {
+      background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--teal);
+      border-radius: 6px; padding: 1rem 1.4rem 0.9rem; margin-bottom: 2rem; width: 100%;
+    }
+    .annual-label { font-size: 0.72rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+    .annual-values { display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: baseline; margin-bottom: 0.5rem; }
+    .annual-val-block { display: flex; align-items: baseline; gap: 0.25rem; flex-wrap: wrap; }
+    .annual-main { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+    .annual-unit { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+    .annual-type { font-size: 0.85rem; color: var(--text2); }
+    .annual-paren { font-size: 0.85rem; color: var(--text2); }
+    .annual-sub { font-size: 0.72rem; color: var(--text2); border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.3rem; }
   </style>
 </head>
 <body>
@@ -68,6 +81,26 @@
   Test repository — not yet merged into China Energy Monitor. PKW parameters updated to Konzept v8 (P1–P4, 25.12.2026):
   KM = 12,300 km/yr · UF = 0.55 (PHEV + EREV) · η removed · output in fuel barrels (no crude back-calculation).
   Pipeline check: 05_checks.py passed ✓
+</div>
+
+<!-- Annual estimate kachel -->
+<div class="annual-kachel">
+  <div class="annual-label" id="annual-label">EST. OIL DISPLACED &middot; FULL YEAR &mdash;</div>
+  <div class="annual-values">
+    <div class="annual-val-block">
+      <span class="annual-main" id="annual-fuel-mb">—</span>
+      <span class="annual-unit">&thinsp;mb</span>
+      <span class="annual-type">&nbsp;fuel</span>
+      <span class="annual-paren" id="annual-fuel-mbd"></span>
+    </div>
+    <div class="annual-val-block">
+      <span class="annual-main" id="annual-crude-mb">—</span>
+      <span class="annual-unit">&thinsp;mb</span>
+      <span class="annual-type">&nbsp;crude equivalent</span>
+      <span class="annual-paren" id="annual-crude-mbd"></span>
+    </div>
+  </div>
+  <div class="annual-sub" id="annual-sub">loading…</div>
 </div>
 
 <!-- KPIs: Barrel -->
@@ -463,6 +496,37 @@
   }
 
   initPkw().catch(err => console.error('PKW charts failed:', err));
+
+  async function initAnnual() {
+    const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function fmtPkwUntil(s) {
+      const [yr, mo] = s.split('-');
+      return MONTHS_SHORT[parseInt(mo, 10) - 1] + ' ' + yr;
+    }
+
+    const rows = await fetchCSV('data/output/transport_annual_estimate.csv');
+    if (!rows.length) return;
+    const r = rows[0];
+
+    const year     = r.year;
+    const fuelMb   = parseFloat(r.fuel_mb).toFixed(1);
+    const fuelMbd  = parseFloat(r.fuel_mb_d).toFixed(3);
+    const crudeMb  = parseFloat(r.crude_mb).toFixed(1);
+    const crudeMbd = parseFloat(r.crude_mb_d).toFixed(3);
+    const pkwUntil = fmtPkwUntil(r.pkw_actual_until);
+    const hdvUntil = fmtQ(r.hdv_actual_until);
+
+    document.getElementById('annual-label').textContent =
+      `EST. OIL DISPLACED · FULL YEAR ${year}`;
+    document.getElementById('annual-fuel-mb').textContent   = fuelMb;
+    document.getElementById('annual-fuel-mbd').textContent  = `(${fuelMbd} mb/d)`;
+    document.getElementById('annual-crude-mb').textContent  = crudeMb;
+    document.getElementById('annual-crude-mbd').textContent = `(${crudeMbd} mb/d)`;
+    document.getElementById('annual-sub').textContent =
+      `Cars: actual to ${pkwUntil} · Trucks ≥ 3.5 t: actual to ${hdvUntil} · remainder projected at latest sales`;
+  }
+
+  initAnnual().catch(err => console.error('Annual estimate failed:', err));
 </script>
 </body>
 </html>

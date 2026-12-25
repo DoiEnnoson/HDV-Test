@@ -72,11 +72,12 @@ def main() -> None:
 
     records = []
     for _, row in df.iterrows():
-        q     = row["quarter"]
-        year  = int(q[:4])
-        fh    = row["fleet_heavy"]
-        fm    = row["fleet_medium"]
-        gf_yr = get_grid_factor(year, gf)
+        q        = row["quarter"]
+        year     = int(q[:4])
+        type_val = row.get("type", "historical")
+        fh       = row["fleet_heavy"]
+        fm       = row["fleet_medium"]
+        gf_yr    = get_grid_factor(year, gf)
 
         d_heavy  = displacement_b_d(fh, h["km_year"], h["f_ice_l_100km"],    h["delta"], c["litres_per_barrel"])
         d_medium = displacement_b_d(fm, m["km_year"], m["f_ice_l_100km"],    m["delta"], c["litres_per_barrel"])
@@ -98,6 +99,7 @@ def main() -> None:
 
         records.append({
             "quarter":            q,
+            "type":               type_val,
             "diesel_heavy_b_d":   round(d_heavy),
             "diesel_medium_b_d":  round(d_medium),
             "diesel_total_b_d":   round(d_heavy + d_medium),

@@ -66,7 +66,11 @@ def pidx(period):
 
 
 def main():
+    with open(PARAMS) as _f:
+        _p = yaml.safe_load(_f)
     cfg = load_params()
+    kachel_year = int(_p["annual_estimate"]["year"])
+
     KM, UF, DELTA     = cfg["KM"], cfg["UF"], cfg["DELTA"]
     F_ICE, E_BEV      = cfg["F_ICE"], cfg["E_BEV"]
     LHV_B, WTT_B      = cfg["LHV_B"], cfg["WTT_B"]
@@ -82,18 +86,43 @@ def main():
     def to_num(col):
         return pd.to_numeric(df[col], errors="coerce").fillna(0.0).tolist()
 
-    periods    = df["period"].tolist()
-    bev_sales  = to_num("BEV")
-    phev_sales = to_num("PHEV")
-    erev_sales = to_num("EREV")
+    hist_periods = df["period"].tolist()
+    bev_sales    = to_num("BEV")
+    phev_sales   = to_num("PHEV")
+    erev_sales   = to_num("EREV")
 
     s_idx      = pidx(START)
-    sales_bev  = {pidx(p): v for p, v in zip(periods, bev_sales)}
-    sales_phev = {pidx(p): v for p, v in zip(periods, phev_sales)}
-    sales_erev = {pidx(p): v for p, v in zip(periods, erev_sales)}
+    sales_bev  = {pidx(p): v for p, v in zip(hist_periods, bev_sales)}
+    sales_phev = {pidx(p): v for p, v in zip(hist_periods, phev_sales)}
+    sales_erev = {pidx(p): v for p, v in zip(hist_periods, erev_sales)}
+
+    # --- extend to December of kachel year with projected months ---
+    all_periods = list(hist_periods)
+    type_map    = {p_: "historical" for p_ in hist_periods}
+    target_end  = f"{kachel_year}-12"
+    if hist_periods[-1] < target_end:
+        last_bev  = bev_sales[-1]
+        last_phev = phev_sales[-1]
+        last_erev = erev_sales[-1]
+        yr = int(hist_periods[-1][:4])
+        mo = int(hist_periods[-1][5:7])
+        while True:
+            mo += 1
+            if mo > 12:
+                mo = 1
+                yr += 1
+            next_p = f"{yr}-{mo:02d}"
+            t = pidx(next_p)
+            sales_bev[t]  = last_bev
+            sales_phev[t] = last_phev
+            sales_erev[t] = last_erev
+            all_periods.append(next_p)
+            type_map[next_p] = "projected"
+            if next_p >= target_end:
+                break
 
     rows = []
-    for period_t in periods:
+    for period_t in all_periods:
         t  = pidx(period_t)
         yr = int(period_t[:4])
         mo = int(period_t[5:7])
@@ -120,7 +149,7 @@ def main():
 
         rows.append({
             "period":       period_t,
-            "type":         "historical",
+            "type":         type_map[period_t],
             "fuel_bpd":     round(fuel_bpd, 1),
             "fuel_b_month": round(fuel_bm, 3),
             "pe_saved_twh": round(pe_saved / 1e9, 2),
@@ -133,9 +162,11 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(out, index=False)
 
+    n_hist = sum(1 for r in rows if r["type"] == "historical")
+    n_proj = len(rows) - n_hist
     aug26 = result[result["period"] == "2026-08"]
     q2_26 = result[result["period"].isin(["2026-04", "2026-05", "2026-06"])]
-    print(f"PKW v8 — {len(result)} Monate gespeichert, letzter: {result['period'].iloc[-1]}")
+    print(f"PKW v8 — {n_hist} historische + {n_proj} projizierte Monate, letzter: {result['period'].iloc[-1]}")
     if not aug26.empty:
         print(f"  Aug 2026: {int(aug26['fuel_bpd'].iloc[0]):,} b/d  (Ziel ~486,000)")
     if not q2_26.empty:
