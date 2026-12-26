@@ -20,15 +20,17 @@ Data source: ICCT zero-emission HDV sales by segment, quarterly from Q1 2020.
 python3 scripts/05_checks.py
 ```
 
-Runs all five scripts in order and validates output against target values.
+Runs all scripts in order and validates output against target values.
 
 | Script | Function |
 |---|---|
+| `00_pkw_fuel_savings.py` | PKW fleet model v8 (P1–P4); projects missing months to Dec of kachel year |
 | `01_load_icct.py` | Load + validate ICCT CSV, drop buses |
-| `02_hdv_fleet.py` | Weibull fleet survival model |
+| `02_hdv_fleet.py` | Weibull fleet survival model; projects missing quarters to Q4 of kachel year |
 | `03_hdv_displacement.py` | Barrel displacement + energy balance |
-| `04_combine.py` | Merge PKW (monthly) + HDV (quarterly) |
+| `04_combine.py` | Merge PKW (monthly, historical only) + HDV (quarterly, historical only) |
 | `05_checks.py` | Full pipeline + validation |
+| `06_annual_estimate.py` | Full-year kachel estimate (historical + projected); writes annual CSV |
 
 All parameters in `config/parameters.yaml`.
 
@@ -36,11 +38,21 @@ All parameters in `config/parameters.yaml`.
 
 | Metric | Value |
 |---|---|
-| Total fuel displacement | 562,533 b/d |
+| Total fuel displacement | 671,134 b/d |
+| Passenger cars (gasoline) | 466,347 b/d |
 | Heavy trucks (δ = 0.78) | 165,838 b/d |
 | Medium trucks (δ = 1.0) | 38,949 b/d |
-| PE saved (gross, HDV) | 36.7 TWh/quarter |
-| PE net (HDV) | 12.9 TWh/quarter |
+| PE saved (gross) | 36.7 TWh/quarter |
+| PE net | 12.9 TWh/quarter |
+
+## Full-year estimate 2026
+
+| Metric | Value |
+|---|---|
+| Fuel displaced | 257.6 Mio. bbl (0.705 Mio. bbl/d) |
+| Crude equivalent (IEA Asia 4.1%) | 247.5 Mio. bbl (0.678 Mio. bbl/d) |
+| Cars actual through | Nov 2026 |
+| Trucks actual through | Q2 2026 |
 
 ## Documentation
 

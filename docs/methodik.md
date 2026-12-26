@@ -1,6 +1,6 @@
 # HDV-Ölverdrängungsmodell — Methodik
 
-Stand: 24.12.2026 · V1 · Konzept v7
+Stand: 26.12.2026 · V1.1 · PKW Konzept v8 · HDV Konzept v7
 
 > **Hinweis:** Dieses Dokument ist eine technische Referenz für das Modell, kein Methodentext für die Website.
 
@@ -13,26 +13,30 @@ Konsolidierte Referenz für Modellarchitektur, Entscheidungen, Parameter und For
 ```
 HDV-Test/
 ├── config/
-│   └── parameters.yaml          ← alle Parameter, Netzfaktor, Dateinamen
+│   └── parameters.yaml          ← alle Parameter, Netzfaktor, Dateinamen, annual_estimate
 ├── data/
 │   ├── raw/                     ← ICCT-CSV, PKW-CSV (mit Abrufdatum im Dateinamen)
 │   ├── clean/
 │   │   └── icct_sales_quarterly.csv
 │   └── output/
-│       ├── hdv_fleet_quarterly.csv
-│       ├── hdv_fuel_savings.csv
-│       └── transport_combined_quarterly.csv
+│       ├── fuel_savings_pkw.csv            ← PKW: monatlich, historisch + projiziert
+│       ├── hdv_fleet_quarterly.csv         ← HDV-Flotte: quartalsweise, historisch + projiziert
+│       ├── hdv_fuel_savings.csv            ← HDV-Verdrängung: quartalsweise, historisch + projiziert
+│       ├── transport_combined_quarterly.csv ← PKW + HDV, nur historische Perioden
+│       └── transport_annual_estimate.csv   ← Jahreskachel (eine Zeile pro Kacheljahr)
 ├── docs/
 │   ├── index.html               ← Testseite (GitHub Pages)
 │   ├── methodik.md              ← dieses Dokument
 │   ├── entscheidungen.md        ← ausführliche Entscheidungsprotokolle A–H
 │   └── konzept_v7.md            ← vollständiger Recherchebericht
 └── scripts/
+    ├── 00_pkw_fuel_savings.py   ← PKW Konzept v8: Flottenmodell, Projektion bis Kachel-Dez
     ├── 01_load_icct.py          ← Laden + Validierung ICCT-CSV
-    ├── 02_hdv_fleet.py          ← Weibull-Flottenmodell
-    ├── 03_hdv_displacement.py   ← Verdrängung + Energiebilanz
-    ├── 04_combine.py            ← PKW + HDV quartalsweise zusammenführen
-    └── 05_checks.py             ← Pipeline orchestrieren + Prüfläufer
+    ├── 02_hdv_fleet.py          ← Weibull-Flottenmodell, Projektion bis Kachel-Q4
+    ├── 03_hdv_displacement.py   ← Verdrängung + Energiebilanz, type-Spalte durchreichen
+    ├── 04_combine.py            ← PKW + HDV quartalsweise, nur type == historical
+    ├── 05_checks.py             ← Pipeline orchestrieren + Prüfläufer
+    └── 06_annual_estimate.py    ← Jahreskachel-Summe (historisch + projiziert)
 ```
 
 Pipeline ausführen: `python3 scripts/05_checks.py`
@@ -45,13 +49,16 @@ Das Modell erweitert das bestehende PKW-Flottenmodell (`compute_fuel_savings.py`
 
 **Datenpfad:**
 ```
+PKW-CSV  → 00_pkw_fuel_savings → fuel_savings_pkw (historisch + projiziert)
+                                        ↓
 ICCT-CSV → 01_load_icct → icct_sales_quarterly
                                ↓
-                         02_hdv_fleet → hdv_fleet_quarterly
+                         02_hdv_fleet → hdv_fleet_quarterly (historisch + projiziert)
                                ↓
-                         03_hdv_displacement → hdv_fuel_savings
+                         03_hdv_displacement → hdv_fuel_savings (historisch + projiziert)
                                ↓
-PKW-CSV → 04_combine → transport_combined_quarterly
+           04_combine (nur historical) → transport_combined_quarterly
+           06_annual_estimate (alle)   → transport_annual_estimate
                                ↓
                          05_checks → Prüfbericht
 ```
@@ -166,6 +173,24 @@ Alle Werte aus `config/parameters.yaml`. Quellen und Entscheidungsbuchstaben in 
 | weibull_k | 2,5 | Analogie PKW-Modell |
 | weibull_lambda | 11,0 Jahre | 50%-Überlebensalter ~9,5 Jahre Cargo-Truck (Peng et al. 2024) |
 
+### PKW (Konzept v8, P1–P4)
+
+| Parameter | Wert | Quelle / Entscheidung |
+|---|---|---|
+| km_year | 12.300 km/Jahr | Ou et al. 2019 (169.296 Pkw, 82 Städte) / Ember (P1) |
+| uf | 0,55 | Elektrischer Fahranteil PHEV + EREV; Ember / NEV Big Data 2024 (P3) |
+| delta | 0,90 | Verdrängungsfaktor (Schätzung) |
+| f_ice_l_100km | 6,2 L/100km | Benzin |
+| e_bev_kwh_100km | 16,0 kWh/100km | Elektro |
+| lhv_petrol_kwh_l | 8,92 kWh/L | Heizwert Benzin |
+| wtt_petrol | 1,24 | JEC WTW v5, COG1-Pfad |
+| weibull_k | 2,5 | |
+| weibull_lambda | 14,9 Jahre | Median Verschrottung ~12,9 Jahre |
+
+Formel (P4): `fuel_bpd = f_disp × (km_year / 365) × f_ice/100 / litres_per_barrel`
+
+Die Monats-Kraftstoffmenge berechnet sich als `fuel_b_month = fuel_bpd × Tage / 1e6`. Damit bleibt der Tageswert innerhalb eines Monats konstant; Februar-Spitzen und 30/31-Tage-Sägezahn entfallen.
+
 ### Konstanten
 
 | Parameter | Wert | Quelle |
@@ -173,7 +198,9 @@ Alle Werte aus `config/parameters.yaml`. Quellen und Entscheidungsbuchstaben in 
 | litres_per_barrel | 158,99 | Identisch PKW-Modell |
 | lhv_diesel_kwh_l | 9,80 kWh/L | Physikalische Konstante |
 | wtt_diesel | 1,26 | JEC WTW v5, DOF1-Pfad (H) |
-| benzin_yield | 0,43 | Rohöl → Benzin; nur für PKW-Rückrechnung in 04_combine.py |
+| crude_per_fuel_bbl | 0,961 | Verarbeitungsgewinn 4,1%; IEA Asia (Mittelwert) |
+| crude_per_fuel_bbl_low | 0,941 | Verarbeitungsgewinn 6,3%; EIA USA (untere Schranke) |
+| crude_per_fuel_bbl_high | 0,980 | Verarbeitungsgewinn 2,0%; konservativ (obere Schranke) |
 
 ---
 
@@ -189,7 +216,7 @@ Vollständige Protokolle: `docs/entscheidungen.md`.
 | **D** | Busse | V1 ausgeschlossen; MoT-Bestand als Erweiterungsoption (~161.000 b/d, Schätzspanne 83.000–280.000) |
 | **E** | Diesel-Verbrauch Schwerlkw | 36,6 L/100km; ICCT ID-637, Flottenmix gewichtet; Sensitivität 40,6 L |
 | **F** | Diesel-Verbrauch Mittellkw | 11,0 L/100km, 42.000 km/Jahr; ICCT ID-637 Solo-Lkw 3,5–4,5t |
-| **G** | Zeitreihenende | Letztes vollständiges ICCT-Quartal; PKW-Monatswerte werden bis dorthin nachgezogen; keine Projektion |
+| **G** | Zeitreihenende | `transport_combined_quarterly.csv` endet beim letzten vollständigen ICCT-Quartal (nur `type == historical`). Für die Jahreskachel (`06_annual_estimate`) füllt `00_pkw_fuel_savings.py` fehlende Monate bis Dezember des Kacheljahres mit den Verkäufen des letzten Ist-Monats auf; `02_hdv_fleet.py` füllt fehlende Quartale bis Q4 mit den Verkäufen des letzten Ist-Quartals. Projizierte Perioden sind in allen Ausgabe-CSVs mit `type = projected` gekennzeichnet. |
 | **H** | Energiebilanz | V1 enthält Energiebilanz; WTT_D = 1,26 (JEC WTW v5); kWh aus ID-637 je Segment |
 
 ---
@@ -209,8 +236,8 @@ Toleranz ±3% (Barrel), ±5% (Energie). Prüfläufer: `05_checks.py`.
 | heavy_delta1_b_d | 212.613 | 03 |
 | pe_saved_twh | 36,686 TWh | 03 |
 | pe_net_twh | 12,858 TWh | 03 |
-| pkw_benzin_b_d | 357.746 | 04 |
-| total_fuel_b_d | 562.533 | 04 |
+| pkw_benzin_b_d | 466.347 | 04 |
+| total_fuel_b_d | 671.134 | 04 |
 
 ---
 
@@ -219,3 +246,6 @@ Toleranz ±3% (Barrel), ±5% (Energie). Prüfläufer: `05_checks.py`.
 | Version | Datum | Änderungen |
 |---|---|---|
 | V1 | 24.12.2026 | Erstfassung: Barrel-Output, Energiebilanz, Testseite (GitHub Pages) |
+| V1.1 | 25.12.2026 | PKW Konzept v8 (P1–P4): km_year 12.300, uf 0,55, η entfällt, fuel_bpd direkt |
+| V1.1 | 25.12.2026 | Jahreskachel 2026: Projektion fehlender Monate/Quartale, 06_annual_estimate.py, Kachel in index.html |
+| V1.1 | 25.12.2026 | PKW-Formel fuel_bpd = KM/365 (statt KM/12/d); Februar-Peak und 30/31-Sägezahn behoben |
