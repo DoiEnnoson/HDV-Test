@@ -45,7 +45,7 @@ Pipeline ausführen: `python3 scripts/05_checks.py`
 
 ## Modellarchitektur
 
-Das Modell erweitert das bestehende PKW-Flottenmodell (`compute_fuel_savings.py` im CEM-Repro) um den HDV-Sektor (Heavy-Duty Vehicles). Die einzige externe Datenbasis sind ICCT-ZE-Verkäufe nach Segment, quartalsweise ab Q1 2020.
+Das Modell umfasst ein eigenes PKW-Flottenmodell (`00_pkw_fuel_savings.py`, Konzept v8) und ein HDV-Flottenmodell für den Lkw-Sektor. Es ist als Test-Repository angelegt und noch nicht in das CEM-Hauptrepository integriert. Externe Datenbasen: PKW-Verkäufe (CPCA, monatlich, `data/raw/china_car_sales_retail.csv`) und ICCT-ZE-Verkäufe nach Segment (quartalsweise ab Q1 2020, Dateiname mit Abrufdatum).
 
 **Datenpfad:**
 ```
@@ -76,7 +76,7 @@ ICCT-CSV → 01_load_icct → icct_sales_quarterly
 | Regel | Beschreibung |
 |---|---|
 | **F1** Vollquartal-Zählung | Fahrzeuge, die in Quartal Q verkauft werden, zählen vollständig in Q (age = 0, Survival = 1,0). Keine anteilige Zählung nach Monat. |
-| **F2** Kein Verfügbarkeitsfaktor | PKW-Modell verwendet η = 0,95 (Standzeiten). Für Lkw nicht angewendet: Die Lkw-Fahrleistungen (CATARC 65.000 km, ID-637 42.000 km) sind bereits tatsächlich gefahrene Jahresdurchschnitte — ein weiterer Abschlag würde doppelt kürzen. |
+| **F2** Kein Verfügbarkeitsfaktor | Für Lkw nicht angewendet: Die Lkw-Fahrleistungen (CATARC 65.000 km, ID-637 42.000 km) sind bereits tatsächlich gefahrene Jahresdurchschnitte — ein weiterer Abschlag würde doppelt kürzen. |
 | **F3** Energiebilanz analog PKW | Gleiche Logik wie PKW-Skript: Diesel-WTT 1,26 für PE_saved; Netzfaktor für PE_added; keine gesonderten Ladeverluste. |
 
 ---
@@ -210,7 +210,7 @@ Vollständige Protokolle: `docs/entscheidungen.md`.
 
 | Ent. | Sachverhalt | Entscheidung |
 |---|---|---|
-| **A** | PKW-Modell | Bleibt vorerst unverändert; Lücke zu IEA und Goldman Sachs wird offen ausgewiesen; eigener Rechercheauftrag läuft |
+| **A** | PKW-Modell | V1.1 (Konzept v8): eigenes Skript `00_pkw_fuel_savings.py` mit Parametern P1–P4; km_year 12.300, uf 0,55, η entfällt. Lücke zu IEA und Goldman Sachs bleibt offen ausgewiesen. |
 | **B** | Kachel auf der Startseite | Vertagt bis nach dem Test-Repository |
 | **C** | Delta Schwerlkw | δ = 0,78; Gas-Lkw-Anteil ~22% im Bestand 2024 |
 | **D** | Busse | V1 ausgeschlossen; MoT-Bestand als Erweiterungsoption (~161.000 b/d, Schätzspanne 83.000–280.000) |

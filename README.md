@@ -42,8 +42,8 @@ All parameters in `config/parameters.yaml`.
 | Passenger cars (gasoline) | 466,347 b/d |
 | Heavy trucks (δ = 0.78) | 165,838 b/d |
 | Medium trucks (δ = 1.0) | 38,949 b/d |
-| PE saved (gross) | 36.7 TWh/quarter |
-| PE net | 12.9 TWh/quarter |
+| PE saved (gross, cars + trucks) | 111.3 TWh/quarter |
+| PE net (cars + trucks) | 53.8 TWh/quarter |
 
 ## Full-year estimate 2026
 
