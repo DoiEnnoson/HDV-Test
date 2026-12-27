@@ -39,7 +39,7 @@ def run_script(script: str) -> bool:
 
 
 CHECK_Q        = "2026-Q2"
-ENERGY_TARGETS = {"pe_saved_twh": 36.7, "pe_net_twh": 12.9}
+ENERGY_TARGETS = {"pe_saved_twh": 50.8, "pe_net_twh": 16.9}
 ENERGY_TOL     = 0.05   # 5% — energy balance is less tightly constrained than barrel output
 
 

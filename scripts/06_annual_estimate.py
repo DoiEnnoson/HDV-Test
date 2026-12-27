@@ -9,7 +9,7 @@ Output: data/output/transport_annual_estimate.csv
            crude_mb, crude_mb_d, crude_mb_low, crude_mb_high,
            pkw_actual_until, hdv_actual_until
 
-Spot checks (±3%): fuel_mb ≈ 277, crude_mb ≈ 266
+Spot checks (±3%): fuel_mb ≈ 309, crude_mb ≈ 297
 """
 
 import calendar
@@ -22,8 +22,8 @@ ROOT   = Path(__file__).resolve().parent.parent
 PARAMS = ROOT / "config" / "parameters.yaml"
 OUT    = ROOT / "data" / "output" / "transport_annual_estimate.csv"
 
-FUEL_MB_TARGET  = 277.0
-CRUDE_MB_TARGET = 266.0
+FUEL_MB_TARGET  = 309.0
+CRUDE_MB_TARGET = 297.0
 TOLERANCE       = 0.03
 
 

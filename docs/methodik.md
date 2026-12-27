@@ -1,6 +1,6 @@
 # HDV-Ölverdrängungsmodell — Methodik
 
-Stand: 27.12.2026 · V1.2 · PKW Konzept v8 + P6/P7 · HDV Konzept v7
+Stand: 27.12.2026 · V1.3 · PKW Konzept v8 + P6/P7 · HDV Konzept v7 + I
 
 > **Hinweis:** Dieses Dokument ist eine technische Referenz für das Modell, kein Methodentext für die Website.
 
@@ -77,7 +77,7 @@ ICCT-CSV → 01_load_icct → icct_sales_quarterly
 | Regel | Beschreibung |
 |---|---|
 | **F1** Vollquartal-Zählung | Fahrzeuge, die in Quartal Q verkauft werden, zählen vollständig in Q (age = 0, Survival = 1,0). Keine anteilige Zählung nach Monat. |
-| **F2** Kein Verfügbarkeitsfaktor | Für Lkw nicht angewendet: Die Lkw-Fahrleistungen (CATARC 65.000 km, ID-637 42.000 km) sind bereits tatsächlich gefahrene Jahresdurchschnitte — ein weiterer Abschlag würde doppelt kürzen. |
+| **F2** Kein Verfügbarkeitsfaktor | Für Lkw nicht angewendet: Die Lkw-Fahrleistungen (ID-637: Schwerlkw 95.900 km, Mittellkw 42.000 km) sind Jahreswerte für die ersten fünf Betriebsjahre; ein weiterer Abschlag würde doppelt kürzen. |
 | **F3** Energiebilanz analog PKW | Gleiche Logik wie PKW-Skript: Diesel-WTT 1,26 für PE_saved; Netzfaktor für PE_added; keine gesonderten Ladeverluste. |
 
 ---
@@ -157,7 +157,8 @@ Alle Werte aus `config/parameters.yaml`. Quellen und Entscheidungsbuchstaben in 
 |---|---|---|
 | f_ice_l_100km | 36,6 L/100km | ICCT ID-637 Tab. A1, CHTC-Zyklus; Flottenmix 73% Sattelzug + 27% Kipper 16–20t (E) |
 | f_ice_sensitivity | 40,6 L/100km | Obere Grenze: Kipper 25–31t statt 16–20t (E) |
-| km_year | 65.000 km/Jahr | CATARC via ICCT ID-455 (Zhao & Ren 2022) |
+| km_year | 95.900 km/Jahr | I, 27.12.2026: ID-637 Tab. C1, 0,73 × 119.000 (Sattelzug 46–49 t) + 0,27 × 33.500 (Kipper 16–20 t) |
+| km_year_low | 65.000 km/Jahr | Untere Sensitivität; CATARC via ICCT ID-455, S. 8 (Zhao & Ren 2022) |
 | delta | 0,78 | Gas-Lkw-Anteil ~22% im Jahr 2024 (C) |
 | kwh_100km | 145,0 kWh/100km | Gewichtet: (0,73 × 169,0) + (0,27 × 81,3); ICCT ID-637 Tab. B2 (H) |
 | weibull_k | 2,5 | Analogie PKW-Modell |
@@ -209,7 +210,7 @@ Die Monats-Kraftstoffmenge berechnet sich als `fuel_b_month = fuel_bpd × Tage /
 
 ---
 
-## Entscheidungen A–H
+## Entscheidungen A–I
 
 Vollständige Protokolle: `docs/entscheidungen.md`.
 
@@ -223,6 +224,7 @@ Vollständige Protokolle: `docs/entscheidungen.md`.
 | **F** | Diesel-Verbrauch Mittellkw | 11,0 L/100km, 42.000 km/Jahr; ICCT ID-637 Solo-Lkw 3,5–4,5t |
 | **G** | Zeitreihenende | `transport_combined_quarterly.csv` endet beim letzten vollständigen ICCT-Quartal (nur `type == historical`). Für die Jahreskachel (`06_annual_estimate`) füllt `00_pkw_fuel_savings.py` fehlende Monate bis Dezember des Kacheljahres mit den Verkäufen des letzten Ist-Monats auf; `02_hdv_fleet.py` füllt fehlende Quartale bis Q4 mit den Verkäufen des letzten Ist-Quartals. Projizierte Perioden sind in allen Ausgabe-CSVs mit `type = projected` gekennzeichnet. |
 | **H** | Energiebilanz | V1 enthält Energiebilanz; WTT_D = 1,26 (JEC WTW v5); kWh aus ID-637 je Segment |
+| **I** | Fahrleistung Schwerlkw | km_year heavy: 65.000 → 95.915 km/Jahr; gewichtet aus ID-637 Tab. C1: 0,73 × 119.000 (Sattelzug 46–49 t) + 0,27 × 33.500 (Kipper 16–20 t); untere Sensitivität 65.000 (CATARC via ID-455) |
 
 ---
 
@@ -236,15 +238,15 @@ Toleranz ±3% (Barrel), ±5% (Energie). Prüfläufer: `05_checks.py`.
 | ICCT medium Q2 2026 | 61.817 | 01 |
 | fleet_heavy Q2 2026 | 518.630 | 02 |
 | fleet_medium Q2 2026 | 489.237 | 02 |
-| diesel_heavy_b_d | 165.838 | 03 |
+| diesel_heavy_b_d | 244.713 | 03 |
 | diesel_medium_b_d | 38.949 | 03 |
-| heavy_delta1_b_d | 212.613 | 03 |
-| pe_saved_twh | 36,686 TWh | 03 |
-| pe_net_twh | 12,858 TWh | 03 |
+| heavy_delta1_b_d | 313.735 | 03 |
+| pe_saved_twh | 50,816 TWh | 03 |
+| pe_net_twh | 16,874 TWh | 03 |
 | pkw_benzin_b_d | 518.162 | 04 |
-| total_fuel_b_d | 722.950 | 04 |
-| fuel_mb (Jahreskachel 2026) | 277,15 Mio. bbl | 06 |
-| crude_mb (Jahreskachel 2026) | 266,34 Mio. bbl | 06 |
+| total_fuel_b_d | 801.825 | 04 |
+| fuel_mb (Jahreskachel 2026) | 308,60 Mio. bbl | 06 |
+| crude_mb (Jahreskachel 2026) | 296,56 Mio. bbl | 06 |
 
 ---
 
@@ -257,3 +259,4 @@ Toleranz ±3% (Barrel), ±5% (Energie). Prüfläufer: `05_checks.py`.
 | V1.1 | 25.12.2026 | Jahreskachel 2026: Projektion fehlender Monate/Quartale, 06_annual_estimate.py, Kachel in index.html |
 | V1.1 | 25.12.2026 | PKW-Formel fuel_bpd = KM/365 (statt KM/12/d); Februar-Peak und 30/31-Sägezahn behoben |
 | V1.2 | 27.12.2026 | P6: delta PKW 0,90 → 1,0 (kein Additivitätsabschlag, kein externer Beleg); P7: f_ice = 6,2 als Schätzung dokumentiert mit BdI-Gegenprobe; Prüfwerte aktualisiert (PKW Q2 518.162, gesamt 722.950, Kachel 277,15/266,34 Mio. bbl) |
+| V1.3 | 27.12.2026 | I: km_year heavy 65.000 → 95.915 km/Jahr (ID-637 Tab. C1, gewichtet); km_year_low 65.000 als untere Sensitivität; Prüfwerte aktualisiert (heavy 244.713, delta1 313.735, gesamt 801.825, Kachel 308,60/296,56 Mio. bbl) |

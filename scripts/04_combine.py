@@ -39,8 +39,8 @@ PKW_F = ROOT / "data" / "output" / _p["output_files"]["pkw_fuel_savings"]
 
 CHECK_Q  = "2026-Q2"
 # PKW v8+P6: Q2-Durchschnitt (Apr-Jun) ~518,000 b/d (P6: delta=1.0, 27.12.2026)
-# total:  518,000 + ~205,000 HDV = ~723,000
-TARGETS  = {"pkw_benzin_b_d": 518_000, "total_fuel_b_d": 723_000}
+# total:  518,000 + ~284,000 HDV = ~802,000  (I: km_year heavy 95915, 27.12.2026)
+TARGETS  = {"pkw_benzin_b_d": 518_000, "total_fuel_b_d": 802_000}
 TOLERANCE = 0.03
 
 

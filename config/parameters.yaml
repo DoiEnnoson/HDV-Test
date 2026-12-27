@@ -5,7 +5,8 @@
 heavy:
   f_ice_l_100km: 36.6          # L/100km; ID-637 Tab. A1, CHTC; gewichtet 73% Sattelzug + 27% Kipper 16-20t (E)
   f_ice_sensitivity: 40.6      # L/100km; obere Sensitivität: Kipper 25-31t (E)
-  km_year: 65000               # km/Jahr; CATARC via ICCT ID-455 (Zhao & Ren 2022)
+  km_year: 95915               # I, 27.12.2026: ID-637 Tab. C1, 0,73 × 119.000 (Sattelzug 46–49 t) + 0,27 × 33.500 (Kipper 16–20 t); untere Sensitivität 65.000 (CATARC via ID-455)
+  km_year_low: 65000           # untere Sensitivität; CATARC via ICCT ID-455 (Zhao & Ren 2022)
   delta: 0.78                  # Verdrängungsfaktor; Kilometeranteil Gas-Lkw 2024: ~22% (C)
   kwh_100km: 145.0             # kWh/100km; gewichtet: (0.73×169.0)+(0.27×81.3); ID-637 Tab. B2 (H)
   weibull_k: 2.5               # Formparameter; Analogie PKW-Modell

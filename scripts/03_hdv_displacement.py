@@ -37,7 +37,7 @@ PARAMS = ROOT / "config" / "parameters.yaml"
 OUT    = ROOT / "data" / "output" / "hdv_fuel_savings.csv"
 
 CHECK_Q  = "2026-Q2"
-TARGETS  = {"diesel_heavy_b_d": 166_000, "diesel_medium_b_d": 39_000, "heavy_delta1_b_d": 212_000}
+TARGETS  = {"diesel_heavy_b_d": 245_000, "diesel_medium_b_d": 39_000, "heavy_delta1_b_d": 314_000}
 TOLERANCE = 0.03
 
 
