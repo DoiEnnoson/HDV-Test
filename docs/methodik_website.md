@@ -1,8 +1,8 @@
 # Oil Displacement Model: Methodology
 
-Version V1.2 · 27 December 2026 · passenger car model v8 (P1–P7) · truck model v7
+Version 1.2, 27 December 2026.
 
-This document is the reference for the methodology section on the HDV Test page. Numbers are taken from `config/parameters.yaml` and the output CSV files. All decision rationale is in `docs/pkw_entscheidungen.md` (P1–P9) and `docs/entscheidungen.md` (A–H).
+Internal decision rationale: `docs/pkw_entscheidungen.md` and `docs/entscheidungen.md`.
 
 ---
 
@@ -32,23 +32,23 @@ Each monthly cohort of car sales survives according to a Weibull survival functi
 S(age) = exp(-((age / 14.9) ^ 2.5))
 ```
 
-The scale parameter 14.9 years corresponds to a median scrapping age of roughly 12.9 years. The shape parameter 2.5 is shared with the truck model. Both are based on Chinese vehicle scrappage data (Zheng et al. 2019; Liu et al. 2025 [full references TBC, see docs/pkw_entscheidungen.md]). The surviving fleet in any given month is the sum of all past monthly cohorts, each weighted by their survival probability.
+The scale parameter 14.9 years corresponds to a median scrapping age of roughly 12.9 years. The shape parameter 2.5 is shared with the truck model. Both are based on Chinese vehicle scrappage data (Zheng et al. 2019; Liu et al. 2025). The surviving fleet in any given month is the sum of all past monthly cohorts, each weighted by their survival probability.
 
 ### Plug-in hybrids and range extenders
 
-PHEV and EREV do not eliminate fuel use; they substitute it in electric mode. The fraction of kilometres driven on electricity is called the utility factor (UF). The model uses UF = 0.55 for both PHEV and EREV, based on national telematics data from the Annual Report on the Big Data of New Energy Vehicles in China 2024, as cited by Ember. CPCA does not distinguish PHEV and EREV before January 2025, so a single UF applies to both. Sensitivities: 0.64 (Carbon Brief / CREA); 0.88 for EREV in Shanghai (Ge et al. 2026).
+PHEV and EREV do not eliminate fuel use; they substitute it in electric mode. The fraction of kilometres driven on electricity is called the utility factor (UF). The model uses UF = 0.55 for both PHEV and EREV, based on national telematics data from the Annual Report on the Big Data of New Energy Vehicles in China 2024, as cited by Ember. CPCA does not distinguish PHEV and EREV before January 2025, so a single UF applies to both. Sensitivities: 0.64 (Carbon Brief 2026); 0.88 for EREV in Shanghai (Ge et al. 2026).
 
-### Displacement per vehicle (P6)
+### Displacement per vehicle
 
 The model assumes each electric car replaces one conventional car of the same type, travelling the same distance. No additionality discount is applied. Neither the IEA, the Banca d'Italia (QEF 1080, 2026), nor Ember use one for China. A discount of 10 percent, used in earlier versions of this model, would reduce the passenger car estimate by roughly 50,000 barrels per day, but no published dataset for China supports a specific value for the share of EVs purchased as second cars or first-time purchases.
 
-### Annual mileage (P1)
+### Annual mileage
 
 Both fuel displacement and electricity consumption use the same annual mileage of 12,300 km per vehicle. The figure comes from Ou et al. (2019), who recorded odometer readings at dealers and divided by the elapsed calendar time since each vehicle was sold. Because the denominator is calendar time rather than driving time, standstill days for repair or seasonal non-use are already included in the figure. The value is also used by Ember for China (Ember EV Sales Methodology). No additional availability factor is applied; doing so would reduce standstill time twice.
 
 More recent evidence suggests electric cars today likely drive more than this average. The upper sensitivity is 14,000 km.
 
-### Fuel consumption (P7)
+### Fuel consumption
 
 The model assigns 6.2 litres per 100 km to the displaced conventional car. This is an estimate. The IEA's on-road fleet consumption figure for China is 5.3 litres-equivalent per 100 km (GEO 2026, Annex E, for cost comparison purposes). The new-vehicle test cycle figure listed in GEO 2026 Annex A is 7.8 litres per 100 km. A cross-check: at 12,300 km and 6.2 litres per 100 km, the model implies 763 litres per car per year. From observed national gasoline consumption and fleet size, the Banca d'Italia (QEF 1080) derives a figure of at most roughly 725 litres, which also includes motorcycles and light commercial vehicles. The 5 percent difference is within fleet-size uncertainty. Sensitivity range: 5.3 to 7.8 litres per 100 km.
 
@@ -72,13 +72,13 @@ Heavy trucks cover all vehicles above 12 tonnes GVW (the ICCT definition). Mediu
 
 The same Weibull structure applies. For heavy trucks, the scale parameter is 9.8 years, corresponding to a median scrapping age of roughly 8.5 years (Peng et al. 2024). For medium trucks, the scale parameter is 11.0 years (median roughly 9.5 years). Both use shape parameter k = 2.5.
 
-Quarterly cohorts replace monthly cohorts. Full-quarter counting (rule F1): vehicles sold in a quarter enter the fleet at age zero in that quarter. No proration by month. No availability factor (rule F2): the mileage figures from the sources are annual averages over a full calendar year.
+Quarterly cohorts replace monthly cohorts. Vehicles sold in a quarter enter the fleet at age zero in that quarter. No availability factor is applied: the mileage figures from the sources are annual averages over a full calendar year.
 
 ### Heavy trucks: parameters
 
 | Parameter | Value | Source |
 |---|---|---|
-| Annual mileage | 65,000 km | CATARC, cited in ICCT ID-455 [title and year TBC] |
+| Annual mileage | 65,000 km | CATARC, cited in ICCT ID-455 |
 | Diesel consumption | 36.6 L/100 km | ICCT ID-637, Table A1, CHTC test cycle, weighted mix |
 | Sensitivity (upper) | 40.6 L/100 km | ICCT ID-637, heavier dump truck class |
 | Displacement factor delta | 0.78 | Gas truck kilometre share in existing fleet 2024 |
@@ -107,7 +107,7 @@ The electric trucks in the ICCT medium category are predominantly urban delivery
 
 ### Time series end date
 
-The combined passenger car plus truck chart ends with the last ICCT quarter for which data are available (rule G). When ICCT publishes new data, the passenger car series is extended to match.
+The combined passenger car plus truck chart ends with the last ICCT quarter for which data are available. When ICCT publishes new data, the passenger car series is extended to match.
 
 ---
 
@@ -171,7 +171,7 @@ Electricity consumption per vehicle: 16.0 kWh/100 km (cars), 145.0 kWh/100 km (h
 | 2040 | 1.15 |
 | 2060 | 1.03 |
 
-Intermediate years are linearly interpolated; for 2026 the value is 1.74. No separate charging losses are added: they are implicitly included in the on-vehicle consumption figures (rule F3).
+Intermediate years are linearly interpolated; for 2026 the value is 1.74. No separate charging losses are added: they are implicitly included in the on-vehicle consumption figures.
 
 Net savings: `PE_net = PE_saved - PE_added`
 
@@ -179,9 +179,9 @@ Net savings: `PE_net = PE_saved - PE_added`
 
 ## 7. What the model does not include, and why
 
-**Buses.** The Ministry of Transport (MoT) reported 551,400 new-energy buses in service at end 2025, covering both battery-electric and plug-in hybrid types. The fleet size is documented. Annual mileage and the gas bus share, which together determine diesel displacement, have not been sourced to a primary publication. When these are sourced (see P8), the text here will state by how much the annual estimate would increase.
+**Buses.** The Ministry of Transport (MoT) reported 551,400 new-energy buses in service at end 2025, covering both battery-electric and plug-in hybrid types. The fleet size is documented. Annual mileage and the gas bus share, which together determine diesel displacement, have not been sourced to a primary publication. When these are sourced, the text here will state by how much the annual estimate would increase.
 
-**[Buses: values to be added when sourced, see P8]**
+**[Buses: values to be added when sourced]**
 
 **Two- and three-wheelers.** China operates several hundred million electric two- and three-wheelers. A large part of the substitution took place years before the CPCA series used here begins. Fleet survival curves and consistent baseline fuel figures are not available to this model. The IEA includes this segment, which likely explains part of the difference to IEA totals.
 
@@ -207,13 +207,13 @@ The figures in this section are for context only. They do not appear in the char
 
 ## 9. Main uncertainties
 
-**Fuel consumption per car (P7).** The 6.2 L/100 km is an estimate. The sensitivity range 5.3 to 7.8 L/100 km corresponds to −15 to +26 percent, translating to roughly −75,000 to +134,000 b/d in the passenger car estimate.
+**Fuel consumption per car.** The 6.2 L/100 km is an estimate. The sensitivity range 5.3 to 7.8 L/100 km corresponds to −15 to +26 percent, translating to roughly −75,000 to +134,000 b/d in the passenger car estimate.
 
-**Annual mileage (P1).** The source data are from 2018. Electric cars today likely drive more than conventional cars. At 14,000 km instead of 12,300 km, the passenger car estimate rises by roughly 14 percent.
+**Annual mileage.** The source data are from 2018. Electric cars today likely drive more than conventional cars. At 14,000 km instead of 12,300 km, the passenger car estimate rises by roughly 14 percent.
 
-**Utility factor (P3).** The 0.55 figure is a national average from telematics data. Regional and vehicle-class variation is real. The Carbon Brief / CREA estimate is 0.64; a Shanghai study (Ge et al. 2026) found 0.88 for range extenders.
+**Utility factor.** The 0.55 figure is a national average from telematics data. Regional and vehicle-class variation is real. The Carbon Brief estimate is 0.64 (Carbon Brief 2026); a Shanghai study found 0.88 for range extenders (Ge et al. 2026).
 
-**HDV projection.** For quarters without ICCT data, the model repeats the last actual quarter's sales. If ICCT reports a significantly different value for later quarters, the full-year estimate changes accordingly.
+**Truck projection.** For quarters without ICCT data, the model repeats the last actual quarter's sales. If ICCT reports a significantly different value for later quarters, the full-year estimate changes accordingly.
 
 ---
 
@@ -221,11 +221,11 @@ The figures in this section are for context only. They do not appear in the char
 
 Bencivelli, L., D'Orazio, A., Emiliozzi, S., Gazzani, A. (2026). Electric vehicle adoption and shrinking China's oil footprint. Banca d'Italia Questioni di Economia e Finanza (QEF) No. 1080, November 2026.
 
-Carbon Brief / CREA. Electric vehicle utility factor analysis for China. Carbon Brief. [full reference TBC]
+Carbon Brief (2026). Analysis: China's CO2 emissions fall in Q2 2026 due to plummeting oil use. Carbon Brief. https://www.carbonbrief.org/analysis-chinas-co2-emissions-fall-in-q2-2026-due-to-plummeting-oil-use/
 
 Ember (2026). EV Sales Methodology. Ember.
 
-Ge, Y. et al. (2026). Electric vehicle usage patterns in Shanghai. [full reference TBC, see docs/pkw_entscheidungen.md]
+Ge, S., Deng, Y., Ma, M. (2026). Quantifying real-world energy use and CO2 emissions of electric vehicles via a city-scale bottom-up framework. arXiv:2605.29266. https://arxiv.org/abs/2605.29266
 
 IEA (2026). Global EV Outlook 2026. International Energy Agency. Annexes A and E.
 
@@ -235,13 +235,13 @@ IEA (2026). Refinery Margin Methodology, June 2026. International Energy Agency.
 
 ICCT (2026). ID-637: Liu et al., Zero-emission heavy-duty vehicles in China: performance and fuel use, November 2026. International Council on Clean Transportation.
 
-ICCT. ID-455. [Title and publication year to be verified against ICCT publication database; cited for CATARC 65,000 km annual mileage figure for heavy trucks.]
+ICCT (2025). ID-455: Pei, Y., Wu, S., Liu, L. Electrifying on-road freight: Straight trucks in long-haul transport in Yangtze River Delta, China. International Council on Clean Transportation.
 
 ICCT (2026). Global EV Market Monitor. International Council on Clean Transportation.
 
 JEC (2020). JEC Well-to-Wheels Report v5. Joint Research Centre / EUCAR / CONCAWE.
 
-Liu et al. (2025). [Chinese passenger car scrappage analysis — full reference TBC, see docs/pkw_entscheidungen.md]
+Liu, J., Zhou, N., Ma, M., You, K. (2025). Decarbonizing China's private passenger vehicles: A dynamic material flow assessment of metal demands and embodied emissions. arXiv:2512.24332. https://arxiv.org/abs/2512.24332
 
 Ma, Q. et al. (2022). The Characteristics of Light-Duty Passenger Vehicle Mileage and Impact Analysis in China from a Big Data Perspective. Atmosphere 13(12), 1984.
 
@@ -251,6 +251,6 @@ National Big Data Alliance of New Energy Vehicles (2024). Annual Report on the B
 
 Ou, X. et al. (2019). Intensity and daily pattern of passenger vehicle use by region and class in China. Mitigation and Adaptation Strategies for Global Change.
 
-Peng, J. et al. (2024). Fleet survival and scrappage analysis for Chinese commercial vehicles. [Full reference TBC, see docs/entscheidungen.md]
+Peng, Y., Liu, H., Huang, X. (2024). Research Method for Classification and Survival Rate of Heavy Commercial Vehicles in China. Transport Research, Vol. 10, Issue 3, pp. 29–36. DOI: 10.16503/j.cnki.2095-9931.2024.03.004
 
-Zheng et al. (2019). [Chinese passenger car scrappage analysis — full reference TBC, see docs/pkw_entscheidungen.md]
+Zheng, J. et al. (2019). Survival rate of China passenger vehicles: A data-driven approach. Energy Policy 129, 587–597.
