@@ -133,7 +133,6 @@ The processing gain factor used is 0.961 (a 4.1 percent gain at an Asian crackin
 
 This number is not the actual reduction in Chinese crude oil imports or refinery runs. Chinese refineries respond to lower transport fuel demand primarily by increasing petrochemical output, not by reducing crude throughput. The crude equivalent is an order-of-magnitude comparison, not a forecast for imports.
 
-Earlier versions of this chart converted gasoline displacement back to crude by dividing by the gasoline refinery yield (0.43). That approach assigned the entire crude barrel to the gasoline fraction, as if no other products existed. The resulting figure was roughly twice as large and not comparable to any published estimate. That method is not used here.
 
 ---
 
