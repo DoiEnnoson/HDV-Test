@@ -1,0 +1,246 @@
+# Oil Displacement Model: Methodology
+
+Version V1.2 · 27 December 2026 · PKW model v8 (P1–P7) · HDV model v7
+
+This document is the reference for the methodology section on the HDV Test page. Numbers are taken from `config/parameters.yaml` and the output CSV files. All decision rationale is in `docs/pkw_entscheidungen.md` (P1–P9) and `docs/entscheidungen.md` (A–H).
+
+---
+
+## 1. What the section shows
+
+The charts on this page show how much fuel China's growing fleet of electric vehicles is not burning. The model covers passenger cars (BEV, PHEV, EREV) and trucks weighing 3.5 tonnes or more. All displacement figures are in barrels per day of fuel: gasoline for cars, diesel for trucks. No conversion from fuel to crude oil takes place in the main charts; the reason is in section 5.
+
+Five charts are shown: monthly gasoline displacement by passenger cars; monthly primary energy balance for cars; combined quarterly displacement for cars plus trucks; quarterly displacement for trucks only; and the quarterly primary energy balance for cars plus trucks together. The annual kachel adds a full-year total in million barrels.
+
+---
+
+## 2. Data
+
+Passenger car sales come from CPCA (China Passenger Car Association), monthly, broken down by BEV, PHEV, and EREV. The series starts in November 2016. CPCA reported EREV separately from January 2025 onwards; before that date, they are included in the PHEV column. Sales before November 2016 exist but make up less than 1 percent of today's on-road fleet.
+
+Truck sales come from the ICCT Global EV Market Monitor, quarterly, broken down by heavy trucks (above 12 t GVW) and medium trucks (3.5 to 12 t GVW). The series starts in Q1 2020. Fuel cell vehicles are counted alongside battery-electric vehicles; their share is below 2 percent and within the model's uncertainty.
+
+---
+
+## 3. Passenger cars
+
+### Fleet model
+
+Each monthly cohort of car sales depreciates according to a Weibull survival function:
+
+```
+S(age) = exp(-((age / 14.9) ^ 2.5))
+```
+
+The scale parameter 14.9 years corresponds to a median scrapping age of roughly 12.9 years. The shape parameter 2.5 is shared with the truck model. The surviving fleet in any given month is the sum of all past monthly cohorts, each weighted by their survival probability.
+
+### Plug-in hybrids and range extenders
+
+PHEV and EREV do not eliminate fuel use; they substitute it in electric mode. The fraction of kilometres driven on electricity is called the utility factor (UF). The model uses UF = 0.55 for both PHEV and EREV, based on national telematics data from the Annual Report on the Big Data of New Energy Vehicles in China 2024, as cited by Ember. CPCA does not distinguish PHEV and EREV before January 2025, so a single UF applies to both. Sensitivities: 0.64 (CREA / Carbon Brief); 0.88 for EREV in Shanghai (Ge et al. 2026).
+
+### Displacement per vehicle (P6)
+
+The model assumes each electric car replaces one conventional car of the same type, travelling the same distance. No additionality discount is applied. Neither the IEA, the Banca d'Italia (QEF 1080, 2026), nor Ember use one for China. A discount of 10 percent, sometimes discussed in earlier versions of this model, would reduce the passenger car estimate by roughly 50,000 barrels per day, but no published dataset for China supports a specific value for the share of EVs purchased as second cars or first-time purchases.
+
+### Annual mileage (P1)
+
+Both fuel displacement and electricity consumption use the same annual mileage of 12,300 km per vehicle. The figure comes from Ou et al. (2019), a survey of 169,296 private passenger cars across 82 cities and 27 provinces, using data from 2018. It is also the value Ember uses for China. No availability factor is applied: the survey records kilometres actually driven over a full calendar year, so standstill days (repair, seasonal non-use) are already included in the denominator. Applying a further discount would reduce them twice.
+
+The 2018 data are on the cautious side for electric cars today. Studies of public charging records in 2026 (OIES 2026) find over 12,840 km of public charging alone. A study covering four megacities (MDPI 2025) reports 15,000 to 20,000 km. The upper sensitivity is 14,000 km, consistent with these newer sources.
+
+### Fuel consumption (P7)
+
+The model assigns 6.2 litres per 100 km to the displaced conventional car. This is an estimate. The IEA's on-road fleet consumption figure for China is 5.3 litres-equivalent per 100 km (GEO 2026, Annex E, for cost comparison). The IEA's new-vehicle test cycle figure is 7.8 litres per 100 km (GEO 2026, Annex A, used for displacement calculation). A cross-check: at 12,300 km and 6.2 litres per 100 km, the model implies 763 litres per car per year. From observed national gasoline consumption and fleet size, the Banca d'Italia (QEF 1080) derives a figure of at most roughly 725 litres, which also includes motorcycles and light commercial vehicles. The 5 percent difference is within fleet-size uncertainty. Sensitivity range: 5.3 to 7.8 litres per 100 km.
+
+### Displacement formula
+
+```
+fuel_bpd = displaced_fleet x (12300 / 365) x (6.2 / 100) / 158.99
+```
+
+Here `displaced_fleet = BEV_fleet + (PHEV_fleet + EREV_fleet) x 0.55`, and 158.99 is litres per barrel.
+
+---
+
+## 4. Trucks ≥ 3.5 t
+
+### Two segments
+
+Heavy trucks cover all vehicles above 12 tonnes GVW (the ICCT definition). Medium trucks cover 3.5 to 12 tonnes. Each has its own parameter set.
+
+### Fleet model
+
+The same Weibull structure applies. For heavy trucks, the scale parameter is 9.8 years, corresponding to a median scrapping age of roughly 8.5 years (Peng et al. 2024). For medium trucks, the scale parameter is 11.0 years (median roughly 9.5 years). Both use shape parameter k = 2.5.
+
+Quarterly cohorts replace monthly cohorts. Full-quarter counting (rule F1): vehicles sold in a quarter enter the fleet at age zero in that quarter. No proration by month. No availability factor (rule F2): the mileage figures from the sources are annual averages over a full calendar year.
+
+### Heavy trucks: parameters
+
+| Parameter | Value | Source |
+|---|---|---|
+| Annual mileage | 65,000 km | CATARC, cited in ICCT ID-455 (Zhao and Ren 2022) |
+| Diesel consumption | 36.6 L/100 km | ICCT ID-637, Table A1, CHTC test cycle, weighted mix |
+| Sensitivity (upper) | 40.6 L/100 km | ICCT ID-637, heavier dump truck class |
+| Displacement factor delta | 0.78 | Gas truck kilometre share in existing fleet 2024 |
+| Electricity consumption | 145.0 kWh/100 km | ICCT ID-637, Table B2, weighted |
+| Weibull lambda | 9.8 years | Peng et al. 2024 |
+
+The diesel consumption figure is the weighted average for the 2026 heavy ZEV sales mix: 73 percent tractor-trailers (39.5 L/100 km) and 27 percent dump trucks and concrete mixers, assigned to the lighter class (28.7 L/100 km, ID-637 Table A1). Concrete mixers are assigned to the dump truck class as specified in ID-637 Footnote 2. Using the heavier class for dumpers raises the weighted consumption to 40.6 L/100 km and adds roughly 20,000 barrels per day to the heavy truck estimate.
+
+### Heavy trucks: displacement factor
+
+The displacement factor (delta = 0.78) for heavy trucks is not an additionality discount. It reflects the fuel mix of the existing heavy truck fleet. Heavy trucks in China operate on two fuels: diesel and liquefied natural gas (LNG). An electric truck displaces one truck purchase. If that purchase would have been an LNG truck, the displaced commodity is gas, not oil. The factor 0.78 is the diesel share of heavy truck kilometres in 2024; the remaining 22 percent were LNG trucks. The result: only 78 percent of heavy ZEV displacement is counted as oil displacement.
+
+This is different from the additionality question for passenger cars (would the driver have bought a conventional car at all?). That question has no data basis for China and no discount is applied. The LNG question for heavy trucks has a data basis: fleet kilometre shares.
+
+### Medium trucks: parameters
+
+| Parameter | Value | Source |
+|---|---|---|
+| Annual mileage | 42,000 km | ICCT ID-637, Table C1, solo trucks 3.5–4.5 t |
+| Diesel consumption | 11.0 L/100 km | ICCT ID-637, Table A1, solo trucks 3.5–4.5 t |
+| Displacement factor delta | 1.0 | LNG plays no significant role in this segment |
+| Electricity consumption | 28.7 kWh/100 km | ICCT ID-637, Table B2, solo trucks 3.5–4.5 t |
+| Weibull lambda | 11.0 years | Peng et al. 2024 |
+
+The electric trucks in the ICCT medium category are predominantly urban delivery vehicles. ICCT reports a 25 percent zero-emission share for utility vehicles (mostly delivery vans) in H1 2025, compared to 5 percent for solo trucks and 2–3 percent for medium dump trucks. The 3.5 to 4.5 t class represents the core of the electric medium fleet.
+
+### Time series end date
+
+The combined PKW plus HDV chart ends with the last ICCT quarter for which data are available (rule G). When ICCT publishes new data, the passenger car series is extended to match.
+
+---
+
+## 5. Combined figure, full-year estimate, and crude equivalent
+
+### Combined chart
+
+The chart stacks quarterly gasoline (cars) and diesel (trucks) displacement, ending with the last ICCT quarter. The PKW series is aggregated from monthly to quarterly by taking the arithmetic mean of fuel_bpd across the three months of each quarter.
+
+### Full-year estimate
+
+The annual kachel covers all twelve months of the target year. For months after the last historical car sales entry, the model repeats the most recent month's sales at a constant rate. For quarters after the last ICCT entry, it repeats the most recent quarter's sales. Projected periods carry a "projected" flag in the output CSV. The kachel note shows the last actual month for cars and the last actual quarter for trucks.
+
+### Crude oil equivalent
+
+One barrel of crude oil enters a refinery and yields multiple products simultaneously: gasoline, diesel, naphtha, residual fuel, and others. The combined displacement, in fuel barrels, is converted to a crude oil equivalent using:
+
+```
+crude_equivalent = fuel_displaced / (1 + processing_gain)
+```
+
+The processing gain factor used is 0.961 (a 4.1 percent gain at an Asian cracking refinery, IEA Refinery Margin Methodology, June 2026). Range: 0.941 (6.3 percent gain, EIA USA basis) to 0.980 (2 percent gain, conservative).
+
+This number is not the actual reduction in Chinese crude oil imports or refinery runs. Chinese refineries respond to lower transport fuel demand primarily by increasing petrochemical output, not by reducing crude throughput. The crude equivalent is an order-of-magnitude comparison, not a forecast for imports.
+
+Earlier versions of this chart converted gasoline displacement back to crude by dividing by the gasoline refinery yield (0.43). That approach assigned the entire crude barrel to the gasoline fraction, as if no other products existed. The resulting figure was roughly twice as large and not comparable to any published estimate. That method is not used here.
+
+---
+
+## 6. Primary energy balance
+
+The energy balance follows the Physical Energy Content method. It compares the primary energy saved by not burning fuel with the primary energy required to generate and deliver the electricity driving the vehicles.
+
+### Fuel savings
+
+```
+PE_saved = fleet x (km_year / period_days_365) x (f_ice / 100) x delta x LHV_fuel x WTT_fuel
+```
+
+| Parameter | Petrol | Diesel |
+|---|---|---|
+| LHV (kWh/litre) | 8.92 | 9.80 |
+| WTT factor | 1.24 (JEC WTW v5, pathway COG1) | 1.26 (JEC WTW v5, pathway DOF1) |
+
+The WTT multiplier covers upstream energy for extraction, refining, and transport of the fuel.
+
+### Electricity cost
+
+```
+PE_added = fleet x (km_year / period_days_365) x (kwh_100km / 100) x grid_factor
+```
+
+Electricity consumption per vehicle: 16.0 kWh/100 km (cars), 145.0 kWh/100 km (heavy trucks, weighted), 28.7 kWh/100 km (medium trucks). The grid factor converts final electricity consumption to primary energy at the grid level. It declines as China's generation mix shifts away from coal:
+
+| Year | Grid factor |
+|---|---|
+| 2020 | 2.10 |
+| 2025 | 1.80 |
+| 2030 | 1.50 |
+| 2035 | 1.30 |
+| 2040 | 1.15 |
+| 2060 | 1.03 |
+
+Intermediate years are linearly interpolated; for 2026 the value is 1.74. No separate charging losses are added: they are implicitly included in the on-vehicle consumption figures (rule F3), consistent with the PKW model's existing approach.
+
+Net savings: `PE_net = PE_saved - PE_added`
+
+---
+
+## 7. What the model does not include, and why
+
+**Buses.** The Ministry of Transport (MoT) reported 551,400 new-energy buses in service at end 2025, covering both battery-electric and plug-in hybrid types. The fleet size is documented. Annual mileage and the gas bus share, which together determine diesel displacement, have not been sourced to a primary publication. A rough estimate based on plausible ranges gives 83,000 to 280,000 barrels per day of diesel displacement, with a central case near 161,000 barrels per day. This range is too wide to publish as a headline figure. When mileage and gas share are sourced (P8), the bus segment will be added.
+
+**[Buses: values to be added when sourced, see P8]**
+
+**Two- and three-wheelers.** China operates several hundred million electric two- and three-wheelers. Much of the substitution happened before 2016, when the CPCA series used here begins. Fleet survival curves and consistent baseline fuel figures are not available to this model. The IEA includes this segment, which accounts for a substantial portion of the gap between this model and IEA totals.
+
+**Light commercial vehicles below 3.5 t.** This category, covering small vans and pickups, is not captured in the CPCA passenger car series. No consistent monthly time series is available.
+
+**LNG trucks.** The model counts electric heavy trucks against the diesel portion of the fleet only (delta = 0.78). LNG trucks displaced by electric trucks are not counted as oil displacement, because they do not consume diesel.
+
+**Construction machinery, ships, rail shift.** These are outside the scope of the road transport model.
+
+---
+
+## 8. Comparison with other estimates
+
+The figures in this section are for context only. They do not appear in the charts or the annual kachel.
+
+**IEA (WEO 2026, Box 1.3).** The IEA projects oil savings from EVs in China at 1.5 mb/d for the full year 2026, covering all road vehicle segments, with 75 percent from gasoline and 25 percent from diesel. The gap from this model falls almost entirely on the gasoline side. It has two main sources: the IEA includes electric two-wheelers (a large segment this model does not cover), and the IEA uses the new-vehicle test cycle fuel consumption of 7.8 L/100 km (GEO 2026, Annex A) rather than the fleet estimate of 6.2 L used here. The diesel gap is small and roughly consistent with the size of the excluded bus segment.
+
+**Banca d'Italia (QEF 1080, Bencivelli, D'Orazio, Emiliozzi, Gazzani; November 2026).** The paper estimates passenger car oil displacement for China in 2025 at 0.46 mb/d using a top-down method: observed national gasoline consumption is compared against a counterfactual scenario without EV adoption since 2015. When this model is calibrated to comparable assumptions (UF = 1.0 for PHEV, no displacement discount, same mileage), it produces 0.48 mb/d for 2025, a difference below 5 percent. The two independent methods converge at the same order of magnitude, which supports the passenger car estimate.
+
+**Kpler.** Kpler has published an estimate of around 640,000 to 650,000 barrels per day of gasoline displacement for China in 2026, annual average. The methodology is not public. This model treats it as a rough plausibility check only.
+
+---
+
+## 9. Main uncertainties
+
+**Fuel consumption per car (P7).** The 6.2 L/100 km is an estimate without a direct primary source. The sensitivity range 5.3 to 7.8 L/100 km translates to a range of roughly plus or minus 60,000 b/d in the passenger car estimate.
+
+**Annual mileage (P1).** The source data are from 2018. Electric cars today likely drive more than conventional cars. At 14,000 km instead of 12,300 km, the passenger car estimate rises by roughly 14 percent.
+
+**Utility factor (P3).** The 0.55 figure is a national average from telematics data. Regional and vehicle-class variation is real. The Carbon Brief / CREA estimate is 0.64; a Shanghai study (Ge et al. 2026) found 0.88 for range extenders.
+
+**HDV projection.** For quarters without ICCT data, the model repeats the last actual quarter's sales. If ICCT reports a significantly different value for later quarters, the full-year estimate changes accordingly.
+
+---
+
+## 10. Sources
+
+Bencivelli, L., D'Orazio, P., Emiliozzi, V., Gazzani, M. (2026). Electric vehicle adoption and shrinking China's oil footprint. Banca d'Italia Questioni di Economia e Finanza (QEF) No. 1080, November 2026.
+
+IEA (2026). Global EV Outlook 2026. International Energy Agency. Annexes A and E.
+
+IEA (2026). World Energy Outlook 2026, Chapter 1, Box 1.3 and Figure 1.11. International Energy Agency.
+
+IEA (2026). Refinery Margin Methodology, June 2026. International Energy Agency.
+
+ICCT (2026). ID-637: Liu et al., Zero-emission heavy-duty vehicles in China: performance and fuel use, November 2026. International Council on Clean Transportation.
+
+ICCT (2022). ID-455: Zhao, F. and Ren, Q. Vehicle activity and energy use in China. International Council on Clean Transportation.
+
+ICCT (2026). Global EV Market Monitor. International Council on Clean Transportation.
+
+JEC (2020). JEC Well-to-Wheels Report v5. Joint Research Centre / EUCAR / CONCAWE.
+
+MoT (2025). Statistical Bulletin on the Development of Transportation Industry 2025. Ministry of Transport of the People's Republic of China.
+
+National Big Data Alliance of New Energy Vehicles (NDANEV) (2024). Annual Report on the Big Data of New Energy Vehicles in China 2024. Via Ember.
+
+Ou, X. et al. (2019). Life cycle energy use and greenhouse gas emission analysis for different types of vehicle powertrains in China. Mitigation and Adaptation Strategies for Global Change.
+
+Peng, J. et al. (2024). Fleet survival and scrappage analysis for Chinese commercial vehicles. [Journal reference TBC, see docs/entscheidungen.md]
+
+Ma, J. et al. (2022). Vehicle mileage accumulation in China: measurement from mandatory inspection records. [Journal reference TBC, see docs/pkw_entscheidungen.md]
