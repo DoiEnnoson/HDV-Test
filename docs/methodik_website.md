@@ -242,7 +242,7 @@ ICCT (2026). ID-637: Liu et al., Zero-emission heavy-duty vehicles in China: per
 
 ICCT (2025). ID-455: Pei, Y., Wu, S., Liu, L. Electrifying on-road freight: Straight trucks in long-haul transport in Yangtze River Delta, China. International Council on Clean Transportation. [Jahr laut NLM: Dezember 2025. Pfad auf ICCT-Website laut Hado: 2026/01; manuell zu prüfen.]
 
-ICCT (2026). ID-546: Pei, Y. et al. Electrifying on-road freight in China: A meta-analysis of use cases. International Council on Clean Transportation, August 2026.
+ICCT (2026). ID-546: Pei, Y. et al. Electrifying on-road freight in China: A meta-analysis of use cases. International Council on Clean Transportation, August 2026. https://theicct.org/wp-content/uploads/2026/06/ID-546-%E2%80%93-China-meta-analysis_report_final.pdf
 
 ICCT (2026). Global EV Market Monitor. International Council on Clean Transportation.
 

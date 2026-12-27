@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EV Oil Displacement — HDV Test</title>
+  <title>EV Oil Displacement: HDV Test</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -94,7 +94,7 @@
 </head>
 <body>
 
-<h1>EV Oil Displacement — HDV Test</h1>
+<h1>EV Oil Displacement: HDV Test</h1>
 <p class="tagline" id="tagline">Test build · V1 model · Passenger cars + trucks ≥ 3.5 t · Buses excluded · Last data: loading…</p>
 
 <div class="notice">
@@ -158,7 +158,7 @@
 
 <!-- Chart PKW-1: Fuel Displaced — monthly, PKW only -->
 <div class="chart-box">
-  <div class="chart-title">Fuel Displaced by China's EV Fleet — Passenger Cars</div>
+  <div class="chart-title">Fuel Displaced by China's EV Fleet: Passenger Cars</div>
   <div class="chart-subtitle">Thousand barrels/day · gasoline · monthly · passenger car model v8 (P1–P7)</div>
   <canvas id="chart-pkw-displaced" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · CPCA · Ou et al. 2019 · Ember / NEV Big Data 2024 · <a href="#meth-passenger-cars">Methodology</a></div>
@@ -166,7 +166,7 @@
 
 <!-- Chart PKW-2: Primary Energy Balance — monthly, PKW only -->
 <div class="chart-box">
-  <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost — Passenger Cars</div>
+  <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost, Passenger Cars</div>
   <div class="chart-subtitle">TWh/month &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net PE savings (line)</div>
   <canvas id="chart-pkw-energy" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · JEC WTW v5 COG1 · <a href="#meth-energy-balance">Methodology</a></div>
@@ -174,7 +174,7 @@
 
 <!-- Chart 1: Combined stacked area -->
 <div class="chart-box">
-  <div class="chart-title">EV Oil Displacement — Passenger Cars + Trucks (≥ 3.5 t)</div>
+  <div class="chart-title">EV Oil Displacement: Passenger Cars + Trucks (≥ 3.5 t)</div>
   <div class="chart-subtitle">Fuel barrels per day · quarterly · passenger cars (gasoline) + trucks ≥ 3.5 t (diesel) · buses excluded</div>
   <canvas id="chart-combined" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · passenger car model v8 (P1–P7, 27.12.2026) · <a href="#meth-combined">Methodology</a></div>
@@ -182,7 +182,7 @@
 
 <!-- Chart 2: HDV only -->
 <div class="chart-box">
-  <div class="chart-title">HDV Oil Displacement — Trucks ≥ 3.5 t Only</div>
+  <div class="chart-title">HDV Oil Displacement: Trucks ≥ 3.5 t Only</div>
   <div class="chart-subtitle">Diesel barrels per day · quarterly · heavy trucks (delta = 0.78, diesel share of fleet) + medium trucks (delta = 1.0)</div>
   <canvas id="chart-hdv" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · <a href="#meth-trucks">Methodology</a></div>
@@ -411,7 +411,7 @@
 
   init().catch(err => {
     console.error('Failed to load data:', err);
-    document.getElementById('tagline').textContent = 'Error loading data — check browser console';
+    document.getElementById('tagline').textContent = 'Error loading data. Check browser console.';
   });
 
   // PKW monthly charts — fetched from fuel_savings_pkw_v8_abruf261225.csv
