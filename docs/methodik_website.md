@@ -86,7 +86,7 @@ Quarterly cohorts replace monthly cohorts. Vehicles sold in a quarter enter the 
 | Electricity consumption | 145.0 kWh/100 km | ICCT ID-637, Table B2, weighted |
 | Weibull lambda | 9.8 years | Peng et al. 2024 |
 
-The model uses an annual mileage of approximately 96,000 km for heavy trucks. This is the weighted average of the mileages that ICCT study ID-637 assumes for tractor-trailers (119,000 km) and dump trucks (33,500 km), weighted by their 2026 sales shares (73 and 27 percent respectively). These are modelling assumptions for the first five years of operation, not measured values. Measured mileages for electric trucks in China fall in the same range: around 30,000 km for dump trucks in construction waste transport, and 68,000 to 180,000 km for tractor-trailers in coal haulage (ICCT ID-546). Lower sensitivity: 65,000 km, the average for heavy trucks in long-haul transport according to a CATARC report (cited in ICCT ID-455).
+The model uses an annual mileage of 95,900 km for heavy trucks. This is the weighted average of the mileages that ICCT study ID-637 assumes for tractor-trailers (119,000 km) and dump trucks (33,500 km), weighted by their 2026 sales shares (73 and 27 percent respectively). These are modelling assumptions for the first five years of operation, not measured values. Measured mileages for electric trucks in China fall in the same range: around 30,000 km for dump trucks in construction waste transport, and 68,000 to 180,000 km for tractor-trailers in coal haulage (ICCT ID-546). Lower sensitivity: 65,000 km, the average for heavy trucks in long-haul transport according to a CATARC report (cited in ICCT ID-455).
 
 The diesel consumption figure is the weighted average for the 2026 heavy ZEV sales mix: 73 percent tractor-trailers (39.5 L/100 km) and 27 percent dump trucks and concrete mixers, assigned to the lighter class (28.7 L/100 km, ID-637 Table A1). Concrete mixers are assigned to the dump truck class as specified in ID-637 Footnote 2. Using the heavier class for dumpers raises the weighted consumption to 40.6 L/100 km and adds roughly 20,000 barrels per day to the heavy truck estimate.
 
@@ -200,7 +200,7 @@ Net savings: `PE_net = PE_saved - PE_added`
 
 The figures in this section are for context only. They do not appear in the charts or the annual tile.
 
-**IEA (WEO 2026, Box 1.3).** The IEA projects oil savings from EVs in China at 1.5 mb/d for the full year 2026, covering all road vehicle segments, with 75 percent from gasoline and 25 percent from diesel. The gap from this model falls almost entirely on the gasoline side. It has two main sources: the IEA includes electric two-wheelers (a large segment this model does not cover), and the new-vehicle test cycle figure listed in GEO 2026 Annex A is 7.8 L/100 km, compared to the fleet estimate of 6.2 L used here. At current truck parameters, the model produces roughly 0.28 mb/d of diesel displacement, covering most of the IEA's diesel figure. The remaining difference is consistent with the size of the excluded bus segment.
+**IEA (WEO 2026, Box 1.3).** The IEA projects oil savings from EVs in China at 1.5 mb/d for the full year 2026, covering all road vehicle segments, with 75 percent from gasoline and 25 percent from diesel. The gap from this model falls almost entirely on the gasoline side. It has two main sources: the IEA includes electric two-wheelers (a large segment this model does not cover), and the new-vehicle test cycle figure listed in GEO 2026 Annex A is 7.8 L/100 km, compared to the fleet estimate of 6.2 L used here. For the full year 2026, the truck layer of this model displaces roughly 0.31 mb/d of diesel, close to the IEA's diesel figure of about 0.375 mb/d. Buses, which this model does not yet include, would add to that and could bring the model's diesel figure above the IEA's. The IEA does not publish its assumptions for Chinese trucks, so the two figures cannot be reconciled in detail.
 
 **Banca d'Italia (QEF 1080, Bencivelli, L., D'Orazio, A., Emiliozzi, S., Gazzani, A.; November 2026).** The paper estimates passenger car oil displacement for China in 2025 at 0.46 mb/d using a top-down method: observed national gasoline consumption is compared against a counterfactual scenario without EV adoption since 2015. The bank calculates displacement from the gasoline balance, without an assumed mileage figure. When this model is calibrated to comparable assumptions (UF = 1.0 for PHEV, no displacement discount), it produces 0.48 mb/d for 2025, a difference below 5 percent. The two independent methods converge at the same order of magnitude.
 
@@ -216,7 +216,7 @@ The figures in this section are for context only. They do not appear in the char
 
 **Utility factor.** The 0.55 figure is a national average from telematics data. Regional and vehicle-class variation is real. The Carbon Brief estimate is 0.64 (Carbon Brief 2026); a Shanghai study found 0.88 for range extenders (Ge et al. 2026).
 
-**Truck mileage.** The heavy truck annual mileage of 95,900 km is a weighted modelling assumption from ICCT ID-637. At the lower sensitivity of 65,000 km, the heavy truck estimate falls by roughly 32 percent, reducing total displacement by approximately 79,000 b/d.
+**Truck mileage.** The heavy truck annual mileage of 95,900 km is a weighted modelling assumption from ICCT ID-637. At the lower sensitivity of 65,000 km, the heavy truck estimate falls by roughly 32 percent, reducing total displacement by approximately 79,000 b/d in Q2 2026 and the annual 2026 estimate by roughly 36 million barrels.
 
 **Truck projection.** For quarters without ICCT data, the model repeats the last actual quarter's sales. If ICCT reports a significantly different value for later quarters, the full-year estimate changes accordingly.
 
@@ -242,7 +242,7 @@ ICCT (2026). ID-637: Liu et al., Zero-emission heavy-duty vehicles in China: per
 
 ICCT (2025). ID-455: Pei, Y., Wu, S., Liu, L. Electrifying on-road freight: Straight trucks in long-haul transport in Yangtze River Delta, China. International Council on Clean Transportation. [Jahr laut NLM: Dezember 2025. Pfad auf ICCT-Website laut Hado: 2026/01; manuell zu prüfen.]
 
-ICCT (2026). ID-546: Pei, Y. et al. Electrifying on-road freight in China. International Council on Clean Transportation, August 2026.
+ICCT (2026). ID-546: Pei, Y. et al. Electrifying on-road freight in China: A meta-analysis of use cases. International Council on Clean Transportation, August 2026.
 
 ICCT (2026). Global EV Market Monitor. International Council on Clean Transportation.
 
