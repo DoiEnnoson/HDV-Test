@@ -235,7 +235,7 @@ IEA (2026). Refinery Margin Methodology, June 2026. International Energy Agency.
 
 ICCT (2026). ID-637: Liu et al., Zero-emission heavy-duty vehicles in China: performance and fuel use, November 2026. International Council on Clean Transportation.
 
-ICCT (2025). ID-455: Pei, Y., Wu, S., Liu, L. Electrifying on-road freight: Straight trucks in long-haul transport in Yangtze River Delta, China. International Council on Clean Transportation.
+ICCT (2025). ID-455: Pei, Y., Wu, S., Liu, L. Electrifying on-road freight: Straight trucks in long-haul transport in Yangtze River Delta, China. International Council on Clean Transportation. [Jahr laut NLM: Dezember 2025. Pfad auf ICCT-Website laut Hado: 2026/01; manuell zu prüfen.]
 
 ICCT (2026). Global EV Market Monitor. International Council on Clean Transportation.
 
