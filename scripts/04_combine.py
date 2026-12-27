@@ -19,8 +19,8 @@ Input:  data/raw/fuel_savings_pkw_v8_abruf261225.csv  (run 00_pkw_fuel_savings.p
 Output: data/output/transport_combined_quarterly.csv
 
 Check (Q2 2026, ±3%):
-  pkw_benzin_b_d  ≈ 468000
-  total_fuel_b_d  ≈ 673000
+  pkw_benzin_b_d  ≈ 518000
+  total_fuel_b_d  ≈ 723000
 """
 
 import pandas as pd
@@ -38,9 +38,9 @@ with open(PARAMS) as _f:
 PKW_F = ROOT / "data" / "output" / _p["output_files"]["pkw_fuel_savings"]
 
 CHECK_Q  = "2026-Q2"
-# PKW v8: Q2-Durchschnitt (Apr-Jun) ~466,000 b/d (Konzept v8, P1–P4, KM/365-Formel)
-# total:  466,000 + ~205,000 HDV = ~671,000
-TARGETS  = {"pkw_benzin_b_d": 466_000, "total_fuel_b_d": 671_000}
+# PKW v8+P6: Q2-Durchschnitt (Apr-Jun) ~518,000 b/d (P6: delta=1.0, 27.12.2026)
+# total:  518,000 + ~205,000 HDV = ~723,000
+TARGETS  = {"pkw_benzin_b_d": 518_000, "total_fuel_b_d": 723_000}
 TOLERANCE = 0.03
 
 

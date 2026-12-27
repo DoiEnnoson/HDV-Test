@@ -1,6 +1,6 @@
 # HDV-Ölverdrängungsmodell — Methodik
 
-Stand: 26.12.2026 · V1.1 · PKW Konzept v8 · HDV Konzept v7
+Stand: 27.12.2026 · V1.2 · PKW Konzept v8 + P6/P7 · HDV Konzept v7
 
 > **Hinweis:** Dieses Dokument ist eine technische Referenz für das Modell, kein Methodentext für die Website.
 
@@ -28,6 +28,7 @@ HDV-Test/
 │   ├── index.html               ← Testseite (GitHub Pages)
 │   ├── methodik.md              ← dieses Dokument
 │   ├── entscheidungen.md        ← ausführliche Entscheidungsprotokolle A–H
+│   ├── pkw_entscheidungen.md    ← PKW-Entscheidungen P1–P9 (27.12.2026)
 │   └── konzept_v7.md            ← vollständiger Recherchebericht
 └── scripts/
     ├── 00_pkw_fuel_savings.py   ← PKW Konzept v8: Flottenmodell, Projektion bis Kachel-Dez
@@ -173,19 +174,23 @@ Alle Werte aus `config/parameters.yaml`. Quellen und Entscheidungsbuchstaben in 
 | weibull_k | 2,5 | Analogie PKW-Modell |
 | weibull_lambda | 11,0 Jahre | 50%-Überlebensalter ~9,5 Jahre Cargo-Truck (Peng et al. 2024) |
 
-### PKW (Konzept v8, P1–P4)
+### PKW (Konzept v8, P1–P7)
 
 | Parameter | Wert | Quelle / Entscheidung |
 |---|---|---|
 | km_year | 12.300 km/Jahr | Ou et al. 2019 (169.296 Pkw, 82 Städte) / Ember (P1) |
 | uf | 0,55 | Elektrischer Fahranteil PHEV + EREV; Ember / NEV Big Data 2024 (P3) |
-| delta | 0,90 | Verdrängungsfaktor (Schätzung) |
-| f_ice_l_100km | 6,2 L/100km | Benzin |
+| delta | 1,0 | P6, 27.12.2026: kein Abschlag, wie IEA, Banca d'Italia, Ember |
+| f_ice_l_100km | 6,2 L/100km | Schätzung; zwischen IEA-Flottenwert (5,3) und IEA-Prüfstand (7,8) (P7) |
 | e_bev_kwh_100km | 16,0 kWh/100km | Elektro |
 | lhv_petrol_kwh_l | 8,92 kWh/L | Heizwert Benzin |
 | wtt_petrol | 1,24 | JEC WTW v5, COG1-Pfad |
 | weibull_k | 2,5 | |
 | weibull_lambda | 14,9 Jahre | Median Verschrottung ~12,9 Jahre |
+
+**Methodiknotiz P6 (Verdrängungsfaktor):** Das Modell nimmt an, dass jedes Elektroauto einen Verbrenner ersetzt, wie die IEA, die Banca d'Italia und Ember. Ein Teil der Elektroautos könnte als Zweitwagen oder von Erstkäufern angeschafft worden sein und keinen Verbrenner ersetzen. Belastbare Daten dazu gibt es für China nicht. Ein Abschlag von 10 Prozent für diesen Effekt würde die Pkw-Verdrängung um rund 0,05 mb/d senken.
+
+**Methodiknotiz P7 (Benzinverbrauch):** Für den verdrängten Benzin-Pkw rechnet das Modell mit 6,2 l/100 km. Der Wert ist eine Schätzung zwischen dem realen Flottenverbrauch, den die IEA für China nennt (5,3 Lge/100 km, Annex E), und dem Prüfstandswert für Neuwagen (7,8 Lge/100 km, Annex A). Gestützt wird er durch den tatsächlichen Benzinabsatz: Fahrleistung mal Verbrauch ergibt 763 Liter je Auto und Jahr; aus Benzinabsatz und Fahrzeugbestand errechnet die Banca d'Italia (QEF 1080, Nov. 2026) höchstens rund 725 Liter. Sensitivitätsspanne: 5,3 bis 7,8 l/100 km.
 
 Formel (P4): `fuel_bpd = f_disp × (km_year / 365) × f_ice/100 / litres_per_barrel`
 
@@ -210,7 +215,7 @@ Vollständige Protokolle: `docs/entscheidungen.md`.
 
 | Ent. | Sachverhalt | Entscheidung |
 |---|---|---|
-| **A** | PKW-Modell | V1.1 (Konzept v8): eigenes Skript `00_pkw_fuel_savings.py` mit Parametern P1–P4; km_year 12.300, uf 0,55, η entfällt. Lücke zu IEA und Goldman Sachs bleibt offen ausgewiesen. |
+| **A** | PKW-Modell | V1.2 (Konzept v8 + P6/P7): km_year 12.300, uf 0,55, η entfällt, delta = 1,0. f_ice = 6,2 l/100km als Schätzung. Lücke zur IEA offen ausgewiesen. Vollständig: `docs/pkw_entscheidungen.md`. |
 | **B** | Kachel auf der Startseite | Vertagt bis nach dem Test-Repository |
 | **C** | Delta Schwerlkw | δ = 0,78; Gas-Lkw-Anteil ~22% im Bestand 2024 |
 | **D** | Busse | V1 ausgeschlossen; MoT-Bestand als Erweiterungsoption (~161.000 b/d, Schätzspanne 83.000–280.000) |
@@ -236,8 +241,10 @@ Toleranz ±3% (Barrel), ±5% (Energie). Prüfläufer: `05_checks.py`.
 | heavy_delta1_b_d | 212.613 | 03 |
 | pe_saved_twh | 36,686 TWh | 03 |
 | pe_net_twh | 12,858 TWh | 03 |
-| pkw_benzin_b_d | 466.347 | 04 |
-| total_fuel_b_d | 671.134 | 04 |
+| pkw_benzin_b_d | 518.162 | 04 |
+| total_fuel_b_d | 722.950 | 04 |
+| fuel_mb (Jahreskachel 2026) | 277,15 Mio. bbl | 06 |
+| crude_mb (Jahreskachel 2026) | 266,34 Mio. bbl | 06 |
 
 ---
 
@@ -249,3 +256,4 @@ Toleranz ±3% (Barrel), ±5% (Energie). Prüfläufer: `05_checks.py`.
 | V1.1 | 25.12.2026 | PKW Konzept v8 (P1–P4): km_year 12.300, uf 0,55, η entfällt, fuel_bpd direkt |
 | V1.1 | 25.12.2026 | Jahreskachel 2026: Projektion fehlender Monate/Quartale, 06_annual_estimate.py, Kachel in index.html |
 | V1.1 | 25.12.2026 | PKW-Formel fuel_bpd = KM/365 (statt KM/12/d); Februar-Peak und 30/31-Sägezahn behoben |
+| V1.2 | 27.12.2026 | P6: delta PKW 0,90 → 1,0 (kein Additivitätsabschlag, kein externer Beleg); P7: f_ice = 6,2 als Schätzung dokumentiert mit BdI-Gegenprobe; Prüfwerte aktualisiert (PKW Q2 518.162, gesamt 722.950, Kachel 277,15/266,34 Mio. bbl) |

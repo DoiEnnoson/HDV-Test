@@ -168,9 +168,9 @@ def main():
     q2_26 = result[result["period"].isin(["2026-04", "2026-05", "2026-06"])]
     print(f"PKW v8 — {n_hist} historische + {n_proj} projizierte Monate, letzter: {result['period'].iloc[-1]}")
     if not aug26.empty:
-        print(f"  Aug 2026: {int(aug26['fuel_bpd'].iloc[0]):,} b/d  (Ziel ~495,000)")
+        print(f"  Aug 2026: {int(aug26['fuel_bpd'].iloc[0]):,} b/d  (Ziel ~550,000)")
     if not q2_26.empty:
-        print(f"  Q2 2026 Ø: {int(q2_26['fuel_bpd'].mean()):,} b/d  (Ziel ~466,000)")
+        print(f"  Q2 2026 Ø: {int(q2_26['fuel_bpd'].mean()):,} b/d  (Ziel ~518,000)")
     print(f"  Gespeichert: {out}")
 
 
