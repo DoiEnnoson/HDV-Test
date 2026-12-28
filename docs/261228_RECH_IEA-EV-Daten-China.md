@@ -235,9 +235,11 @@ Einheit: Mio. Lge.
 
 Geprüft: Mbd = Mlge / 158,987 / 365. Toleranz: 2 Prozent.
 
-Ergebnis: Von den geprüften 55 Kombinationen aus Fahrzeugart und Jahr weichen 40 um mehr als 2 Prozent ab. Die Abweichungen liegen zwischen 2,1 Prozent und 7,7 Prozent. Sie sind nicht zufällig verteilt, sondern systematisch: Pkw (Cars) weichen konsistent um rund 3,4 Prozent ab, Vans um rund 3,4 bis 5,3 Prozent, Busse und Lkw um 2,7 bis 4,5 Prozent.
+Ergebnis: Von den geprüften 55 Kombinationen aus Fahrzeugart und Jahr weichen 40 um mehr als 2 Prozent ab. Die Abweichungen liegen zwischen 2,1 Prozent und 7,7 Prozent. Sie sind nicht zufällig verteilt und lassen sich nicht allein durch Nachkommastellenrundung erklären.
 
-Die Mbd-Werte im Sheet sind auf 2 bis 3 signifikante Stellen gerundet. Beispiel Pkw 2025: Mbd-Sheet = 0,650, Mbd berechnet aus Mlge = 0,672 (Abweichung 3,4 Prozent). Der Mlge-Wert (39.000 Mio. Lge) ist feingranularer. Die Abweichungen sind Rundungsartefakte in der Mbd-Spalte, kein Fehler in den Rohdaten.
+Rückrechnung des impliziten Konversionsfaktors (Faktor = Mlge / (Mbd x 365)): Für Lkw ergibt sich in manchen Jahren ein Faktor nahe 158,987 L/bbl (Standard-Barrel = 42 US-Gallonen), in anderen Jahren liegt er auch für Lkw bei 160 bis 166. Für Pkw, Busse und 2/3-Räder liegt der Faktor in den meisten Jahren zwischen 162 und 167 L/bbl. Eine stabile, fahrzeugtypspezifische Differenz ist nicht erkennbar, da auch innerhalb derselben Fahrzeugart der Faktor über die Jahre stark schwankt.
+
+Annex A nennt keinen expliziten Konversionsfaktor. Annex E gibt die Einheit mit "1 Lge = 9,302 kWh" an, was 33,49 MJ/L entspricht. Diese Angabe erklärt die Abweichungen nicht, da weder das Verhältnis 33,49 MJ/L zu einer gängigen Ölenergiedichte noch eine direkte Volumenkonversion auf 162 bis 165 L/bbl führt. Ursache der Abweichungen: ungeklärt. Mbd und Mlge scheinen unabhängig voneinander berechnet und gerundet zu sein, möglicherweise unter Verwendung fahrzeugtypspezifischer interner Parameter, die in den veröffentlichten Anhängen nicht offengelegt werden. Für eigene Rechnungen empfiehlt sich die Nutzung der Mlge-Werte und einer explizit deklarierten Konvention (158,987 L/bbl oder einem aus der Quelle abgeleiteten Faktor).
 
 Vollständige Liste der Abweichungen über 2 Prozent (Jahr, Fahrzeugart, Mbd-Sheet, Mbd-berechnet, Abweichung in Prozent, Sheet-Reihe Mbd / Mlge):
 
@@ -304,7 +306,7 @@ Quelle: IEA, Global EV Outlook 2026, Annex A "Oil displacement from electric veh
 
 **Einheit:** Alle Verbrauchswerte in Annex A in Lge/100 km (litres of gasoline equivalent per 100 km). Aggregierte Ölverdrängung im Berichttext in mb/d (million barrels per day). Annex A verwendet nicht Diesel als separate Einheit.
 
-**Konversionsfaktor (Lge zu Barrel):** Annex A nennt keinen expliziten numerischen Konversionsfaktor. Die Plausibilitätsprüfung legt nahe, dass der implizit verwendete Faktor annähernd 158,987 L/bbl ist, die Mbd-Werte aber auf 3 signifikante Stellen gerundet werden.
+**Konversionsfaktor (Lge zu Barrel):** Annex A nennt keinen expliziten numerischen Konversionsfaktor. Annex E gibt "1 Lge = 9,302 kWh" (entspricht 33,49 MJ/L) an, aber nur als Hilfsgröße für die TCO-Berechnung bei Pkw, nicht als allgemeiner Umrechnungsfaktor für die Ölverdrängung. Die genaue interne Berechnungskette, die zur Mbd-Spalte führt, ist aus den veröffentlichten Anhängen nicht vollständig rekonstruierbar (siehe Plausibilitätsprüfung).
 
 **Verbrauch und Fahrleistung (global, keine China-spezifischen Werte in Annex A):**
 
@@ -340,11 +342,42 @@ Tabelle: Annual Mileage, tausend km pro Jahr
 
 ---
 
+## Methodik (Annex E): China-spezifische Pkw-Werte
+
+Quelle: IEA, Global EV Outlook 2026, Annex E "Costs and financial assumptions for home charging and gasoline refuelling". Abgefragt via NotebookLM (Notebook b1b01fbb).
+
+Annex E enthält eine Tabelle (Table 5) mit regionalen Werten für Pkw. Verbatim aus der Fußnote:
+"Notes: Lge = litre of gasoline equivalent. 1 Lge = 9.302 kWh. Fuel economy values are based on weighted average for the specific regions for passenger cars."
+
+Chinesische Werte aus Table 5 (Pkw, verbatim):
+
+| Region | kWh/km (BEV) | Lge/100 km (ICEV) | km/Jahr |
+|--------|:------------:|:-----------------:|--------:|
+| China | 0,16 | 5,3 | 8.000 |
+
+Zum Vergleich: globaler Annex-A-Wert für ICE-Pkw 7,8 Lge/100 km; für BEV-Pkw 1,8 Lge/100 km (kein China-spezifischer Wert in Annex A).
+
+**Busse und Lkw:** Annex E enthält keine China-spezifischen Werte für Busse oder Lkw. Für diese Fahrzeugarten gelten ausschließlich die globalen Werte aus Annex A: Bus ICE 30,8 Lge/100 km, BEV 10,1 Lge/100 km; Heavy Truck ICE 40,9 Lge/100 km, BEV 14,7 Lge/100 km. Die jährliche Fahrleistung in Annex A ist ebenfalls ein globaler Wert ohne China-Aufgliederung.
+
+**Hinweis:** Der Wert 10,1 Lge/100 km für BEV-Busse in Annex A ist der Stromverbrauch des Elektrobusses in Benzinäquivalent, nicht der Verbrauch des ersetzten Dieselbusses. Für die Berechnung der Ölverdrängung zählt der Verbrauch des ersetzten Verbrennungsmotors (30,8 Lge/100 km).
+
+---
+
 ## WEO 2026 Box 1.3
 
-**Lücke.** Der Welt-Energie-Ausblick 2026 (WEO 2026) ist nicht im Notebook b1b01fbb enthalten. Der im Entscheidungsdokument `261228_Busse-Entscheidungen.md` genannte Wert von rund 0,375 mb/d für 2026 (Diesel, Lkw und Busse) stammt laut Quellenangabe aus WEO 2026 Box 1.3. Dieser Wert konnte im vorliegenden Bericht nicht verifiziert werden.
+Quelle: IEA, World Energy Outlook 2026, Box 1.3 "Structural changes or short-term shifts? How oil demand is being avoided in the transport sector". Abgefragt via NotebookLM (Notebook b1b01fbb, Quelle 6c2b103b). Seitenangabe nicht aus dem Text extrahierbar.
 
-Nächster Schritt: WEO 2026 Box 1.3 als Quelle ins Notebook laden und verifizieren.
+**Globale Ölverdrängung 2026, verbatim:**
+"Global oil savings from EVs reached 1.8 mb/d in 2025 and are expected to rise to around 2.3 mb/d in 2026."
+
+**China 2026, Wert und Kraftstoffaufteilung, verbatim:**
+"Together, these shifts are expected to generate oil savings from EVs of around 1.5 mb/d in 2026, with 75% coming from reduced use of gasoline and 25% from diesel (Figure 1.11)."
+
+Einheit: mb/d (million barrels per day). Benzinanteil: 75 Prozent (rund 1,125 mb/d). Dieselanteil: 25 Prozent (rund 0,375 mb/d).
+
+Figure 1.11 Titel verbatim: "Gasoline car sales, electric share of heavy truck sales and oil savings from EVs by oil product in China, 2015-2026e"
+
+Figurentext verbatim: "Gasoline car sales in China have fallen to a third of their peak, while electric heavy trucks are set to exceed 35% market share, cutting diesel demand by around 250 kb/d"
 
 ---
 
@@ -352,4 +385,5 @@ Nächster Schritt: WEO 2026 Box 1.3 als Quelle ins Notebook laden und verifizier
 
 1. IEA, Global EV Outlook 2026, IEA, Paris, 20. Mai 2026, https://www.iea.org/data-and-statistics/data-product/global-ev-outlook-2026, Licence: Terms of Use for Non-CC Material. Datenabruf über Google Sheets, Stand 28.12.2026.
 2. IEA, Terms of Use for Non-CC Material, https://www.iea.org/terms/terms-of-use-for-non-cc-material, abgerufen 28.12.2026.
-3. IEA, Global EV Outlook 2026, Annex A "Oil displacement from electric vehicles" (via NotebookLM, Notebook b1b01fbb).
+3. IEA, Global EV Outlook 2026, Annex A und Annex E (via NotebookLM, Notebook b1b01fbb).
+4. IEA, World Energy Outlook 2026, Box 1.3, veröffentlicht 19. November 2026, https://www.iea.org/reports/world-energy-outlook-2026 (via NotebookLM, Notebook b1b01fbb).
