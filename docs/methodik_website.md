@@ -196,13 +196,13 @@ Net savings: `PE_net = PE_saved - PE_added`
 
 ## 8. Comparison with other estimates
 
-The figures in this section are for context only. They do not appear in the charts or the annual tile.
+For context only. These figures are not used in the charts or the annual estimate.
 
-**IEA (WEO 2026, Box 1.3).** The IEA projects oil savings from EVs in China at 1.5 mb/d for the full year 2026, covering all road vehicle segments, with 75 percent from gasoline and 25 percent from diesel. The gap from this model falls almost entirely on the gasoline side. It has two main sources: the IEA includes electric two-wheelers (a large segment this model does not cover), and the new-vehicle test cycle figure listed in GEO 2026 Annex A is 7.8 L/100 km, compared to the fleet estimate of 6.2 L used here. For the full year 2026, the truck layer of this model displaces roughly 0.31 mb/d of diesel, close to the IEA's diesel figure of about 0.375 mb/d. Buses, which this model does not yet include, would add to that and could bring the model's diesel figure above the IEA's. The IEA does not publish its assumptions for Chinese trucks, so the two figures cannot be reconciled in detail.
+**IEA.** The IEA expects EVs to save around 1.5 mb/d of oil in China in 2026, across all road vehicles including two- and three-wheelers and light commercial vehicles (World Energy Outlook 2026, Box 1.3). For 2025 it gives around 1 mb/d (cars 0.65, trucks 0.19, two- and three-wheelers 0.09, buses 0.05 mb/d, in gasoline equivalent; Global EV Outlook 2026 data). This model gives about 0.85 mb/d of fuel for cars and trucks in 2026. Buses would add about 0.06 mb/d (section 7).
 
-**Banca d'Italia (QEF 1080, Bencivelli, L., D'Orazio, A., Emiliozzi, S., Gazzani, A.; November 2026).** The paper estimates passenger car oil displacement for China in 2025 at 0.46 mb/d using a top-down method: observed national gasoline consumption is compared against a counterfactual scenario without EV adoption since 2015. The bank calculates displacement from the gasoline balance, without an assumed mileage figure. When this model is calibrated to comparable assumptions (UF = 1.0 for PHEV, no displacement discount), it produces 0.48 mb/d for 2025, a difference below 5 percent. The two independent methods converge at the same order of magnitude.
+**Banca d'Italia.** Based on observed national gasoline consumption, the bank puts passenger car displacement in China at 0.46 mb/d in 2025 (QEF 1080, November 2026). This model gives 0.48 mb/d for 2025 when plug-in hybrids are counted as fully electric.
 
-**Kpler.** Kpler has published an estimate of around 640,000 to 650,000 barrels per day of gasoline displacement for China in 2026, annual average. The methodology is not public. This model treats it as a rough plausibility check only.
+**Kpler.** Kpler estimates gasoline displacement in China at around 640,000 to 650,000 barrels per day in 2026. Its methodology is not public.
 
 ---
 
@@ -232,7 +232,7 @@ Ge, S., Deng, Y., Ma, M. (2026). Quantifying real-world energy use and CO2 emiss
 
 IEA (2026). Global EV Outlook 2026. International Energy Agency. Annexes A and E.
 
-IEA (2026). World Energy Outlook 2026, Chapter 1, Box 1.3 and Figure 1.11. International Energy Agency.
+IEA (2026). World Energy Outlook 2026, Chapter 1, Box 1.3. International Energy Agency.
 
 IEA (2026). Refinery Margin Methodology, June 2026. International Energy Agency.
 
