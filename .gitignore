@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# IEA reference data (Non-CC Material, not for public repository)
+data/reference/
