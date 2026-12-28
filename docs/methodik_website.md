@@ -79,7 +79,7 @@ Quarterly cohorts replace monthly cohorts. Vehicles sold in a quarter enter the 
 | Parameter | Value | Source |
 |---|---|---|
 | Annual mileage | 95,900 km | ICCT ID-637, Table C1, weighted 73% tractor-trailers (119,000 km) and 27% dump trucks (33,500 km) |
-| Sensitivity (lower mileage) | 65,000 km | CATARC (Zhao & Ren 2022), cited in ICCT ID-455 (2025), p. 8 |
+| Sensitivity (lower mileage) | 65,000 km | CATARC (Zhao & Ren 2022), cited in ICCT ID-455 (2026), p. 8 |
 | Diesel consumption | 36.6 L/100 km | ICCT ID-637, Table A1, CHTC test cycle, weighted mix |
 | Sensitivity (upper) | 40.6 L/100 km | ICCT ID-637, heavier dump truck class |
 | Displacement factor delta | 0.78 | Gas truck kilometre share in existing fleet 2024 |
@@ -238,7 +238,7 @@ IEA (2026). Refinery Margin Methodology, June 2026. International Energy Agency.
 
 ICCT (2026). ID-637: Liu et al., Zero-emission heavy-duty vehicles in China: performance and fuel use, November 2026. International Council on Clean Transportation.
 
-ICCT (2025). ID-455: Pei, Y., Wu, S., Liu, L. Electrifying on-road freight: Straight trucks in long-haul transport in Yangtze River Delta, China. International Council on Clean Transportation. [Jahr laut NLM: Dezember 2025. Pfad auf ICCT-Website laut Hado: 2026/01; manuell zu prüfen.]
+ICCT (2026). ID-455: Pei, Y., Wu, S., Liu, L. Electrifying on-road freight: Straight trucks in long-haul transport in Yangtze River Delta, China. International Council on Clean Transportation, January 2026. https://theicct.org/publication/electrifying-on-road-freight-straight-trucks-in-long-haul-transport-in-yangtze-river-delta-china-jan26/
 
 ICCT (2026). ID-546: Pei, Y. et al. Electrifying on-road freight in China: A meta-analysis of use cases. International Council on Clean Transportation, August 2026. https://theicct.org/wp-content/uploads/2026/06/ID-546-%E2%80%93-China-meta-analysis_report_final.pdf
 
