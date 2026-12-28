@@ -1,6 +1,6 @@
 # HDV-Ölverdrängungsmodell — Methodik
 
-Stand: 27.12.2026 · V1.3 · PKW Konzept v8 + P6/P7 · HDV Konzept v7 + I
+Stand: 28.12.2026 · V1.4 · PKW Konzept v8 + P6/P7 · HDV Konzept v7 + I
 
 > **Hinweis:** Dieses Dokument ist eine technische Referenz für das Modell, kein Methodentext für die Website.
 
@@ -250,6 +250,53 @@ Toleranz ±3% (Barrel), ±5% (Energie). Prüfläufer: `05_checks.py`.
 
 ---
 
+## Busse (nicht im Modell, nur Methodentext)
+
+Busse sind im Modell, in den Grafiken und in der Jahreskachel nicht enthalten. Die Werte dieser statischen Schätzung fließen ausschließlich in den Methodentext der Website (Abschnitt 7).
+
+### Parameter
+
+| Parameter | Wert | Quelle |
+|---|---|---|
+| Flotte BEV (Durchschnitt 2025) | 494.530 Fahrzeuge | MoT 2024 (487.500 Ende 2024) + MoT 2025 (501.560 Ende 2025), Mittelwert |
+| km_year | 51.079 km/Jahr | MoT 2019: Betriebsleistung 354,13 × 100 Mio. km ÷ 693.300 Busse (公共汽电车运营里程) |
+| f_ice | 31,4 L/100 km | Yang et al. 2016: Realmessungen Nanjing, Diesel-Stadtbusse |
+| delta | 0,44 | Diesel-Anteil Fossil-Stadtbusse; MoT 2025: Spanne 41–51% (2017–2025) |
+
+**Ergebnis:** 494.530 × 51.079 × (31,4 / 100) × 0,44 ÷ 158,99 ÷ 365 = **60.139 bbl/d** Diesel
+
+Rohölbasis (×0,961): **57.793 bbl/d**
+
+Jahresmenge: 60.139 × 365 = **21,95 Mio. bbl** Diesel; Rohölbasis: **21,09 Mio. bbl**
+
+ICCT-Sensitivität (km_year 61.904 laut ID-137): **72.884 bbl/d** ≈ 0,073 mb/d
+
+Hochrechnung 2026 (statisch): fuel_mb 308,6 + 21,95 = ~331 Mio. bbl; crude_mb 296,6 + 21,09 = ~318 Mio. bbl
+
+### Fahrleistung: Pandemie-Datenlage
+
+Das MoT weist die Jahresfahrleistung pro Bus zuletzt im Bulletin 2019 aus. Betriebsleistung der Stadtbusse (公共汽电车运营里程):
+
+| Jahr | Betriebsleistung | Veränderung | Quelle |
+|---|---|---|---|
+| 2019 | 354,13 × 100 Mio. km | Referenzjahr | MoT 2019 |
+| 2020 | 302,79 × 100 Mio. km | −14,5% (COVID-19) | MoT 2020 |
+| 2021 | 335,27 × 100 Mio. km | +10,7% (Erholung) | MoT 2021 |
+
+Ab 2022 nicht mehr ausgewiesen.
+
+### Quellen
+
+- MoT (2019). 2019年交通运输行业发展统计公报. Ministry of Transport, Juni 2020. https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3321335.html
+- MoT (2020). 2020年交通运输行业发展统计公报. Ministry of Transport, Mai 2021. https://xxgk.mot.gov.cn/2020/jigou/zhghs/202105/t20210517_3593412.html
+- MoT (2021). 2021年交通运输行业发展统计公报. Ministry of Transport, Mai 2022. https://xxgk.mot.gov.cn/jigou/zhghs/202205/t20220524_3656659.html
+- MoT (2024). 2024年交通运输行业发展统计公报. Ministry of Transport, Juni 2025. https://xxgk.mot.gov.cn/jigou/zhghs/202506/t20250610_4170228.html
+- MoT (2025). 2025年交通运输行业发展统计公报. Ministry of Transport, Juni 2026. https://xxgk.mot.gov.cn/jigou/zhghs/202606/t20260618_4207752.html
+- Yang, L., Zhang, S., Wu, Y., Hao, J. et al. (2016). Evaluating real-world CO₂ and NOₓ emissions for public transit buses using a remote wireless on-board diagnostic (OBD) approach. Environmental Pollution 218, 453–462. https://doi.org/10.1016/j.envpol.2016.07.025
+- Mao, S., Rodríguez, F. (2024). ICCT ID-137: Electrifying public transit: Zero-emission bus operations, charging, and maintenance in Chinese cities. ICCT, Oktober 2024. https://theicct.org/publication/rw-use-cases-for-zero-emission-buses-operations-charging-and-maintenance-in-chinese-cities-oct24/
+
+---
+
 ## Versionslog
 
 | Version | Datum | Änderungen |
@@ -260,3 +307,4 @@ Toleranz ±3% (Barrel), ±5% (Energie). Prüfläufer: `05_checks.py`.
 | V1.1 | 25.12.2026 | PKW-Formel fuel_bpd = KM/365 (statt KM/12/d); Februar-Peak und 30/31-Sägezahn behoben |
 | V1.2 | 27.12.2026 | P6: delta PKW 0,90 → 1,0 (kein Additivitätsabschlag, kein externer Beleg); P7: f_ice = 6,2 als Schätzung dokumentiert mit BdI-Gegenprobe; Prüfwerte aktualisiert (PKW Q2 518.162, gesamt 722.950, Kachel 277,15/266,34 Mio. bbl) |
 | V1.3 | 27.12.2026 | I: km_year heavy 65.000 → 95.915 km/Jahr (ID-637 Tab. C1, gewichtet); km_year_low 65.000 als untere Sensitivität; Prüfwerte aktualisiert (heavy 244.713, delta1 313.735, gesamt 801.825, Kachel 308,60/296,56 Mio. bbl) |
+| V1.4 | 28.12.2026 | Busse: statische Schätzung dokumentiert (60.139 bbl/d, 21,95 Mio. bbl/Jahr); Methodentext Website Section 7 + Quellenverzeichnis Section 10 ergänzt; methodik_website.md und index.html text-identisch |

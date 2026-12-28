@@ -182,11 +182,7 @@ Net savings: `PE_net = PE_saved - PE_added`
 
 ## 7. What the model does not include, and why
 
-**Buses.** The Ministry of Transport (MoT) reported 551,400 new-energy city buses in service at end-2025, representing 87.5 percent of the total city bus fleet of 630,100 vehicles (MoT Statistical Bulletin 2025, June 2026). Of these, approximately 95 percent are battery-electric, based on the 98 percent BEV share in new city bus sales in 2025 (ICCT, November 2026).
-
-Annual mileage has been sourced: a survey of 10 battery-electric bus fleets in eight Chinese cities (ICCT Working Paper ID-137, October 2024) reports a range of 130 to 260 km per day, with an unweighted mean of 155 km per day (56,575 km per year). For diesel consumption, a real-world OBD measurement study of three conventional diesel buses in Nanjing (Yang et al., *Environmental Pollution*, 2016) finds 816 ± 83 g CO2/km, which converts to 31.4 L/100 km (range: 28.2 to 34.6) using the CO2-to-litre factor from China's Stage 4 fuel consumption standard (GB 30510-2024, K = 2,600 g CO2/litre of diesel).
-
-The gas-bus share remains unresolved. The MoT bulletin contains a city bus fleet composition chart broken down by fuel type, but the values appear only as a graphic image in the available electronic version and cannot be extracted as text. Without this share, the displacement factor for buses cannot be established from a primary source. With a share of diesel in the replaced fleet of 0.5 (conservative, reflecting historical CNG penetration in Chinese cities), the approximately 523,800 battery-electric city buses in service at end-2025 would displace around 29 million barrels of diesel per year, or about 0.08 mb/d. With a share of 1.0 (all replaced vehicles were diesel), the figure rises to around 58 million barrels per year, or 0.16 mb/d. CNG displacement carries no crude savings in this model. These figures are not included in the annual tile or charts. Sourcing the fleet composition chart from the MoT bulletin is the prerequisite for a defensible single estimate.
+**Buses.** Buses are not included in the model, the charts or the annual estimate. An estimate based on official data puts diesel displacement by battery-electric city buses at about 22 million barrels in 2025, or roughly 60,000 barrels per day (about 21 million barrels crude equivalent). The calculation uses the average battery-electric city bus fleet in 2025 (about 495,000 vehicles, from 487,500 at end-2024 and about 501,600 at end-2025, MoT Statistical Bulletins 2024 and 2025). Mileage is the average for all city buses of about 51,000 km per year, derived from total operating distance and fleet size in the MoT Statistical Bulletin 2019. 2019 is the last year before the pandemic for which the ministry reported this figure. Values for 2020 and 2021 are depressed by COVID-19 restrictions, and the figure has not been reported since 2022. Fuel use of a conventional diesel city bus is 31.4 L/100 km, based on real-world measurements in Nanjing (Yang et al. 2016). Only 44 percent of the electric buses are counted as replacing diesel, because the remaining fossil city bus fleet runs mostly on natural gas (diesel share of diesel and natural gas buses in the MoT fleet composition for 2025; between 41 and 51 percent from 2017 to 2025). A survey of electric bus operators by ICCT finds a higher mileage of about 62,000 km per year, which would raise the estimate to about 73,000 barrels per day. Carried forward to 2026, buses would raise the annual estimate from 308.6 to about 331 million barrels of fuel, and from 296.6 to about 318 million barrels crude equivalent. Not covered are hybrid, fuel cell and trolley buses as well as intercity coaches (61,300 new-energy coaches at end-2025). For comparison, IEA data put oil displacement by electric buses in China at about 0.05 mb/d in 2025, in gasoline equivalent. This figure includes intercity buses, and the IEA does not publish its parameters for China.
 
 **Two- and three-wheelers.** China operates several hundred million electric two- and three-wheelers. A large part of the substitution took place years before the CPCA series used here begins. Fleet survival curves and consistent baseline fuel figures are not available to this model. The IEA includes this segment, which likely explains part of the difference to IEA totals.
 
@@ -246,6 +242,8 @@ ICCT (2025). ID-455: Pei, Y., Wu, S., Liu, L. Electrifying on-road freight: Stra
 
 ICCT (2026). ID-546: Pei, Y. et al. Electrifying on-road freight in China: A meta-analysis of use cases. International Council on Clean Transportation, August 2026. https://theicct.org/wp-content/uploads/2026/06/ID-546-%E2%80%93-China-meta-analysis_report_final.pdf
 
+ICCT (2024). ID-137: Mao, S., Rodríguez, F. Electrifying public transit: Zero-emission bus operations, charging, and maintenance in Chinese cities. International Council on Clean Transportation, October 2024. https://theicct.org/publication/rw-use-cases-for-zero-emission-buses-operations-charging-and-maintenance-in-chinese-cities-oct24/
+
 ICCT (2026). Global EV Market Monitor. International Council on Clean Transportation.
 
 JEC (2020). JEC Well-to-Wheels Report v5. Joint Research Centre / EUCAR / CONCAWE.
@@ -254,7 +252,11 @@ Liu, J., Zhou, N., Ma, M., You, K. (2025). Decarbonizing China's private passeng
 
 Ma, Q. et al. (2022). The Characteristics of Light-Duty Passenger Vehicle Mileage and Impact Analysis in China from a Big Data Perspective. Atmosphere 13(12), 1984.
 
-MoT (2025). Statistical Bulletin on the Development of Transportation Industry 2025. Ministry of Transport of the People's Republic of China.
+MoT (2019). 2019年交通运输行业发展统计公报 (Statistical Bulletin on the Development of Transportation Industry 2019). Ministry of Transport of the People's Republic of China, June 2020. https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3321335.html
+
+MoT (2024). 2024年交通运输行业发展统计公报 (Statistical Bulletin on the Development of Transportation Industry 2024). Ministry of Transport of the People's Republic of China, June 2025. https://xxgk.mot.gov.cn/jigou/zhghs/202506/t20250610_4170228.html
+
+MoT (2025). 2025年交通运输行业发展统计公报 (Statistical Bulletin on the Development of Transportation Industry 2025). Ministry of Transport of the People's Republic of China, June 2026. https://xxgk.mot.gov.cn/jigou/zhghs/202606/t20260618_4207752.html
 
 National Big Data Alliance of New Energy Vehicles (2024). Annual Report on the Big Data of New Energy Vehicles in China 2024.
 
@@ -262,4 +264,8 @@ Ou, X. et al. (2019). Intensity and daily pattern of passenger vehicle use by re
 
 Peng, Y., Liu, H., Huang, X. (2024). Research Method for Classification and Survival Rate of Heavy Commercial Vehicles in China. Transport Research, Vol. 10, Issue 3, pp. 29–36. DOI: 10.16503/j.cnki.2095-9931.2024.03.004
 
+Yang, L., Zhang, S., Wu, Y., Hao, J. et al. (2016). Evaluating real-world CO₂ and NOₓ emissions for public transit buses using a remote wireless on-board diagnostic (OBD) approach. Environmental Pollution 218, 453–462. https://doi.org/10.1016/j.envpol.2016.07.025
+
 Zheng, J. et al. (2019). Survival rate of China passenger vehicles: A data-driven approach. Energy Policy 129, 587–597.
+
+Based on IEA data from IEA (2026) Global EV Outlook 2026, https://www.iea.org/data-and-statistics
