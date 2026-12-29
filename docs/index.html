@@ -95,12 +95,10 @@
 <body>
 
 <h1>EV Oil Displacement: HDV Test</h1>
-<p class="tagline" id="tagline">Test build · V1 model · Passenger cars + trucks ≥ 3.5 t · Buses excluded · Last data: loading…</p>
+<p class="tagline" id="tagline">Test build · Model V1.4 · Passenger cars + trucks ≥ 3.5 t · Buses excluded · Last data: loading…</p>
 
 <div class="notice">
-  Test build: not yet merged into China Energy Monitor. Passenger car model V1.2 (P1–P7, 27.12.2026):
-  KM = 12,300 km/yr · UF = 0.55 · delta = 1.0 (no additionality discount) · fuel barrels, no crude back-calculation.
-  HDV model v7: heavy trucks delta = 0.78 (diesel/LNG fleet share). Pipeline: 05_checks.py passed ✓
+  Test build. Not yet part of China Energy Monitor. Model version 1.4, 28 December 2026. See methodology below.
 </div>
 
 <!-- Annual estimate + Total displacement -->
@@ -192,7 +190,7 @@
 <!-- Chart 2: HDV only -->
 <div class="chart-box">
   <div class="chart-title">HDV Oil Displacement: Trucks ≥ 3.5 t Only</div>
-  <div class="chart-subtitle">Diesel barrels per day · quarterly · heavy trucks (delta = 0.78, diesel share of fleet) + medium trucks (delta = 1.0)</div>
+  <div class="chart-subtitle">Diesel barrels per day · quarterly · heavy trucks (diesel share 78%) + medium trucks (diesel share 100%)</div>
   <canvas id="chart-hdv" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · <a href="#meth-trucks">Methodology</a></div>
 </div>
@@ -259,7 +257,7 @@
 
     // Update tagline
     document.getElementById('tagline').textContent =
-      `Test build · V1 model · Passenger cars + trucks ≥ 3.5 t · Buses excluded · Last data: ${lastQ}`;
+      `Test build · Model V1.4 · Passenger cars + trucks ≥ 3.5 t · Buses excluded · Last data: ${lastQ}`;
 
     // Update KPI labels and values
     document.getElementById('kpi-total-label').textContent  = `Total displacement ${lastQ}`;

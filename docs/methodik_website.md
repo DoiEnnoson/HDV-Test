@@ -82,7 +82,7 @@ Quarterly cohorts replace monthly cohorts. Vehicles sold in a quarter enter the 
 | Sensitivity (lower mileage) | 65,000 km | CATARC (Zhao & Ren 2022), cited in ICCT ID-455 (2026), p. 8 |
 | Diesel consumption | 36.6 L/100 km | ICCT ID-637, Table A1, CHTC test cycle, weighted mix |
 | Sensitivity (upper) | 40.6 L/100 km | ICCT ID-637, heavier dump truck class |
-| Displacement factor delta | 0.78 | Gas truck kilometre share in existing fleet 2024 |
+| Displacement factor delta | 0.78 | Diesel share of heavy truck fleet kilometres 2024 |
 | Electricity consumption | 145.0 kWh/100 km | ICCT ID-637, Table B2, weighted |
 | Weibull lambda | 9.8 years | Peng et al. 2024 |
 
