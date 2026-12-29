@@ -41,6 +41,8 @@ def run_script(script: str) -> bool:
 CHECK_Q        = "2026-Q2"
 ENERGY_TARGETS = {"pe_saved_twh": 50.8, "pe_net_twh": 16.9}
 ENERGY_TOL     = 0.05   # 5% — energy balance is less tightly constrained than barrel output
+ANNUAL_D_TARGETS = {"fuel_mb_d": 0.845, "crude_mb_d": 0.813}
+ANNUAL_D_TOL     = 0.001
 
 
 def check_energy(ok_ref: list) -> bool:
@@ -58,6 +60,25 @@ def check_energy(ok_ref: list) -> bool:
         val = float(row[col].iloc[0])
         ok  = abs(val - target) / target <= ENERGY_TOL
         print(f"  {CHECK_Q} {col}={val:.3f} TWh  (Ziel ~{target} TWh) {'✓' if ok else '⚠ ABWEICHUNG'}")
+        if not ok:
+            ok_ref[0] = False
+            all_ok = False
+    return all_ok
+
+
+def check_annual_d(ok_ref: list) -> bool:
+    path = ROOT / "data/output/transport_annual_estimate.csv"
+    if not path.exists():
+        return True
+    df = pd.read_csv(path)
+    if df.empty:
+        return True
+    row = df.iloc[0]
+    all_ok = True
+    for col, target in ANNUAL_D_TARGETS.items():
+        val = float(row[col])
+        ok  = abs(val - target) <= ANNUAL_D_TOL
+        print(f"  {col}={val:.3f}  (Ziel {target:.3f}) {'✓' if ok else '⚠ ABWEICHUNG'}")
         if not ok:
             ok_ref[0] = False
             all_ok = False
@@ -115,6 +136,12 @@ def main() -> None:
 
     print(f"\n[Output-Dateien]")
     if not check_outputs():
+        all_ok = False
+
+    print(f"\n[Jahreskachel Tageswerte]")
+    ok_ref_d = [True]
+    check_annual_d(ok_ref_d)
+    if not ok_ref_d[0]:
         all_ok = False
 
     print(f"\n[Energiebilanz {CHECK_Q}]")

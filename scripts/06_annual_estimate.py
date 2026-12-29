@@ -77,12 +77,14 @@ def main() -> None:
     hdv_hist = hdv_yr[hdv_yr["type"] == "historical"]
     hdv_actual_until = hdv_hist["quarter"].iloc[-1] if not hdv_hist.empty else "n/a"
 
-    fuel_mb    = round(pkw_mb + hdv_mb, 2)
-    fuel_mb_d  = round(fuel_mb / 365,   4)
-    crude_mb   = round(fuel_mb * cpf,   2)
-    crude_mb_d = round(crude_mb / 365,  4)
-    crude_low  = round(fuel_mb * cpf_low, 2)
-    crude_hi   = round(fuel_mb * cpf_hi,  2)
+    fuel_sum   = pkw_mb + hdv_mb
+    crude_sum  = fuel_sum * cpf
+    fuel_mb    = round(fuel_sum,          2)
+    fuel_mb_d  = round(fuel_sum / 365,    3)
+    crude_mb   = round(crude_sum,         2)
+    crude_mb_d = round(crude_sum / 365,   3)
+    crude_low  = round(fuel_sum * cpf_low, 2)
+    crude_hi   = round(fuel_sum * cpf_hi,  2)
 
     df_out = pd.DataFrame([{
         "year":             kachel_year,
@@ -105,7 +107,7 @@ def main() -> None:
     print(f"06_annual_estimate — Kachel {kachel_year}")
     print(f"  PKW: {pkw_mb:.2f} Mio. bbl  (actual to {pkw_actual_until})")
     print(f"  HDV: {hdv_mb:.2f} Mio. bbl  (actual to {hdv_actual_until})")
-    print(f"  fuel_mb={fuel_mb:.2f}  crude_mb={crude_mb:.2f}  crude_mb_d={crude_mb_d:.4f} Mio. bbl/d")
+    print(f"  fuel_mb={fuel_mb:.2f}  crude_mb={crude_mb:.2f}  fuel_mb_d={fuel_mb_d:.3f}  crude_mb_d={crude_mb_d:.3f} Mio. bbl/d")
     for label, val, target in [("fuel_mb", fuel_mb, FUEL_MB_TARGET), ("crude_mb", crude_mb, CRUDE_MB_TARGET)]:
         ok = abs(val - target) / target <= TOLERANCE
         print(f"  {label}={val:.2f}  (Ziel ~{target:.0f} ±3%) {'✓' if ok else '⚠ ABWEICHUNG'}")

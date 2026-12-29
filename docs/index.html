@@ -109,13 +109,13 @@
   <div class="annual-values">
     <div class="annual-val-block">
       <span class="annual-main" id="annual-fuel-mb">—</span>
-      <span class="annual-unit">&thinsp;mb</span>
+      <span class="annual-unit">&thinsp;million barrels</span>
       <span class="annual-type">&nbsp;fuel</span>
       <span class="annual-paren" id="annual-fuel-mbd"></span>
     </div>
     <div class="annual-val-block">
       <span class="annual-main" id="annual-crude-mb">—</span>
-      <span class="annual-unit">&thinsp;mb</span>
+      <span class="annual-unit">&thinsp;million barrels</span>
       <span class="annual-type">&nbsp;crude equivalent</span>
       <span class="annual-paren" id="annual-crude-mbd"></span>
     </div>
@@ -530,9 +530,9 @@
 
     const year     = r.year;
     const fuelMb   = parseFloat(r.fuel_mb).toFixed(1);
-    const fuelMbd  = parseFloat(r.fuel_mb_d).toFixed(3);
+    const fuelMbd  = r.fuel_mb_d;
     const crudeMb  = parseFloat(r.crude_mb).toFixed(1);
-    const crudeMbd = parseFloat(r.crude_mb_d).toFixed(3);
+    const crudeMbd = r.crude_mb_d;
     const pkwUntil = fmtPkwUntil(r.pkw_actual_until);
     const hdvUntil = fmtQ(r.hdv_actual_until);
 
