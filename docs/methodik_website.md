@@ -132,7 +132,7 @@ One barrel of crude oil enters a refinery and yields multiple products simultane
 crude_equivalent = fuel_displaced x 0.961
 ```
 
-The factor 0.961 corresponds to a 4.1 percent processing gain at an Asian cracking refinery (IEA Refinery Margin Methodology, June 2026). Range: 0.941 (6.3 percent gain, EIA USA basis) to 0.980 (2 percent gain, conservative).
+The factor 0.961 corresponds to a 4.1 percent processing gain at an Asian coking refinery (IEA Singapore yield table, heavy sour coking; IEA Refinery Margin Methodology, June 2026). Range: 0.941 (6.3 percent gain, EIA USA basis) to 0.980 (2 percent gain, conservative).
 
 Converting fuel displacement to crude by dividing by the refinery yield of a single product, such as gasoline, would assign the entire crude barrel to that fraction alone and count the same barrel twice. Earlier versions of this page reported a substantially higher figure using that method. The approach used here avoids this by applying the processing gain directly to the total fuel barrel.
 
@@ -248,7 +248,7 @@ ICCT (2026). Global EV Market Monitor. International Council on Clean Transporta
 
 JEC (2020). JEC Well-to-Wheels Report v5. Joint Research Centre / EUCAR / CONCAWE.
 
-Liu, J., Zhou, N., Ma, M., You, K. (2025). Decarbonizing China's private passenger vehicles: A dynamic material flow assessment of metal demands and embodied emissions. arXiv:2512.24332. https://arxiv.org/abs/2512.24332
+Liu, J., Zhou, N., Ma, M., You, K. (2026). Decarbonizing China's private passenger vehicles: A dynamic material flow assessment of metal demands and embodied emissions. Applied Energy 415, 127923. https://doi.org/10.1016/j.apenergy.2026.127923
 
 Ma, Q. et al. (2022). The Characteristics of Light-Duty Passenger Vehicle Mileage and Impact Analysis in China from a Big Data Perspective. Atmosphere 13(12), 1984.
 
