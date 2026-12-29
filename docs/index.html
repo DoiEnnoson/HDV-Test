@@ -147,6 +147,22 @@
   </div>
 </div>
 
+<!-- Chart 1: Combined stacked area -->
+<div class="chart-box">
+  <div class="chart-title">EV Oil Displacement: Passenger Cars + Trucks (≥ 3.5 t)</div>
+  <div class="chart-subtitle">Fuel barrels per day · quarterly · passenger cars (gasoline) + trucks ≥ 3.5 t (diesel) · buses excluded</div>
+  <canvas id="chart-combined" height="110"></canvas>
+  <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · passenger car model v8 (P1–P7, 27.12.2026) · <a href="#meth-combined">Methodology</a></div>
+</div>
+
+<!-- Chart 3: Energy balance -->
+<div class="chart-box">
+  <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost</div>
+  <div class="chart-subtitle">TWh/quarter &middot; passenger cars + trucks ≥ 3.5 t &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net (line)</div>
+  <canvas id="chart-energy" height="110"></canvas>
+  <div class="chart-source">Source: China Energy Monitor · ICCT ID-637 · JEC WTW v5 · <a href="#meth-energy-balance">Methodology</a></div>
+</div>
+
 <!-- Chart PKW-1: Fuel Displaced — monthly, PKW only -->
 <div class="chart-box">
   <div class="chart-title">Fuel Displaced by China's EV Fleet: Passenger Cars</div>
@@ -161,14 +177,6 @@
   <div class="chart-subtitle">TWh/month &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net PE savings (line)</div>
   <canvas id="chart-pkw-energy" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · JEC WTW v5 COG1 · <a href="#meth-energy-balance">Methodology</a></div>
-</div>
-
-<!-- Chart 1: Combined stacked area -->
-<div class="chart-box">
-  <div class="chart-title">EV Oil Displacement: Passenger Cars + Trucks (≥ 3.5 t)</div>
-  <div class="chart-subtitle">Fuel barrels per day · quarterly · passenger cars (gasoline) + trucks ≥ 3.5 t (diesel) · buses excluded</div>
-  <canvas id="chart-combined" height="110"></canvas>
-  <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · passenger car model v8 (P1–P7, 27.12.2026) · <a href="#meth-combined">Methodology</a></div>
 </div>
 
 <!-- KPIs: HDV -->
@@ -191,14 +199,6 @@
   <div class="chart-subtitle">Diesel barrels per day · quarterly · heavy trucks (delta = 0.78, diesel share of fleet) + medium trucks (delta = 1.0)</div>
   <canvas id="chart-hdv" height="110"></canvas>
   <div class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · <a href="#meth-trucks">Methodology</a></div>
-</div>
-
-<!-- Chart 3: Energy balance -->
-<div class="chart-box">
-  <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost</div>
-  <div class="chart-subtitle">TWh/quarter &middot; passenger cars + trucks ≥ 3.5 t &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net (line)</div>
-  <canvas id="chart-energy" height="110"></canvas>
-  <div class="chart-source">Source: China Energy Monitor · ICCT ID-637 · JEC WTW v5 · <a href="#meth-energy-balance">Methodology</a></div>
 </div>
 
 <script>
