@@ -118,7 +118,7 @@ The combined passenger car plus truck chart ends with the last ICCT quarter for 
 
 ### Combined chart
 
-The chart stacks quarterly gasoline (cars) and diesel (trucks) displacement, ending with the last ICCT quarter. The passenger car series is aggregated from monthly to quarterly by taking the arithmetic mean of fuel_bpd across the three months of each quarter.
+The chart stacks quarterly gasoline (cars) and diesel (trucks) displacement, ending with the last ICCT quarter. The passenger car series is aggregated from monthly to quarterly by taking the arithmetic mean of daily fuel displacement across the three months of each quarter.
 
 ### Full-year estimate
 
