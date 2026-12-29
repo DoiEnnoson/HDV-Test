@@ -103,30 +103,28 @@
   HDV model v7: heavy trucks delta = 0.78 (diesel/LNG fleet share). Pipeline: 05_checks.py passed ✓
 </div>
 
-<!-- Annual estimate kachel -->
-<div class="annual-kachel">
-  <div class="annual-label" id="annual-label">EST. OIL DISPLACED &middot; FULL YEAR &mdash;</div>
-  <div class="annual-values">
-    <div class="annual-val-block">
-      <span class="annual-main" id="annual-fuel-mb">—</span>
-      <span class="annual-unit">&thinsp;million barrels</span>
-      <span class="annual-type">&nbsp;fuel</span>
-      <span class="annual-paren" id="annual-fuel-mbd"></span>
+<!-- Annual estimate + Total displacement -->
+<div style="display:flex; gap:var(--gap); align-items:stretch; flex-wrap:wrap; margin-bottom:2rem">
+  <div class="annual-kachel" style="flex:1; min-width:280px; margin-bottom:0; width:auto">
+    <div class="annual-label" id="annual-label">EST. OIL DISPLACED &middot; FULL YEAR &mdash;</div>
+    <div class="annual-values">
+      <div class="annual-val-block">
+        <span class="annual-main" id="annual-fuel-mb">—</span>
+        <span class="annual-unit">&thinsp;million barrels</span>
+        <span class="annual-type">&nbsp;fuel</span>
+        <span class="annual-paren" id="annual-fuel-mbd"></span>
+      </div>
+      <div class="annual-val-block">
+        <span class="annual-main" id="annual-crude-mb">—</span>
+        <span class="annual-unit">&thinsp;million barrels</span>
+        <span class="annual-type">&nbsp;crude equivalent</span>
+        <span class="annual-paren" id="annual-crude-mbd"></span>
+      </div>
     </div>
-    <div class="annual-val-block">
-      <span class="annual-main" id="annual-crude-mb">—</span>
-      <span class="annual-unit">&thinsp;million barrels</span>
-      <span class="annual-type">&nbsp;crude equivalent</span>
-      <span class="annual-paren" id="annual-crude-mbd"></span>
-    </div>
+    <div class="annual-sub" id="annual-sub">loading…</div>
+    <div class="annual-sub">Including buses (own estimate, about 0.06 mb/d): about 0.91 mb/d. Adding two- and three-wheelers and light commercial vehicles at IEA values for 2025: about 1.0 mb/d. See methodology, <a href="#meth-exclusions" style="color:inherit;text-decoration:underline">sections 7 and 8</a>.</div>
   </div>
-  <div class="annual-sub" id="annual-sub">loading…</div>
-  <div class="annual-sub">Including buses (own estimate, about 0.06 mb/d): about 0.91 mb/d. Adding two- and three-wheelers and light commercial vehicles at IEA values for 2025: about 1.0 mb/d. See methodology, <a href="#meth-exclusions" style="color:inherit;text-decoration:underline">sections 7 and 8</a>.</div>
-</div>
-
-<!-- KPIs: Barrel -->
-<div class="kpi-row">
-  <div class="kpi-box">
+  <div class="kpi-box" style="flex:0 0 210px">
     <div class="kpi-label" id="kpi-total-label">Total displacement</div>
     <div class="kpi-value" id="kpi-total-value">—</div>
     <div class="kpi-sub">barrels/day · gasoline + diesel</div>
