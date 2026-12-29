@@ -55,7 +55,7 @@ The model assigns 6.2 litres per 100 km to the displaced conventional car. This 
 ### Displacement formula
 
 ```
-fuel_bpd = displaced_fleet x (12300 / 365) x (6.2 / 100) / 158.99
+fuel (b/d) = displaced_fleet x (12300 / 365) x (6.2 / 100) / 158.99
 ```
 
 Here `displaced_fleet = BEV_fleet + (PHEV_fleet + EREV_fleet) x 0.55`, and 158.99 is litres per barrel.
